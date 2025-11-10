@@ -1,0 +1,20 @@
+{
+  "enabledPlugins": {
+    "agent-sdk-dev@claude-code-plugins": true,
+    "pr-review-toolkit@claude-code-plugins": true,
+    "commit-commands@claude-code-plugins": true,
+    "feature-dev@claude-code-plugins": true,
+    "security-guidance@claude-code-plugins": true,
+    "git-workflow@claude-code-templates": true,
+    "nextjs-vercel-pro@claude-code-templates": true,
+    "security-pro@claude-code-templates": true,
+    "testing-suite@claude-code-templates": true,
+    "supabase-toolkit@claude-code-templates": true,
+    "project-management-suite@claude-code-templates": true,
+    "devops-automation@claude-code-templates": true,
+    "ai-ml-toolkit@claude-code-templates": true,
+    "documentation-generator@claude-code-templates": true,
+    "performance-optimizer@claude-code-templates": true
+  },
+  "alwaysThinkingEnabled": false
+}

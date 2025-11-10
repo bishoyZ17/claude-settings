@@ -1,0 +1,28 @@
+# Ignore session-specific and temporary files
+history.jsonl
+shell-snapshots/
+todos/
+statsig/
+security_warnings_state_*.json
+changes.log
+
+# Ignore file history (can be large)
+file-history/
+
+# Ignore debug files
+debug/
+
+# Ignore project-specific conversation histories (can be HUGE)
+projects/
+
+# Keep these important files
+!CLAUDE.md
+!settings.json
+!hooks.json
+!.mcp.json
+!agents/
+!commands/
+!skills/
+!hooks/
+!projects/
+!plugins/

@@ -15,6 +15,9 @@ debug/
 # Ignore project-specific conversation histories (can be HUGE)
 projects/
 
+# Ignore IDE lock files
+ide/
+
 # Keep these important files
 !CLAUDE.md
 !settings.json
@@ -24,5 +27,4 @@ projects/
 !commands/
 !skills/
 !hooks/
-!projects/
 !plugins/

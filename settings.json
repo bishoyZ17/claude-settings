@@ -1,4 +1,8 @@
 {
+  "statusLine": {
+    "type": "command",
+    "command": "input=$(cat); hostname=$(hostname -s); timestamp=$(date +%H:%M:%S); cwd=$(echo \"$input\" | jq -r '.workspace.current_dir'); cwd_display=\"${cwd/#$HOME/~}\"; git_info=\"\"; if git -C \"$cwd\" rev-parse --git-dir > /dev/null 2>&1; then branch=$(git -C \"$cwd\" --no-optional-locks branch --show-current 2>/dev/null); if ! git -C \"$cwd\" --no-optional-locks diff-index --quiet HEAD 2>/dev/null; then git_status=\"*\"; else git_status=\"\"; fi; salmon=$(printf '\\033[38;5;210m'); reset=$(printf '\\033[0m'); git_info=\" (${salmon}${branch}${git_status}${reset})\"; fi; model=$(echo \"$input\" | jq -r '.model.display_name' | sed 's/Claude //' | sed 's/ Sonnet//'); output_style=$(echo \"$input\" | jq -r '.output_style.name'); status=\"${hostname}@${timestamp} | ${cwd_display}${git_info} | ${model}\"; if [ \"$output_style\" != \"default\" ] && [ \"$output_style\" != \"null\" ]; then status=\"${status} | ${output_style}\"; fi; printf \"%s\" \"$status\""
+  },
   "enabledPlugins": {
     "agent-sdk-dev@claude-code-plugins": true,
     "pr-review-toolkit@claude-code-plugins": true,
@@ -14,11 +18,9 @@
     "devops-automation@claude-code-templates": true,
     "ai-ml-toolkit@claude-code-templates": true,
     "documentation-generator@claude-code-templates": true,
-    "performance-optimizer@claude-code-templates": true
+    "performance-optimizer@claude-code-templates": true,
+    "frontend-design@claude-code-plugins": true,
+    "code-review@claude-code-plugins": true
   },
-  "alwaysThinkingEnabled": false,
-  "statusLine": {
-    "type": "command",
-    "command": "input=$(cat); hostname=$(hostname -s); timestamp=$(date +%H:%M:%S); cwd=$(echo \"$input\" | jq -r '.workspace.current_dir'); cwd_display=\"${cwd/#$HOME/~}\"; git_info=\"\"; if git -C \"$cwd\" rev-parse --git-dir > /dev/null 2>&1; then branch=$(git -C \"$cwd\" --no-optional-locks branch --show-current 2>/dev/null); if ! git -C \"$cwd\" --no-optional-locks diff-index --quiet HEAD 2>/dev/null; then git_status=\"*\"; else git_status=\"\"; fi; salmon=$(printf '\\033[38;5;210m'); reset=$(printf '\\033[0m'); git_info=\" (${salmon}${branch}${git_status}${reset})\"; fi; model=$(echo \"$input\" | jq -r '.model.display_name' | sed 's/Claude //' | sed 's/ Sonnet//'); output_style=$(echo \"$input\" | jq -r '.output_style.name'); status=\"${hostname}@${timestamp} | ${cwd_display}${git_info} | ${model}\"; if [ \"$output_style\" != \"default\" ] && [ \"$output_style\" != \"null\" ]; then status=\"${status} | ${output_style}\"; fi; printf \"%s\" \"$status\""
-  }
+  "alwaysThinkingEnabled": false
 }

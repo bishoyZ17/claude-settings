@@ -2,6 +2,10 @@
 
 You are testing a feature using Playwright MCP to verify it works.
 
+0. **Ensure Comet is Ready**
+   - Run `~/mcp-comet-bridge/check-and-launch.sh` to ensure Comet browser is running with debugging
+   - This happens automatically - no user action needed
+
 1. **Ask About the Feature**
    - What URL to test?
    - What should work?

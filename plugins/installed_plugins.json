@@ -120,6 +120,30 @@
       "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-templates/",
       "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
       "isLocal": true
+    },
+    "learning-output-style@claude-code-plugins": {
+      "version": "1.0.0",
+      "installedAt": "2025-11-16T23:11:02.830Z",
+      "lastUpdated": "2025-11-16T23:11:02.830Z",
+      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-plugins/plugins/learning-output-style",
+      "gitCommitSha": "5dd91a9fe23cf68da641cc4f01d90931c0f530ce",
+      "isLocal": true
+    },
+    "code-review@claude-code-plugins": {
+      "version": "1.0.0",
+      "installedAt": "2025-11-16T23:11:02.830Z",
+      "lastUpdated": "2025-11-16T23:11:02.830Z",
+      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-plugins/plugins/code-review",
+      "gitCommitSha": "5dd91a9fe23cf68da641cc4f01d90931c0f530ce",
+      "isLocal": true
+    },
+    "frontend-design@claude-code-plugins": {
+      "version": "1.0.0",
+      "installedAt": "2025-11-16T23:11:02.830Z",
+      "lastUpdated": "2025-11-16T23:11:02.830Z",
+      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-plugins/plugins/frontend-design",
+      "gitCommitSha": "5dd91a9fe23cf68da641cc4f01d90931c0f530ce",
+      "isLocal": true
     }
   }
 }

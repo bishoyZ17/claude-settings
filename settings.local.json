@@ -55,7 +55,8 @@
     "browsermcp",
     "github",
     "memory",
-    "perplexity"
+    "perplexity",
+    "notion"
   ],
   "hooks": {
     "PostToolUse": [

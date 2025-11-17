@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "notion": {
+      "description": "Official MCP server for Notion API",
+      "command": "npx",
+      "args": ["-y", "@notionhq/notion-mcp-server"],
+      "env": {
+        "NOTION_TOKEN": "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"
+      }
+    }
+  }
+}

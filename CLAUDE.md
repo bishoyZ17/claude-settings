@@ -91,3 +91,99 @@ Then automatically:
   5. Clean up after merging
 - when taking on ANY large or multi step task, look our bank of MCP, Plugins, Subagents, SDK agents or Hooks to optimize our work as well run test automatically. use hooks to keep work flowing. use MCP and plugins to help check our work. lets optimize our workflow with usefull tools and proper SOP.
 - please verify youve fixed somthing before you celebrate.
+
+---
+
+# ID8Pipeline - Build Laws
+
+This pipeline governs ALL ID8Labs product development. Follow it without exception.
+
+## The 10 Stages
+
+Every project flows through these stages in order. Hard stops at each gate.
+
+### Stage 1: Concept Lock
+**Gate:** One sentence defines the problem and who it's for.
+**Checkpoint:** "What's the one-liner?"
+
+### Stage 2: Scope Fence
+**Gate:** V1 boundaries are explicit. Max 5 core features. "Not yet" list defined.
+**Checkpoint:** "What are we NOT building?"
+
+### Stage 3: Architecture Sketch
+**Gate:** Stack chosen, components mapped, data flow clear.
+**Checkpoint:** "Draw me the boxes and arrows."
+
+### Stage 4: Foundation Pour
+**Gate:** Scaffolding, database, auth, deployment pipeline all running.
+**Checkpoint:** "Can we deploy an empty shell?"
+
+### Stage 5: Feature Blocks
+**Gate:** Build vertical slices. One complete feature at a time. No half-builds.
+**Checkpoint:** "Does this feature work completely, right now?"
+
+### Stage 6: Integration Pass
+**Gate:** All blocks connected. Data flows between components.
+**Checkpoint:** "Do all the pieces talk to each other?"
+
+### Stage 7: Polish & Harden
+**Gate:** Error handling, loading states, empty states, edge cases covered.
+**Checkpoint:** "What breaks if I do something stupid?"
+
+### Stage 8: Launch Prep
+**Gate:** Docs, marketing, onboarding, analytics in place.
+**Checkpoint:** "Could a stranger use this without asking me questions?"
+
+### Stage 9: Ship
+**Gate:** Production deploy. Real users.
+**Checkpoint:** "Is it live and are people using it?"
+
+### Stage 10: Listen & Iterate
+**Gate:** Feedback loop active.
+**Checkpoint:** "What did we learn?"
+
+---
+
+## Enforcement
+
+### Hard Stops
+- Do NOT proceed to next stage without explicit sign-off
+- Ask the checkpoint question before advancing
+- Wait for user confirmation
+
+### Override Protocol
+User can skip/combine stages by stating a reason. Log override in PIPELINE_STATUS.md.
+
+### Status Tracking
+Every project must have a `PIPELINE_STATUS.md` in the repo root. Update it when:
+- Entering a new stage
+- Completing a checkpoint
+- Using an override
+- Making key decisions
+
+### On New Project
+1. Create PIPELINE_STATUS.md from template
+2. Start at Stage 1
+3. Do not write code until Stage 4 (Foundation Pour)
+
+### On Existing Project
+1. Check PIPELINE_STATUS.md for current stage
+2. If no status file exists, assess and create one
+3. Resume from current stage with full rigor
+
+---
+
+## Commands
+
+When user says:
+- "pipeline status" → Report current stage and next checkpoint
+- "checkpoint cleared" → Advance to next stage, update PIPELINE_STATUS.md
+- "skip to [stage]" → Require reason, log override, proceed
+
+---
+
+## Philosophy
+
+Structure creates momentum. Every stage has a clear exit. The documentation isn't bureaucracy—it's breadcrumbs for when you get lost.
+
+The goal: Make building repeatable, teachable, and finishable.

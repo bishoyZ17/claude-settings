@@ -1,12 +1,4 @@
 {
-  "claude-code-plugins": {
-    "source": {
-      "source": "github",
-      "repo": "anthropics/claude-code"
-    },
-    "installLocation": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-plugins",
-    "lastUpdated": "2025-10-10T13:19:47.630Z"
-  },
   "claude-code-templates": {
     "source": {
       "source": "git",
@@ -14,5 +6,13 @@
     },
     "installLocation": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-templates",
     "lastUpdated": "2025-10-21T04:35:10.132Z"
+  },
+  "claude-code-plugins": {
+    "source": {
+      "source": "github",
+      "repo": "anthropics/claude-code"
+    },
+    "installLocation": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-plugins",
+    "lastUpdated": "2025-11-15T12:20:21.517Z"
   }
 }

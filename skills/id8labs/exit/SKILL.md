@@ -1,5 +1,5 @@
 ---
-name: id8exit
+name: exit
 description: Exit engine for ID8Labs. Position for and execute successful exits through strategic preparation, valuation optimization, and deal execution.
 version: 1.0.0
 mcps: [Perplexity, GitHub]

@@ -1,5 +1,5 @@
 ---
-name: id8tracker
+name: tracker
 description: Portfolio-level project tracker for ID8Labs. Tracks all projects through lifecycle states, enforces stage gates, calculates decay, and coordinates review rituals. The nervous system of the ID8Labs pipeline.
 version: 1.0.0
 mcps: [Memory]
@@ -232,13 +232,13 @@ After skill completion:
 
 | Skill Completes | Log Message | Suggested Transition |
 |-----------------|-------------|---------------------|
-| id8scout (BUILD) | "Scout: Validation complete - BUILD verdict" | VALIDATING → VALIDATED |
-| id8scout (KILL) | "Scout: Validation complete - KILL verdict" | → KILLED |
-| id8architect | "Architect: Architecture doc complete" | VALIDATED → ARCHITECTING |
-| id8launch | "Launch: Product launched to {channel}" | BUILDING → LAUNCHING |
-| id8growth | "Growth: Experiment {name} completed" | (no transition, activity log) |
-| id8ops | "Ops: SOP created for {process}" | GROWING → OPERATING |
-| id8exit | "Exit: Exit memo drafted" | OPERATING → EXITING |
+| scout (BUILD) | "Scout: Validation complete - BUILD verdict" | VALIDATING → VALIDATED |
+| scout (KILL) | "Scout: Validation complete - KILL verdict" | → KILLED |
+| architect | "Architect: Architecture doc complete" | VALIDATED → ARCHITECTING |
+| launch | "Launch: Product launched to {channel}" | BUILDING → LAUNCHING |
+| growth | "Growth: Experiment {name} completed" | (no transition, activity log) |
+| ops | "Ops: SOP created for {process}" | GROWING → OPERATING |
+| exit | "Exit: Exit memo drafted" | OPERATING → EXITING |
 
 ---
 

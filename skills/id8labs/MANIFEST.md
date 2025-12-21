@@ -10,53 +10,53 @@
 
 | Skill | Purpose | Trigger |
 |-------|---------|---------|
-| **id8today** | Daily task management, methods library, cross-domain | "today", daily tasks, productivity methods |
-| **id8tracker** | Pipeline heartbeat, decay mechanics, dashboards | "status", "dashboard", project tracking |
-| **id8scout** | Market validation, competitive analysis | "validate idea", "should I build", "market research" |
-| **id8architect** | Technical architecture, stack selection | "how to build", "architecture", "system design" |
-| **id8launch** | Go-to-market, positioning, launch sequencing | "launch", "GTM", "pricing", "Product Hunt" |
-| **id8growth** | Growth loops, analytics, optimization | "grow", "scale", "metrics", "experiments" |
-| **id8ops** | SOPs, systems, delegation, team | "operations", "systematize", "SOP", "hire" |
-| **id8exit** | Exit prep, valuation, due diligence | "exit", "sell", "acquisition", "valuation" |
+| **Today** | Daily task management, methods library, cross-domain | "today", daily tasks, productivity methods |
+| **Tracker** | Pipeline heartbeat, decay mechanics, dashboards | "status", "dashboard", project tracking |
+| **Scout** | Market validation, competitive analysis | "validate idea", "should I build", "market research" |
+| **Architect** | Technical architecture, stack selection | "how to build", "architecture", "system design" |
+| **Launch** | Go-to-market, positioning, launch sequencing | "launch", "GTM", "pricing", "Product Hunt" |
+| **Growth** | Growth loops, analytics, optimization | "grow", "scale", "metrics", "experiments" |
+| **Ops** | SOPs, systems, delegation, team | "operations", "systematize", "SOP", "hire" |
+| **Exit** | Exit prep, valuation, due diligence | "exit", "sell", "acquisition", "valuation" |
 
 ---
 
 ## Skill Categories
 
 ### Daily Operations
-- **id8today/** - Daily command center. Manages tasks across ID8 projects, TV production, and life admin. Library of 14 productivity methods with context-aware suggestions.
+- **today/** - Daily command center. Manages tasks across ID8 projects, TV production, and life admin. Library of 14 productivity methods with context-aware suggestions.
 
 ### Pipeline Control
-- **id8tracker/** - The nervous system. Tracks all projects through lifecycle states, enforces quality gates, calculates decay, generates dashboards, runs review rituals.
+- **tracker/** - The nervous system. Tracks all projects through lifecycle states, enforces quality gates, calculates decay, generates dashboards, runs review rituals.
 
 ### Validation
-- **id8scout/** - Market validation engine. Researches TAM/SAM/SOM, analyzes competitors, mines community signals, renders BUILD/PIVOT/KILL verdicts.
+- **scout/** - Market validation engine. Researches TAM/SAM/SOM, analyzes competitors, mines community signals, renders BUILD/PIVOT/KILL verdicts.
 
 ### Build
-- **id8architect/** - Technical design. Creates architecture docs, selects stack, designs data models, produces build roadmaps.
+- **architect/** - Technical design. Creates architecture docs, selects stack, designs data models, produces build roadmaps.
 
 ### Launch
-- **id8launch/** - Go-to-market execution. Positioning, pricing, launch sequencing, landing page copy, press kits.
+- **launch/** - Go-to-market execution. Positioning, pricing, launch sequencing, landing page copy, press kits.
 
 ### Growth
-- **id8growth/** - Scale engine. Growth loops, analytics dashboards, acquisition channels, retention optimization, A/B testing.
+- **growth/** - Scale engine. Growth loops, analytics dashboards, acquisition channels, retention optimization, A/B testing.
 
 ### Operations
-- **id8ops/** - Operational systems. SOPs, delegation frameworks, customer success, team building.
+- **ops/** - Operational systems. SOPs, delegation frameworks, customer success, team building.
 
 ### Exit
-- **id8exit/** - Exit preparation. Valuation, due diligence, data rooms, deal structure, term sheet analysis.
+- **exit/** - Exit preparation. Valuation, due diligence, data rooms, deal structure, term sheet analysis.
 
 ---
 
 ## Pipeline Stages
 
 ```
-                    id8scout
+                    scout
                        |
           [CAPTURED] ──────> [VALIDATING] ──────> [VALIDATED]
                                                        |
-                                                  id8architect
+                                                  architect
                                                        |
                                                [ARCHITECTING]
                                                        |
@@ -66,19 +66,19 @@
                                                        |
                                                  [BUILDING]
                                                        |
-                                                  id8launch
+                                                  launch
                                                        |
                                                 [LAUNCHING]
                                                        |
-                                                  id8growth
+                                                  growth
                                                        |
                                                  [GROWING]
                                                        |
-                                                   id8ops
+                                                   ops
                                                        |
                                                 [OPERATING]
                                                        |
-                                                  id8exit
+                                                  exit
                                                        |
                                                  [EXITING]
                                                        |
@@ -89,7 +89,7 @@
 
 ## Routing Logic
 
-### When to invoke id8today
+### When to invoke today
 - User starts a work day and needs to organize tasks
 - User asks "what should I do today" or "help me prioritize"
 - User wants to apply a productivity method (Eisenhower, GTD, Pomodoro, etc.)
@@ -98,14 +98,14 @@
 - End of day review or tomorrow setup
 - Morning setup ritual
 
-### When to invoke id8tracker
+### When to invoke tracker
 - User asks for "status", "dashboard", or "how's the project"
 - User starts a session (suggest daily pulse if not run today)
 - User wants to create, update, ice, or kill a project
 - After completing any other ID8Labs skill (log activity)
 - Weekly/monthly review rituals
 
-### When to invoke id8scout
+### When to invoke scout
 - User has a new idea to evaluate
 - User asks "should I build X?"
 - User wants market research on a concept
@@ -113,15 +113,15 @@
 - User wants to understand if there's demand
 - Project is in CAPTURED or VALIDATING state
 
-### When to invoke id8architect
-- id8scout returned BUILD verdict
+### When to invoke architect
+- scout returned BUILD verdict
 - User asks "how should I build X?"
 - User needs stack recommendations
 - User needs database schema design
 - User needs API structure
 - Project is in VALIDATED state
 
-### When to invoke id8launch
+### When to invoke launch
 - Product is built and ready for users
 - User asks "how do I launch X?"
 - User needs landing page copy
@@ -130,7 +130,7 @@
 - User preparing for Product Hunt
 - Project is in BUILDING (near complete) or LAUNCHING state
 
-### When to invoke id8growth
+### When to invoke growth
 - Product is live with initial users
 - User asks "how do I grow X?"
 - User needs help with retention/churn
@@ -139,7 +139,7 @@
 - User wants to build viral loops
 - Project is in LAUNCHING or GROWING state
 
-### When to invoke id8ops
+### When to invoke ops
 - Product has enough traction to need systems
 - User is drowning in operational tasks
 - User needs to document processes
@@ -147,7 +147,7 @@
 - User needs customer support strategy
 - Project is in GROWING or OPERATING state
 
-### When to invoke id8exit
+### When to invoke exit
 - User thinking about exit strategy
 - User has received acquisition interest
 - User wants to understand valuation
@@ -163,16 +163,16 @@
 
 | From Skill | Output | To Skill | Input |
 |------------|--------|----------|-------|
-| id8scout | Validation Report (BUILD) | id8architect | Requirements |
-| id8architect | Architecture Doc + Roadmap | 11-stage pipeline | Build plan |
-| 11-stage pipeline | Built product | id8launch | Launch candidate |
-| id8launch | Live product | id8growth | Growth baseline |
-| id8growth | Stable metrics | id8ops | Ops requirements |
-| id8ops | Systematized business | id8exit | Exit candidate |
+| scout | Validation Report (BUILD) | architect | Requirements |
+| architect | Architecture Doc + Roadmap | 11-stage pipeline | Build plan |
+| 11-stage pipeline | Built product | launch | Launch candidate |
+| launch | Live product | growth | Growth baseline |
+| growth | Stable metrics | ops | Ops requirements |
+| ops | Systematized business | exit | Exit candidate |
 
 ### Tracker Integration
 
-ALL skills log activity to id8tracker on completion:
+ALL skills log activity to tracker on completion:
 
 ```
 After completing work:
@@ -187,14 +187,14 @@ After completing work:
 
 | Skill | Primary MCPs | Purpose |
 |-------|--------------|---------|
-| id8today | - | Uses id8tracker for project tasks |
-| id8tracker | Memory | Store cross-project patterns |
-| id8scout | Perplexity, Firecrawl | Market research, competitor scraping |
-| id8architect | - | Uses existing skills (database-design, supabase-expert) |
-| id8launch | Perplexity, Firecrawl | Positioning research, landing page analysis |
-| id8growth | Supabase | Query user data for analysis |
-| id8ops | Supabase | Operational data queries |
-| id8exit | Perplexity, GitHub | Comparable exits, repo cleanup |
+| today | - | Uses tracker for project tasks |
+| tracker | Memory | Store cross-project patterns |
+| scout | Perplexity, Firecrawl | Market research, competitor scraping |
+| architect | - | Uses existing skills (database-design, supabase-expert) |
+| launch | Perplexity, Firecrawl | Positioning research, landing page analysis |
+| growth | Supabase | Query user data for analysis |
+| ops | Supabase | Operational data queries |
+| exit | Perplexity, GitHub | Comparable exits, repo cleanup |
 
 ---
 
@@ -202,13 +202,13 @@ After completing work:
 
 | Skill | Primary Subagent | Purpose |
 |-------|------------------|---------|
-| id8today | operations-manager | Daily task coordination |
-| id8scout | market-intelligence-analyst | Research support |
-| id8architect | backend-architect | Technical design |
-| id8launch | frontend-developer | Landing page copy |
-| id8growth | - | Claude direct |
-| id8ops | operations-manager | Ops coordination |
-| id8exit | strategic-think-tank | Exit strategy |
+| today | operations-manager | Daily task coordination |
+| scout | market-intelligence-analyst | Research support |
+| architect | backend-architect | Technical design |
+| launch | frontend-developer | Landing page copy |
+| growth | - | Claude direct |
+| ops | operations-manager | Ops coordination |
+| exit | strategic-think-tank | Exit strategy |
 
 ---
 
@@ -217,15 +217,15 @@ After completing work:
 ID8Labs works alongside these existing skills:
 
 ### UI/UX
-- **landing-page-designer** - Used by id8launch for conversion-focused pages
+- **landing-page-designer** - Used by launch for conversion-focused pages
 - **ui-builder** - Used during BUILD phase for components
 
 ### Database
-- **database-design** - Used by id8architect for schema patterns
-- **supabase-expert** - Used by id8architect for Supabase-specific patterns
+- **database-design** - Used by architect for schema patterns
+- **supabase-expert** - Used by architect for Supabase-specific patterns
 
 ### Analytics
-- **analytics-tracking** - Used by id8growth for instrumentation
+- **analytics-tracking** - Used by growth for instrumentation
 
 ### Testing
 - **testing-qa** - Used during BUILD phase (11-stage pipeline)
@@ -238,30 +238,30 @@ All ID8Labs skills are invoked as slash commands:
 
 | Command | Skill | Description |
 |---------|-------|-------------|
-| `/today` | id8today | Show today's task view |
-| `/today add <task>` | id8today | Capture a new task |
-| `/today done <task>` | id8today | Mark task complete |
-| `/today apply <method>` | id8today | Apply productivity method |
-| `/today suggest` | id8today | Get context-aware method suggestion |
-| `/today close` | id8today | End-of-day review |
-| `/today tomorrow` | id8today | Set up tomorrow's priorities |
-| `/today week` | id8today | Weekly planning view |
-| `/tracker status` | id8tracker | Show portfolio dashboard |
-| `/tracker pulse` | id8tracker | Daily 2-minute check |
-| `/tracker review` | id8tracker | Weekly 15-minute review |
-| `/tracker strategy` | id8tracker | Monthly 30-minute strategy |
-| `/tracker new <slug> <name>` | id8tracker | Create new project |
-| `/tracker update <slug> <state>` | id8tracker | Transition project state |
-| `/tracker ice <slug>` | id8tracker | Freeze project |
-| `/tracker thaw <slug>` | id8tracker | Revive frozen project |
-| `/tracker kill <slug>` | id8tracker | Terminate project |
-| `/tracker log <slug> <activity>` | id8tracker | Log activity |
-| `/scout <idea>` | id8scout | Validate an idea |
-| `/architect <project>` | id8architect | Design architecture |
-| `/launch <project>` | id8launch | Create launch plan |
-| `/growth <project>` | id8growth | Create growth model |
-| `/ops <project>` | id8ops | Create ops playbook |
-| `/exit <project>` | id8exit | Create exit memo |
+| `/today` | today | Show today's task view |
+| `/today add <task>` | today | Capture a new task |
+| `/today done <task>` | today | Mark task complete |
+| `/today apply <method>` | today | Apply productivity method |
+| `/today suggest` | today | Get context-aware method suggestion |
+| `/today close` | today | End-of-day review |
+| `/today tomorrow` | today | Set up tomorrow's priorities |
+| `/today week` | today | Weekly planning view |
+| `/tracker status` | tracker | Show portfolio dashboard |
+| `/tracker pulse` | tracker | Daily 2-minute check |
+| `/tracker review` | tracker | Weekly 15-minute review |
+| `/tracker strategy` | tracker | Monthly 30-minute strategy |
+| `/tracker new <slug> <name>` | tracker | Create new project |
+| `/tracker update <slug> <state>` | tracker | Transition project state |
+| `/tracker ice <slug>` | tracker | Freeze project |
+| `/tracker thaw <slug>` | tracker | Revive frozen project |
+| `/tracker kill <slug>` | tracker | Terminate project |
+| `/tracker log <slug> <activity>` | tracker | Log activity |
+| `/scout <idea>` | scout | Validate an idea |
+| `/architect <project>` | architect | Design architecture |
+| `/launch <project>` | launch | Create launch plan |
+| `/growth <project>` | growth | Create growth model |
+| `/ops <project>` | ops | Create ops playbook |
+| `/exit <project>` | exit | Create exit memo |
 
 ---
 

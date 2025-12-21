@@ -1,5 +1,5 @@
 ---
-name: id8architect
+name: architect
 description: Technical architecture engine for ID8Labs. Transforms validated ideas into buildable plans optimized for solo builder velocity. Outputs technical specs and phased roadmaps.
 version: 1.0.0
 mcps: []
@@ -19,7 +19,7 @@ Transform validated ideas into concrete, buildable technical plans. Architecture
 
 ## When to Use
 
-- Project has a BUILD verdict from id8scout
+- Project has a BUILD verdict from scout
 - User needs to design system architecture
 - User asks "how should I build this?"
 - User needs database schema design

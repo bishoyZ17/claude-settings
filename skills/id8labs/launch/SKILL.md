@@ -1,5 +1,5 @@
 ---
-name: id8launch
+name: launch
 description: Go-to-market engine for ID8Labs. Transforms built products into successful launches through positioning, pricing, channel strategy, and tactical execution.
 version: 1.0.0
 mcps: [Perplexity, Firecrawl]
@@ -322,7 +322,7 @@ After completing launch planning:
 
 4. **Next steps:**
    - Execute launch plan
-   - After launch, transition to id8growth
+   - After launch, transition to growth
 
 ---
 

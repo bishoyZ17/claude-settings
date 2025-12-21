@@ -21,7 +21,7 @@ The ID8Labs Agent Suite is a collection of 8 interconnected Claude Code skills t
 
 ## The 8 Skills
 
-### 1. ID8Tracker - Pipeline Heartbeat
+### 1. Tracker - Pipeline Heartbeat
 The nervous system of the entire suite. Tracks all projects through lifecycle states, enforces quality gates, calculates decay, and generates dashboards.
 
 **Commands:**
@@ -42,7 +42,7 @@ The nervous system of the entire suite. Tracks all projects through lifecycle st
 
 ---
 
-### 2. ID8Scout - Market Validation
+### 2. Scout - Market Validation
 Transforms ideas into validated (or invalidated) opportunities. Research-heavy, verdict-driven.
 
 **Command:** `/scout <idea>`
@@ -61,7 +61,7 @@ Transforms ideas into validated (or invalidated) opportunities. Research-heavy, 
 
 ---
 
-### 3. ID8Architect - Technical Design
+### 3. Architect - Technical Design
 Transforms validated ideas into buildable technical plans. Optimized for solo builder velocity.
 
 **Command:** `/architect <project>`
@@ -81,7 +81,7 @@ Transforms validated ideas into buildable technical plans. Optimized for solo bu
 
 ---
 
-### 4. ID8Launch - Go-to-Market
+### 4. Launch - Go-to-Market
 Gets built products to market effectively. One channel done well beats five done poorly.
 
 **Command:** `/launch <project>`
@@ -101,7 +101,7 @@ Gets built products to market effectively. One channel done well beats five done
 
 ---
 
-### 5. ID8Growth - Scale Engine
+### 5. Growth - Scale Engine
 Systematic experimentation and optimization. Retention beats acquisition.
 
 **Command:** `/growth <project>`
@@ -124,7 +124,7 @@ Systematic experimentation and optimization. Retention beats acquisition.
 
 ---
 
-### 6. ID8Ops - Operations Systems
+### 6. Ops - Operations Systems
 Build systems, not task lists. If twice, document. If ten times, automate.
 
 **Command:** `/ops <project>`
@@ -145,7 +145,7 @@ Build systems, not task lists. If twice, document. If ten times, automate.
 
 ---
 
-### 7. ID8Exit - Exit Preparation
+### 7. Exit - Exit Preparation
 Position for and execute successful exits. 12-month prep timeline.
 
 **Command:** `/exit <project>`
@@ -164,7 +164,7 @@ Position for and execute successful exits. 12-month prep timeline.
 
 ---
 
-### 8. ID8Today - Daily Operations
+### 8. Today - Daily Operations
 Daily command center for task management across all domains. Context-aware productivity method suggestions.
 
 **Commands:**
@@ -207,12 +207,12 @@ IDEA
   │
   ▼
 ┌─────────────┐
-│  ID8Scout   │  ──▶  BUILD / PIVOT / KILL
+│  Scout   │  ──▶  BUILD / PIVOT / KILL
 └─────────────┘
   │ BUILD
   ▼
 ┌─────────────┐
-│ ID8Architect│  ──▶  Architecture Doc + Roadmap
+│ Architect│  ──▶  Architecture Doc + Roadmap
 └─────────────┘
   │
   ▼
@@ -222,25 +222,25 @@ IDEA
   │
   ▼
 ┌─────────────┐
-│  ID8Launch  │  ──▶  Live Product
+│  Launch  │  ──▶  Live Product
 └─────────────┘
   │
   ▼
 ┌─────────────┐
-│  ID8Growth  │  ──▶  Stable Metrics
+│  Growth  │  ──▶  Stable Metrics
 └─────────────┘
   │
   ▼
 ┌─────────────┐
-│   ID8Ops    │  ──▶  Systematized Business
+│   Ops    │  ──▶  Systematized Business
 └─────────────┘
   │
   ▼
 ┌─────────────┐
-│   ID8Exit   │  ──▶  Successful Exit
+│   Exit   │  ──▶  Successful Exit
 └─────────────┘
 
-Throughout: ID8Tracker monitors all │ ID8Today manages daily execution
+Throughout: Tracker monitors all │ Today manages daily execution
 ```
 
 ---
@@ -291,14 +291,14 @@ All data stored as markdown files for portability and version control:
 
 | Skill | MCPs | Subagents |
 |-------|------|-----------|
-| ID8Tracker | Memory | - |
-| ID8Scout | Perplexity, Firecrawl | market-intelligence-analyst |
-| ID8Architect | - | backend-architect, database-architect |
-| ID8Launch | Perplexity, Firecrawl | frontend-developer |
-| ID8Growth | Supabase | - |
-| ID8Ops | Supabase | operations-manager |
-| ID8Exit | Perplexity, GitHub | strategic-think-tank |
-| ID8Today | - | operations-manager |
+| Tracker | Memory | - |
+| Scout | Perplexity, Firecrawl | market-intelligence-analyst |
+| Architect | - | backend-architect, database-architect |
+| Launch | Perplexity, Firecrawl | frontend-developer |
+| Growth | Supabase | - |
+| Ops | Supabase | operations-manager |
+| Exit | Perplexity, GitHub | strategic-think-tank |
+| Today | - | operations-manager |
 
 ---
 

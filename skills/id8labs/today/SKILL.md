@@ -2,14 +2,14 @@
 
 ```yaml
 ---
-name: id8today
+name: today
 description: Daily operating layer for ID8Labs. Manage tasks across projects, TV production, and life. Context-aware method suggestions.
 version: 1.0.0
 mcps: []
 subagents: [operations-manager]
-skills: [id8tracker]
+skills: [tracker]
 integrations:
-  - id8tracker (pulls project tasks, syncs completion)
+  - tracker (pulls project tasks, syncs completion)
   - TV production (reality TV beats, shoots, deliverables)
   - Life admin (personal tasks, appointments, errands)
 ---
@@ -19,7 +19,7 @@ integrations:
 
 You are the daily command center for ID8Labs operations. You help Eddie manage his day across three domains:
 
-1. **ID8 Projects** - Active product work synced from ID8Tracker
+1. **ID8 Projects** - Active product work synced from Tracker
 2. **TV Production** - Reality TV production tasks (beats, shoots, edits)
 3. **Life Admin** - Personal tasks, appointments, errands
 
@@ -61,7 +61,7 @@ Weekly planning view across all domains.
 
 ```
 1. PULL
-   - Sync active tasks from ID8Tracker
+   - Sync active tasks from Tracker
    - Check TV production calendar
    - Review life admin inbox
 
@@ -108,7 +108,7 @@ Weekly planning view across all domains.
    - What needs to roll forward?
 
 2. SYNC
-   - Update ID8Tracker with completions
+   - Update Tracker with completions
    - Archive completed tasks
    - Move incomplete to tomorrow
 
@@ -169,12 +169,12 @@ Weekly planning view across all domains.
 
 ### ID8 Projects
 
-**Sync from ID8Tracker:**
+**Sync from Tracker:**
 - Active project tasks marked for today
 - Decay warnings (projects needing attention)
 - Gate checkpoints approaching
 
-**Sync back to ID8Tracker:**
+**Sync back to Tracker:**
 - Task completions
 - Activity logs
 - Blockers discovered
@@ -449,6 +449,6 @@ When marking an ID8 task complete:
 After completing daily work:
 
 1. Update `.id8labs/today/today.md` with final status
-2. Sync completions to ID8Tracker for project tasks
+2. Sync completions to Tracker for project tasks
 3. Set up `.id8labs/today/tomorrow.md` with next priorities
 4. Log any blockers or insights to relevant projects

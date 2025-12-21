@@ -1,5 +1,5 @@
 ---
-name: id8growth
+name: growth
 description: Growth engine for ID8Labs. Systematic experimentation and optimization to scale products through data-driven decisions, retention focus, and sustainable acquisition channels.
 version: 1.0.0
 mcps: [Supabase, Perplexity]
@@ -311,7 +311,7 @@ After completing growth analysis:
 4. **Next steps:**
    - Execute top-priority experiments
    - Review results weekly
-   - When stable, transition to id8ops
+   - When stable, transition to ops
 
 ---
 

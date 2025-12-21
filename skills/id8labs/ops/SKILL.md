@@ -1,5 +1,5 @@
 ---
-name: id8ops
+name: ops
 description: Operations engine for ID8Labs. Build systems that run without consuming you. Document, automate, delegate - in that order.
 version: 1.0.0
 mcps: [Supabase]
@@ -328,7 +328,7 @@ After completing operations setup:
 4. **Next steps:**
    - Execute SOPs consistently
    - Review and improve weekly
-   - When exit opportunity arises, transition to id8exit
+   - When exit opportunity arises, transition to exit
 
 ---
 

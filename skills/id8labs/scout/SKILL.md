@@ -1,5 +1,5 @@
 ---
-name: id8scout
+name: scout
 description: Market validation engine for ID8Labs. Transforms raw ideas into validated (or invalidated) opportunities through systematic research. Returns BUILD/PIVOT/KILL verdicts with evidence.
 version: 1.0.0
 mcps: [Perplexity, Firecrawl, GitHub]

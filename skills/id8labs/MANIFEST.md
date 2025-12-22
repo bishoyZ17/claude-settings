@@ -1,6 +1,6 @@
 # ID8Labs Agent Suite - Manifest
 
-**Version:** 1.0.0
+**Version:** 1.2.0
 **Purpose:** Complete idea-to-exit pipeline for ID8Labs products
 **Philosophy:** Claude Code IS the orchestrator. Each skill shapes Claude's approach for a specific lifecycle phase.
 
@@ -18,6 +18,7 @@
 | **Growth** | Growth loops, analytics, optimization | "grow", "scale", "metrics", "experiments" |
 | **Ops** | SOPs, systems, delegation, team | "operations", "systematize", "SOP", "hire" |
 | **Exit** | Exit prep, valuation, due diligence | "exit", "sell", "acquisition", "valuation" |
+| **LLC Ops** | Entity operations, compliance, tax strategy | "LLC", "taxes", "expenses", "compliance", "filing" |
 
 ---
 
@@ -46,6 +47,9 @@
 
 ### Exit
 - **exit/** - Exit preparation. Valuation, due diligence, data rooms, deal structure, term sheet analysis.
+
+### Entity Operations
+- **llc-ops/** - LLC operations for ID8Labs LLC (Florida single-member). 9 specialized agents providing PhD-level expertise: Sentinel (compliance), Ledger (accounting), Filer (procedures), Advisor (legal/tax), Strategist (tax optimization), Guardian (risk), Comptroller (financial), Monitor (regulatory), Mentor (teaching).
 
 ---
 
@@ -155,6 +159,16 @@
 - User evaluating term sheet
 - Project is in OPERATING or EXITING state
 
+### When to invoke llc-ops
+- User mentions LLC, taxes, expenses, deductions, compliance
+- User asks about deadlines, annual reports, estimated taxes
+- User wants to log/categorize an expense
+- User needs filing guidance (EIN, 1099, annual report)
+- User asks tax strategy questions (S-Corp, QBI, retirement)
+- User wants to understand LLC operations, liability, protection
+- User asks for financial health check (runway, cash flow)
+- User wants to learn about business operations (invoke Mentor)
+
 ---
 
 ## Skill Relationships
@@ -195,6 +209,7 @@ After completing work:
 | growth | Supabase | Query user data for analysis |
 | ops | Supabase | Operational data queries |
 | exit | Perplexity, GitHub | Comparable exits, repo cleanup |
+| llc-ops | Firecrawl, Notion (planned) | Regulatory research, expense tracking |
 
 ---
 
@@ -209,6 +224,7 @@ After completing work:
 | growth | - | Claude direct |
 | ops | operations-manager | Ops coordination |
 | exit | strategic-think-tank | Exit strategy |
+| llc-ops | - | 9 internal expert agents |
 
 ---
 
@@ -262,6 +278,15 @@ All ID8Labs skills are invoked as slash commands:
 | `/growth <project>` | growth | Create growth model |
 | `/ops <project>` | ops | Create ops playbook |
 | `/exit <project>` | exit | Create exit memo |
+| `sentinel: <query>` | llc-ops | Check deadlines, compliance |
+| `ledger: <expense>` | llc-ops | Categorize expenses |
+| `filer: <filing>` | llc-ops | Step-by-step filing guide |
+| `advisor: <question>` | llc-ops | Legal/tax counsel |
+| `strategist: <goal>` | llc-ops | Tax optimization |
+| `guardian: <risk>` | llc-ops | Risk & protection |
+| `comptroller: <query>` | llc-ops | Financial health |
+| `monitor: <topic>` | llc-ops | Regulatory updates |
+| `mentor: <topic>` | llc-ops | Learn LLC operations |
 
 ---
 
@@ -301,4 +326,4 @@ The goal: Make building repeatable, teachable, and finishable.
 
 ---
 
-*Manifest Version 1.1.0 - Updated 2025-12-21 (Added ID8TODAY)*
+*Manifest Version 1.2.0 - Updated 2025-12-21 (Added LLC Ops: 9-agent expert system for entity operations)*

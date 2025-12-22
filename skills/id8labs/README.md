@@ -2,7 +2,7 @@
 
 **Complete idea-to-exit pipeline for solo builders**
 
-The ID8Labs Agent Suite is a collection of 8 interconnected Claude Code skills that manage the entire product lifecycle - from initial idea validation through successful exit. Built for AI-augmented solo builders who want structure without bureaucracy.
+The ID8Labs Agent Suite is a collection of 9 interconnected Claude Code skills that manage the entire product lifecycle - from initial idea validation through successful exit. Built for AI-augmented solo builders who want structure without bureaucracy.
 
 ---
 
@@ -19,7 +19,7 @@ The ID8Labs Agent Suite is a collection of 8 interconnected Claude Code skills t
 
 ---
 
-## The 8 Skills
+## The 9 Skills
 
 ### 1. Tracker - Pipeline Heartbeat
 The nervous system of the entire suite. Tracks all projects through lifecycle states, enforces quality gates, calculates decay, and generates dashboards.
@@ -200,6 +200,37 @@ Daily command center for task management across all domains. Context-aware produ
 
 ---
 
+### 9. LLC Ops - Entity Operations
+Expert LLC operations management for ID8Labs LLC. 9 specialized agents providing PhD-level expertise in compliance, tax strategy, asset protection, and business operations.
+
+**Agent Roster:**
+| Agent | Role | Expertise |
+|-------|------|-----------|
+| **Sentinel** | Compliance Radar | Deadlines, audit windows |
+| **Ledger** | Accounting Strategist | Expenses, deductions |
+| **Filer** | Procedures Expert | Step-by-step filings |
+| **Advisor** | Legal/Tax Counsel | Structure decisions |
+| **Strategist** | Tax Optimizer | Proactive planning |
+| **Guardian** | Risk & Protection | Insurance, liability |
+| **Comptroller** | Financial Officer | Cash flow, runway |
+| **Monitor** | Regulatory Tracker | Law changes, IRS updates |
+| **Mentor** | Teaching Partner | Learning, proficiency |
+
+**Quick Dispatch:**
+- `sentinel: what's coming up?` - Check deadlines
+- `ledger: categorize $500 MacBook charger` - Expense categorization
+- `filer: walk me through 1099-NEC` - Filing guidance
+- `advisor: should I elect S-Corp?` - Strategic counsel
+- `strategist: minimize taxes legally` - Tax optimization
+- `guardian: what insurance do I need?` - Risk assessment
+- `comptroller: what's my runway?` - Financial health
+- `monitor: tax law changes?` - Regulatory updates
+- `mentor: explain estimated taxes` - Learning mode
+
+**Entity:** ID8Labs LLC (Florida single-member, formed Jan 2025)
+
+---
+
 ## Pipeline Flow
 
 ```
@@ -299,6 +330,7 @@ All data stored as markdown files for portability and version control:
 | Ops | Supabase | operations-manager |
 | Exit | Perplexity, GitHub | strategic-think-tank |
 | Today | - | operations-manager |
+| LLC Ops | Firecrawl | 9 internal expert agents |
 
 ---
 
@@ -360,11 +392,11 @@ All data stored as markdown files for portability and version control:
 
 ## Version
 
-**Current:** 1.1.0
+**Current:** 1.2.0
 **Last Updated:** 2025-12-21
-**Skills:** 8
+**Skills:** 9 (including LLC Ops with 9 internal expert agents)
 **Methods:** 14
-**Files:** 83
+**Files:** 94+
 
 ---
 

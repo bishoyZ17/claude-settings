@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "description": "Skills manifest for syncing Claude Code skills across machines",
+  "lastUpdated": "2024-12-22T21:00:00Z",
+  "skills": {
+    "llc-ops": {
+      "name": "LLC Ops",
+      "description": "Expert LLC operations management - 9 specialized agents for compliance, tax strategy, and business operations",
+      "source": "github",
+      "repository": "eddiebe147/llc-ops",
+      "branch": "main",
+      "path": "skills/llc-ops",
+      "installPath": "~/.claude/skills/llc-ops",
+      "version": "2.0.0",
+      "installed": true,
+      "lastSync": "2024-12-22T21:00:00Z"
+    },
+    "landing-page-designer": {
+      "name": "Landing Page Designer",
+      "description": "High-converting landing page design specialist",
+      "source": "local",
+      "installPath": "~/.claude/skills/landing-page-designer",
+      "installed": true
+    },
+    "omni-vu": {
+      "name": "Omni VU",
+      "description": "Screen capture, AI vision analysis, and GUI automation for macOS",
+      "source": "local",
+      "installPath": "~/.claude/skills/omni-vu",
+      "installed": true
+    },
+    "word-processor-expert": {
+      "name": "Word Processor Expert",
+      "description": "Expert guide for building professional word processors with Tiptap/ProseMirror",
+      "source": "local",
+      "installPath": "~/.claude/skills/word-processor-expert",
+      "installed": true
+    },
+    "mcp-builder": {
+      "name": "MCP Builder",
+      "description": "Guide for creating high-quality MCP servers",
+      "source": "local",
+      "installPath": "~/.claude/skills/mcp-builder",
+      "installed": true
+    },
+    "id8labs": {
+      "name": "ID8Labs",
+      "description": "ID8Labs project-specific skill",
+      "source": "local",
+      "installPath": "~/.claude/skills/id8labs",
+      "installed": true
+    }
+  },
+  "syncInstructions": {
+    "description": "To sync skills to a new machine:",
+    "steps": [
+      "1. Clone eddiebe147/claude-settings to ~/.claude/",
+      "2. For GitHub-sourced skills, run: git clone [repo] /tmp/skill && cp -r /tmp/skill/[path] ~/.claude/skills/",
+      "3. For llc-ops specifically: git clone git@github.com:eddiebe147/llc-ops.git /tmp/llc-ops && cp -r /tmp/llc-ops/skills/llc-ops ~/.claude/skills/"
+    ]
+  }
+}

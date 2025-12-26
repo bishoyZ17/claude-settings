@@ -1,9 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "description": "Complete skills manifest for syncing Claude Code skills across machines",
-  "lastUpdated": "2025-12-22T21:15:00Z",
+  "lastUpdated": "2025-12-26T12:00:00Z",
   "totalSkills": 20,
+  "totalAgents": 4,
   "categories": {
     "business-ops": ["llc-ops", "id8labs"],
     "nextjs-stack": ["nextjs-project-manager", "api-design", "database-design", "supabase-expert", "deployment-automation"],
@@ -11,7 +12,11 @@
     "features": ["file-uploads", "email-notifications", "real-time-features", "analytics-tracking"],
     "quality": ["testing-qa", "error-monitoring"],
     "billing": ["billing-security-auditor", "payment-flow-debugger", "subscription-lifecycle-manager"],
-    "tooling": ["mcp-builder"]
+    "tooling": ["mcp-builder"],
+    "senior-devs": ["nextjs-senior-dev"],
+    "image-generation": ["nana-image-generator"],
+    "social-media": ["social-media-manager"],
+    "content-production": ["notebooklm-producer"]
   },
   "skills": {
     "llc-ops": {
@@ -202,13 +207,64 @@
       "category": "tooling"
     }
   },
+  "agents": {
+    "nextjs-senior-dev": {
+      "name": "NEXUS - Next.js Senior Developer",
+      "description": "Principal-level Next.js 14+ specialist. Use for complex App Router patterns, RSC optimization, middleware debugging, and architecture decisions.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "agents/nextjs-senior-dev.md",
+      "installPath": "~/.claude/agents/nextjs-senior-dev.md",
+      "version": "1.0.0",
+      "category": "senior-devs",
+      "model": "sonnet",
+      "color": "blue"
+    },
+    "nana-image-generator": {
+      "name": "NANO - NANA Image Generator",
+      "description": "Expert operator for NANA (Nana Banana Pro) image generation model. Crafts optimized prompts, selects styles, and manages image generation workflows.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "agents/nana-image-generator.md",
+      "installPath": "~/.claude/agents/nana-image-generator.md",
+      "version": "1.0.0",
+      "category": "image-generation",
+      "model": "sonnet",
+      "color": "yellow"
+    },
+    "social-media-manager": {
+      "name": "ECHO - Social Media Manager",
+      "description": "Strategic social media manager for multi-platform content creation, engagement optimization, and brand voice management.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "agents/social-media-manager.md",
+      "installPath": "~/.claude/agents/social-media-manager.md",
+      "version": "1.0.0",
+      "category": "social-media",
+      "model": "sonnet",
+      "color": "purple"
+    },
+    "notebooklm-producer": {
+      "name": "OPUS - NotebookLM Producer",
+      "description": "Creates audio and video assets using Google NotebookLM. Handles Audio Overviews (Deep Dive, Brief, Critique, Debate), video generation, and interactive sessions.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "agents/notebooklm-producer.md",
+      "installPath": "~/.claude/agents/notebooklm-producer.md",
+      "version": "1.0.0",
+      "category": "content-production",
+      "model": "sonnet",
+      "color": "green"
+    }
+  },
   "syncInstructions": {
     "description": "To sync skills to a new machine:",
     "steps": [
       "1. Clone: git clone https://github.com/eddiebe147/claude-settings.git ~/Development/claude-settings",
       "2. Sync all skills: cp -r ~/Development/claude-settings/skills/* ~/.claude/skills/",
-      "3. Verify: ls ~/.claude/skills/"
+      "3. Sync all agents: cp -r ~/Development/claude-settings/agents/* ~/.claude/agents/",
+      "4. Verify: ls ~/.claude/skills/ && ls ~/.claude/agents/"
     ],
-    "quickSync": "git clone https://github.com/eddiebe147/claude-settings.git /tmp/cs && cp -r /tmp/cs/skills/* ~/.claude/skills/ && rm -rf /tmp/cs"
+    "quickSync": "git clone https://github.com/eddiebe147/claude-settings.git /tmp/cs && cp -r /tmp/cs/skills/* ~/.claude/skills/ && cp -r /tmp/cs/agents/* ~/.claude/agents/ && rm -rf /tmp/cs"
   }
 }

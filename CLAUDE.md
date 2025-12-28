@@ -210,9 +210,28 @@ Then automatically:
 
 This pipeline governs ALL ID8Labs product development. Follow it without exception.
 
-## The 11 Stages
+## The 12 Stages
 
 Every project flows through these stages in order. Hard stops at each gate.
+
+### Stage 0: Discovery (Client Projects Only)
+**When:** Building for someone other than yourself (client, colleague, stakeholder)
+**Skip if:** Building your own product — go straight to Stage 1
+
+**Gate:** You deeply understand the person and their problem before touching code.
+
+**Process:**
+1. Run the discovery interview (see `~/.claude/CLIENT_PROJECT_TEMPLATE.md`)
+2. Complete the Client Profile (who they are, what they want, how they communicate)
+3. Document look/feel preferences and constraints
+4. Create project CLAUDE.md from template
+5. Create TECHNICAL.md for your stack decisions
+
+**Checkpoint:** "Can I explain what we're building and why — in their words, not mine?"
+
+**Key principle:** The client is the expert on *what* they want. You're the expert on *how* to build it. Stage 0 ensures you understand their world before applying your expertise.
+
+---
 
 ### Stage 1: Concept Lock
 **Gate:** One sentence defines the problem and who it's for.
@@ -312,6 +331,8 @@ When user says:
 - "pipeline status" → Report current stage and next checkpoint
 - "checkpoint cleared" → Advance to next stage, update PIPELINE_STATUS.md
 - "skip to [stage]" → Require reason, log override, proceed
+- "client project" → Start Stage 0 discovery using CLIENT_PROJECT_TEMPLATE.md
+- "my project" → Skip Stage 0, go directly to Stage 1
 
 ---
 

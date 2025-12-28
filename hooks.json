@@ -14,12 +14,16 @@
         "~/.claude/hooks/progress-report.sh",
         "~/.claude/hooks/accessibility-check.sh",
         "~/.claude/hooks/performance-alert.sh"
+      ],
+      "Bash": [
+        "~/.claude/hooks/claude-corner-observer.sh"
       ]
     },
     "user-prompt-submit": [
       "~/.claude/hooks/pre-task-check.sh",
       "~/.claude/hooks/auto-git-workflow.sh"
     ],
-    "pre-pr-creation": "~/.claude/hooks/deployment-check.sh"
+    "pre-pr-creation": "~/.claude/hooks/deployment-check.sh",
+    "post-pr-creation": "~/.claude/hooks/claude-corner-observer.sh milestone"
   }
 }

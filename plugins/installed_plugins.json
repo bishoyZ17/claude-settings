@@ -1,149 +1,203 @@
 {
-  "version": 1,
+  "version": 2,
   "plugins": {
-    "agent-sdk-dev@claude-code-plugins": {
-      "version": "1.0.0",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-plugins/plugins/agent-sdk-dev",
-      "gitCommitSha": "8462b0700b9e8c649d0669609fb8052444cec798",
-      "isLocal": true
-    },
-    "pr-review-toolkit@claude-code-plugins": {
-      "version": "1.0.0",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-plugins/plugins/pr-review-toolkit",
-      "gitCommitSha": "8462b0700b9e8c649d0669609fb8052444cec798",
-      "isLocal": true
-    },
-    "commit-commands@claude-code-plugins": {
-      "version": "unknown",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-plugins/plugins/commit-commands",
-      "gitCommitSha": "8462b0700b9e8c649d0669609fb8052444cec798",
-      "isLocal": true
-    },
-    "feature-dev@claude-code-plugins": {
-      "version": "1.0.0",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-plugins/plugins/feature-dev",
-      "gitCommitSha": "8462b0700b9e8c649d0669609fb8052444cec798",
-      "isLocal": true
-    },
-    "security-guidance@claude-code-plugins": {
-      "version": "1.0.0",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-plugins/plugins/security-guidance",
-      "gitCommitSha": "8462b0700b9e8c649d0669609fb8052444cec798",
-      "isLocal": true
-    },
-    "git-workflow@claude-code-templates": {
-      "version": "unknown",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-templates/",
-      "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
-      "isLocal": true
-    },
-    "nextjs-vercel-pro@claude-code-templates": {
-      "version": "unknown",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-templates/",
-      "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
-      "isLocal": true
-    },
-    "security-pro@claude-code-templates": {
-      "version": "unknown",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-templates/",
-      "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
-      "isLocal": true
-    },
-    "testing-suite@claude-code-templates": {
-      "version": "unknown",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-templates/",
-      "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
-      "isLocal": true
-    },
-    "supabase-toolkit@claude-code-templates": {
-      "version": "unknown",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-templates/",
-      "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
-      "isLocal": true
-    },
-    "project-management-suite@claude-code-templates": {
-      "version": "unknown",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-templates/",
-      "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
-      "isLocal": true
-    },
-    "devops-automation@claude-code-templates": {
-      "version": "unknown",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-templates/",
-      "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
-      "isLocal": true
-    },
-    "ai-ml-toolkit@claude-code-templates": {
-      "version": "unknown",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-templates/",
-      "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
-      "isLocal": true
-    },
-    "documentation-generator@claude-code-templates": {
-      "version": "unknown",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-templates/",
-      "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
-      "isLocal": true
-    },
-    "performance-optimizer@claude-code-templates": {
-      "version": "unknown",
-      "installedAt": "2025-10-24T03:25:56.389Z",
-      "lastUpdated": "2025-10-24T03:25:56.389Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-templates/",
-      "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
-      "isLocal": true
-    },
-    "learning-output-style@claude-code-plugins": {
-      "version": "1.0.0",
-      "installedAt": "2025-11-16T23:11:02.830Z",
-      "lastUpdated": "2025-11-16T23:11:02.830Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-plugins/plugins/learning-output-style",
-      "gitCommitSha": "5dd91a9fe23cf68da641cc4f01d90931c0f530ce",
-      "isLocal": true
-    },
-    "code-review@claude-code-plugins": {
-      "version": "1.0.0",
-      "installedAt": "2025-11-16T23:11:02.830Z",
-      "lastUpdated": "2025-11-16T23:11:02.830Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-plugins/plugins/code-review",
-      "gitCommitSha": "5dd91a9fe23cf68da641cc4f01d90931c0f530ce",
-      "isLocal": true
-    },
-    "frontend-design@claude-code-plugins": {
-      "version": "1.0.0",
-      "installedAt": "2025-11-16T23:11:02.830Z",
-      "lastUpdated": "2025-11-16T23:11:02.830Z",
-      "installPath": "/Users/eddiebelaval/.claude/plugins/marketplaces/claude-code-plugins/plugins/frontend-design",
-      "gitCommitSha": "5dd91a9fe23cf68da641cc4f01d90931c0f530ce",
-      "isLocal": true
-    }
+    "agent-sdk-dev@claude-code-plugins": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-plugins/agent-sdk-dev/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "8462b0700b9e8c649d0669609fb8052444cec798",
+        "isLocal": true
+      }
+    ],
+    "pr-review-toolkit@claude-code-plugins": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-plugins/pr-review-toolkit/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "8462b0700b9e8c649d0669609fb8052444cec798",
+        "isLocal": true
+      }
+    ],
+    "commit-commands@claude-code-plugins": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-plugins/commit-commands/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-12-24T15:05:42.798Z",
+        "gitCommitSha": "8462b0700b9e8c649d0669609fb8052444cec798",
+        "isLocal": true
+      }
+    ],
+    "feature-dev@claude-code-plugins": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-plugins/feature-dev/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "8462b0700b9e8c649d0669609fb8052444cec798",
+        "isLocal": true
+      }
+    ],
+    "security-guidance@claude-code-plugins": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-plugins/security-guidance/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "8462b0700b9e8c649d0669609fb8052444cec798",
+        "isLocal": true
+      }
+    ],
+    "git-workflow@claude-code-templates": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-templates/git-workflow/unknown",
+        "version": "unknown",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
+        "isLocal": true
+      }
+    ],
+    "nextjs-vercel-pro@claude-code-templates": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-templates/nextjs-vercel-pro/unknown",
+        "version": "unknown",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
+        "isLocal": true
+      }
+    ],
+    "security-pro@claude-code-templates": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-templates/security-pro/unknown",
+        "version": "unknown",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
+        "isLocal": true
+      }
+    ],
+    "testing-suite@claude-code-templates": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-templates/testing-suite/unknown",
+        "version": "unknown",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
+        "isLocal": true
+      }
+    ],
+    "supabase-toolkit@claude-code-templates": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-templates/supabase-toolkit/unknown",
+        "version": "unknown",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
+        "isLocal": true
+      }
+    ],
+    "project-management-suite@claude-code-templates": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-templates/project-management-suite/unknown",
+        "version": "unknown",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
+        "isLocal": true
+      }
+    ],
+    "devops-automation@claude-code-templates": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-templates/devops-automation/unknown",
+        "version": "unknown",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
+        "isLocal": true
+      }
+    ],
+    "ai-ml-toolkit@claude-code-templates": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-templates/ai-ml-toolkit/unknown",
+        "version": "unknown",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
+        "isLocal": true
+      }
+    ],
+    "documentation-generator@claude-code-templates": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-templates/documentation-generator/unknown",
+        "version": "unknown",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
+        "isLocal": true
+      }
+    ],
+    "performance-optimizer@claude-code-templates": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-templates/performance-optimizer/unknown",
+        "version": "unknown",
+        "installedAt": "2025-10-24T03:25:56.389Z",
+        "lastUpdated": "2025-10-24T03:25:56.389Z",
+        "gitCommitSha": "3fa7ed13d4d15cb44d766eb671ffb3c54c8861cf",
+        "isLocal": true
+      }
+    ],
+    "learning-output-style@claude-code-plugins": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-plugins/learning-output-style/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2025-11-16T23:11:02.830Z",
+        "lastUpdated": "2025-11-16T23:11:02.830Z",
+        "gitCommitSha": "5dd91a9fe23cf68da641cc4f01d90931c0f530ce",
+        "isLocal": true
+      }
+    ],
+    "code-review@claude-code-plugins": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-plugins/code-review/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2025-11-16T23:11:02.830Z",
+        "lastUpdated": "2025-11-16T23:11:02.830Z",
+        "gitCommitSha": "5dd91a9fe23cf68da641cc4f01d90931c0f530ce",
+        "isLocal": true
+      }
+    ],
+    "frontend-design@claude-code-plugins": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-code-plugins/frontend-design/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2025-11-16T23:11:02.830Z",
+        "lastUpdated": "2025-11-16T23:11:02.830Z",
+        "gitCommitSha": "5dd91a9fe23cf68da641cc4f01d90931c0f530ce",
+        "isLocal": true
+      }
+    ]
   }
 }

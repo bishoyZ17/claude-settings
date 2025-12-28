@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "2.2.0",
+  "description": "Complete skills manifest for syncing Claude Code skills across machines",
+  "lastUpdated": "2025-12-26T17:00:00Z",
+  "totalSkills": 20,
+  "totalAgents": 39,
+  "categories": {
+    "business-ops": ["llc-ops", "id8labs"],
+    "nextjs-stack": ["nextjs-project-manager", "api-design", "database-design", "supabase-expert", "deployment-automation"],
+    "ui-ux": ["ui-builder", "state-management", "performance-optimization"],
+    "features": ["file-uploads", "email-notifications", "real-time-features", "analytics-tracking"],
+    "quality": ["testing-qa", "error-monitoring"],
+    "billing": ["billing-security-auditor", "payment-flow-debugger", "subscription-lifecycle-manager"],
+    "tooling": ["mcp-builder"],
+    "social-media": ["social-media-manager", "x-viral-optimizer"],
+    "image-generation": ["nana-image-generator"],
+    "senior-devs": ["nextjs-senior-dev"],
+    "content-production": ["notebooklm-producer"]
+  },
+  "skills": {
+    "llc-ops": {
+      "name": "LLC Ops",
+      "description": "Expert LLC operations management for ID8Labs LLC (Florida single-member LLC). 9 specialized agents for compliance, tax strategy, asset protection, and business operations.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/llc-ops",
+      "installPath": "~/.claude/skills/llc-ops",
+      "version": "2.0.0",
+      "category": "business-ops",
+      "triggers": ["LLC", "taxes", "expenses", "annual report", "EIN", "compliance", "bookkeeping", "deductions", "filing", "sunbiz", "quarterly", "S-Corp", "retirement", "audit", "insurance", "cash flow"]
+    },
+    "id8labs": {
+      "name": "ID8Labs Agent Suite",
+      "description": "Complete idea-to-exit pipeline for solo builders. 9 interconnected agents managing the entire product lifecycle.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/id8labs",
+      "installPath": "~/.claude/skills/id8labs",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "agents": ["architect", "exit", "growth", "launch", "ops", "scout", "today", "tracker"]
+    },
+    "nextjs-project-manager": {
+      "name": "Next.js Project Manager",
+      "description": "Expert guide for Next.js 14+ App Router projects. Use when building features, routing, server/client components, forms, layouts, or debugging Next.js-specific issues.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/nextjs-project-manager",
+      "installPath": "~/.claude/skills/nextjs-project-manager",
+      "category": "nextjs-stack"
+    },
+    "api-design": {
+      "name": "API Design",
+      "description": "Expert guide for RESTful API design, Next.js API routes, error handling, validation, and best practices. Use when building endpoints, handling requests, or designing API architecture.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/api-design",
+      "installPath": "~/.claude/skills/api-design",
+      "category": "nextjs-stack"
+    },
+    "database-design": {
+      "name": "Database Design",
+      "description": "Expert guide for database schema design, Supabase/PostgreSQL best practices, RLS policies, and optimizations. Use when designing tables, relationships, or implementing data models.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/database-design",
+      "installPath": "~/.claude/skills/database-design",
+      "category": "nextjs-stack"
+    },
+    "supabase-expert": {
+      "name": "Supabase Expert",
+      "description": "Expert guide for Supabase integration - database schemas, RLS policies, auth, Edge Functions, and real-time subscriptions. Use when working with Supabase backend features.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/supabase-expert",
+      "installPath": "~/.claude/skills/supabase-expert",
+      "category": "nextjs-stack"
+    },
+    "deployment-automation": {
+      "name": "Deployment Automation",
+      "description": "Expert guide for deploying Next.js apps to Vercel, managing environments, CI/CD pipelines, and production best practices. Use when deploying, setting up automation, or managing production.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/deployment-automation",
+      "installPath": "~/.claude/skills/deployment-automation",
+      "category": "nextjs-stack"
+    },
+    "ui-builder": {
+      "name": "UI Builder",
+      "description": "Expert guide for building beautiful, responsive UI with React, Tailwind CSS, Shadcn/ui, and modern design patterns. Use when creating components, layouts, animations, or styling.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/ui-builder",
+      "installPath": "~/.claude/skills/ui-builder",
+      "category": "ui-ux"
+    },
+    "state-management": {
+      "name": "State Management",
+      "description": "Expert guide for React state management with Zustand, Context, and modern patterns. Use when managing global state, forms, complex UI state, or optimizing re-renders.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/state-management",
+      "installPath": "~/.claude/skills/state-management",
+      "category": "ui-ux"
+    },
+    "performance-optimization": {
+      "name": "Performance Optimization",
+      "description": "Expert guide for optimizing Next.js performance - images, fonts, code splitting, caching, and Core Web Vitals. Use when improving load times or debugging performance issues.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/performance-optimization",
+      "installPath": "~/.claude/skills/performance-optimization",
+      "category": "ui-ux"
+    },
+    "file-uploads": {
+      "name": "File Uploads",
+      "description": "Expert guide for handling file uploads, image optimization, cloud storage (Supabase, S3, Cloudinary), and file management. Use when implementing file upload features or managing user assets.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/file-uploads",
+      "installPath": "~/.claude/skills/file-uploads",
+      "category": "features"
+    },
+    "email-notifications": {
+      "name": "Email Notifications",
+      "description": "Expert guide for sending transactional emails, creating templates, scheduling notifications, and email best practices. Use when implementing email functionality, notifications, or campaigns.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/email-notifications",
+      "installPath": "~/.claude/skills/email-notifications",
+      "category": "features"
+    },
+    "real-time-features": {
+      "name": "Real-Time Features",
+      "description": "Expert guide for real-time features using Supabase Realtime, WebSockets, live updates, presence, and collaborative features. Use when building chat, live updates, or collaborative apps.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/real-time-features",
+      "installPath": "~/.claude/skills/real-time-features",
+      "category": "features"
+    },
+    "analytics-tracking": {
+      "name": "Analytics Tracking",
+      "description": "Expert guide for tracking user analytics, events, conversions, A/B testing, and data-driven insights. Use when implementing analytics, tracking user behavior, or optimizing conversions.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/analytics-tracking",
+      "installPath": "~/.claude/skills/analytics-tracking",
+      "category": "features"
+    },
+    "testing-qa": {
+      "name": "Testing & QA",
+      "description": "Expert guide for testing Next.js applications with Playwright, Jest, and React Testing Library. Use when writing tests, debugging test failures, or setting up test infrastructure.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/testing-qa",
+      "installPath": "~/.claude/skills/testing-qa",
+      "category": "quality"
+    },
+    "error-monitoring": {
+      "name": "Error Monitoring",
+      "description": "Expert guide for error handling, logging, monitoring, and debugging. Use when implementing error boundaries, logging systems, or integrating monitoring tools like Sentry.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/error-monitoring",
+      "installPath": "~/.claude/skills/error-monitoring",
+      "category": "quality"
+    },
+    "billing-security-auditor": {
+      "name": "Billing Security Auditor",
+      "description": "Audit billing code for security vulnerabilities, validate inputs, and ensure payment security best practices.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/billing-security-auditor.md",
+      "installPath": "~/.claude/skills/billing-security-auditor.md",
+      "category": "billing",
+      "type": "file"
+    },
+    "payment-flow-debugger": {
+      "name": "Payment Flow Debugger",
+      "description": "Debug payment issues, trace checkout flows, and analyze webhook failures in billing systems.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/payment-flow-debugger.md",
+      "installPath": "~/.claude/skills/payment-flow-debugger.md",
+      "category": "billing",
+      "type": "file"
+    },
+    "subscription-lifecycle-manager": {
+      "name": "Subscription Lifecycle Manager",
+      "description": "Handle subscription state changes, tier migrations, cancellations, and edge cases in the billing lifecycle.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/subscription-lifecycle-manager.md",
+      "installPath": "~/.claude/skills/subscription-lifecycle-manager.md",
+      "category": "billing",
+      "type": "file"
+    },
+    "mcp-builder": {
+      "name": "MCP Builder",
+      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services. Use when building MCP servers in Python (FastMCP) or Node/TypeScript.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/mcp-builder",
+      "installPath": "~/.claude/skills/mcp-builder",
+      "category": "tooling"
+    }
+  },
+  "agents": {
+    "nextjs-senior-dev": {
+      "name": "NEXUS - Senior Next.js Developer",
+      "description": "Principal-level Next.js 14+ App Router specialist. Handles architecture decisions, performance optimization, complex patterns, debugging production issues, and enterprise-grade features.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "agents/nextjs-senior-dev.md",
+      "installPath": "~/.claude/agents/nextjs-senior-dev.md",
+      "version": "1.0.0",
+      "category": "senior-devs",
+      "model": "sonnet",
+      "triggers": ["Next.js", "App Router", "RSC", "Server Components", "hydration", "SSR", "ISR", "middleware"]
+    },
+    "nana-image-generator": {
+      "name": "NANO - NANA Image Generation Specialist",
+      "description": "Expert operator for the NANA (Nana Banana Pro) image generation model. Handles prompt crafting, style selection, aspect ratios, batch generation, and image workflows.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "agents/nana-image-generator.md",
+      "installPath": "~/.claude/agents/nana-image-generator.md",
+      "version": "1.0.0",
+      "category": "image-generation",
+      "model": "sonnet",
+      "triggers": ["NANA", "image generation", "generate image", "AI image", "prompt engineering", "product mockup", "hero image"]
+    },
+    "social-media-manager": {
+      "name": "ECHO - Social Media Manager",
+      "description": "Strategic social media manager for content creation, posting strategy, and engagement across X, LinkedIn, Instagram, and TikTok.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "agents/social-media-manager.md",
+      "installPath": "~/.claude/agents/social-media-manager.md",
+      "version": "1.0.0",
+      "category": "social-media",
+      "model": "sonnet",
+      "triggers": ["social media", "post", "tweet", "LinkedIn", "Instagram", "TikTok", "engagement", "content calendar"]
+    },
+    "notebooklm-producer": {
+      "name": "OPUS - NotebookLM Content Producer",
+      "description": "Creates audio and video assets using Google NotebookLM. Handles notebook creation, source uploads, Audio Overview generation (Deep Dive, Brief, Critique, Debate), video generation, interactive sessions, and custom personas.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "agents/notebooklm-producer.md",
+      "installPath": "~/.claude/agents/notebooklm-producer.md",
+      "version": "1.0.0",
+      "category": "content-production",
+      "model": "sonnet",
+      "triggers": ["NotebookLM", "podcast", "audio overview", "video overview", "deep dive", "explainer video", "AI podcast"]
+    }
+  },
+  "syncInstructions": {
+    "description": "To sync skills and agents to a new machine:",
+    "steps": [
+      "1. Clone: git clone https://github.com/eddiebe147/claude-settings.git ~/Development/claude-settings",
+      "2. Sync skills: cp -r ~/Development/claude-settings/skills/* ~/.claude/skills/",
+      "3. Sync agents: cp -r ~/Development/claude-settings/agents/* ~/.claude/agents/",
+      "4. Verify: ls ~/.claude/skills/ && ls ~/.claude/agents/"
+    ],
+    "quickSync": "git clone https://github.com/eddiebe147/claude-settings.git /tmp/cs && cp -r /tmp/cs/skills/* ~/.claude/skills/ && cp -r /tmp/cs/agents/* ~/.claude/agents/ && rm -rf /tmp/cs"
+  }
+}

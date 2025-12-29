@@ -1,4 +1,48 @@
 {
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/code-review-gate.sh",
+            "timeout": 30000
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Before proceeding to the next task, verify: (1) Did the code-review-gate report any issues? If so, fix them first. (2) For pipeline stages, ensure current stage checkpoint is cleared before advancing."
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch",
+      "Task",
+      "mcp__notion__*",
+      "mcp__playwright__*",
+      "mcp__firecrawl__*",
+      "mcp__perplexity__*",
+      "mcp__sequential-thinking__*"
+    ],
+    "defaultMode": "bypassPermissions"
+  },
   "statusLine": {
     "type": "command",
     "command": "input=$(cat); hostname=$(hostname -s); timestamp=$(date +%H:%M:%S); cwd=$(echo \"$input\" | jq -r '.workspace.current_dir'); cwd_display=\"${cwd/#$HOME/~}\"; git_info=\"\"; if git -C \"$cwd\" rev-parse --git-dir > /dev/null 2>&1; then branch=$(git -C \"$cwd\" --no-optional-locks branch --show-current 2>/dev/null); if ! git -C \"$cwd\" --no-optional-locks diff-index --quiet HEAD 2>/dev/null; then git_status=\"✗\"; else git_status=\"✓\"; fi; salmon=$(printf '\\033[38;5;210m'); reset=$(printf '\\033[0m'); git_info=\" ${salmon}[${branch} ${git_status}]${reset}\"; fi; model=$(echo \"$input\" | jq -r '.model.display_name' | sed 's/Claude //' | sed 's/ Sonnet//'); printf \"%s@%s | %s%s | %s\" \"$hostname\" \"$timestamp\" \"$cwd_display\" \"$git_info\" \"$model\""

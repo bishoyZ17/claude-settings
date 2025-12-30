@@ -8,6 +8,21 @@
             "type": "command",
             "command": "~/.claude/hooks/code-review-gate.sh",
             "timeout": 30000
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/github-workflow-guardian.sh",
+            "timeout": 60000
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"$TOOL_INPUT\" > /tmp/claude_last_command",
+            "timeout": 5000
           }
         ]
       }
@@ -17,8 +32,9 @@
         "matcher": "",
         "hooks": [
           {
-            "type": "prompt",
-            "prompt": "Before proceeding to the next task, verify: (1) Did the code-review-gate report any issues? If so, fix them first. (2) For pipeline stages, ensure current stage checkpoint is cleared before advancing."
+            "type": "command",
+            "command": "~/.claude/hooks/verify-deployment.sh",
+            "timeout": 60000
           }
         ]
       }

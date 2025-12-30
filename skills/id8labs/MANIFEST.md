@@ -19,6 +19,8 @@
 | **Ops** | SOPs, systems, delegation, team | "operations", "systematize", "SOP", "hire" |
 | **Exit** | Exit prep, valuation, due diligence | "exit", "sell", "acquisition", "valuation" |
 | **LLC Ops** | Entity operations, compliance, tax strategy | "LLC", "taxes", "expenses", "compliance", "filing" |
+| **Media Factory** | AI media production (images, video, voice) | "video", "media", "voiceover", "production", "demo" |
+| **App Store Readiness** | iOS App Store submission, first-try approval | "app store", "iOS submission", "apple review", "privacy manifest" |
 
 ---
 
@@ -50,6 +52,12 @@
 
 ### Entity Operations
 - **llc-ops/** - LLC operations for ID8Labs LLC (Florida single-member). 9 specialized agents providing PhD-level expertise: Sentinel (compliance), Ledger (accounting), Filer (procedures), Advisor (legal/tax), Strategist (tax optimization), Guardian (risk), Comptroller (financial), Monitor (regulatory), Mentor (teaching).
+
+### Media Production
+- **media-factory/** - AI-powered multimedia production pipeline. Orchestrates Nano Banana Pro (images via fal.ai), KLING AI (video generation/animation), and ElevenLabs (voiceover) to create product demos, marketing videos, social content, and multimedia assets.
+
+### App Store Submission
+- **appstore-readiness/** - iOS App Store submission expert. 9 specialized agents (Reviewer, Designer, Privacy, Commerce, Metadata, Technical, Sentinel, Fixer, Mentor) ensure first-submission approval. Hard gate at ID8Pipeline Stage 9.
 
 ---
 
@@ -169,6 +177,29 @@
 - User asks for financial health check (runway, cash flow)
 - User wants to learn about business operations (invoke Mentor)
 
+### When to invoke media-factory
+- User needs to create video content (demos, promos, ads)
+- User wants to generate images for marketing
+- User needs voiceover or narration
+- User asks "create a video for X"
+- User wants product demo content
+- User needs social media video assets
+- User is preparing launch content (Stage 9)
+- User wants to animate still images
+- User needs explainer or tutorial video
+
+### When to invoke appstore-readiness
+- User mentions "app store", "iOS submission", "apple review"
+- User asks "will this pass review?" or "check my app"
+- User needs privacy manifest, privacy labels, or ATT help
+- User asks about in-app purchase or subscription rules
+- User needs screenshot or metadata guidance
+- User receives app rejection and needs help responding
+- User asks about Human Interface Guidelines (HIG)
+- User preparing for TestFlight or App Store Connect
+- Project reaches ID8Pipeline Stage 9 (Launch Prep) for iOS app
+- User wants to know typical review timeline or submission timing
+
 ---
 
 ## Skill Relationships
@@ -210,6 +241,8 @@ After completing work:
 | ops | Supabase | Operational data queries |
 | exit | Perplexity, GitHub | Comparable exits, repo cleanup |
 | llc-ops | Firecrawl, Notion (planned) | Regulatory research, expense tracking |
+| media-factory | Firecrawl, Perplexity | Reference research, trend analysis |
+| appstore-readiness | Perplexity, Firecrawl | Guideline updates, Apple docs |
 
 ---
 
@@ -225,6 +258,8 @@ After completing work:
 | ops | operations-manager | Ops coordination |
 | exit | strategic-think-tank | Exit strategy |
 | llc-ops | - | 9 internal expert agents |
+| media-factory | nana-image-generator | Batch image generation |
+| appstore-readiness | - | 9 internal expert agents |
 
 ---
 
@@ -287,6 +322,14 @@ All ID8Labs skills are invoked as slash commands:
 | `comptroller: <query>` | llc-ops | Financial health |
 | `monitor: <topic>` | llc-ops | Regulatory updates |
 | `mentor: <topic>` | llc-ops | Learn LLC operations |
+| `/media-factory plan <concept>` | media-factory | Create production plan |
+| `/media-factory image <prompt>` | media-factory | Generate image (Nano Banana) |
+| `/media-factory video <prompt>` | media-factory | Generate video (KLING) |
+| `/media-factory voice <script>` | media-factory | Generate voiceover (ElevenLabs) |
+| `/media-factory storyboard <concept>` | media-factory | Generate visual storyboard |
+| `/appstore-readiness` | appstore-readiness | Full 6-phase App Store audit |
+| `/appstore-review` | appstore-readiness | Quick compliance check |
+| `/appstore-submit` | appstore-readiness | Step-by-step submission guide |
 
 ---
 
@@ -326,4 +369,4 @@ The goal: Make building repeatable, teachable, and finishable.
 
 ---
 
-*Manifest Version 1.2.0 - Updated 2025-12-21 (Added LLC Ops: 9-agent expert system for entity operations)*
+*Manifest Version 1.4.0 - Updated 2025-12-29 (Added App Store Readiness: 9-agent iOS submission system with hard gate at Stage 9)*

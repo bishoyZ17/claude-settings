@@ -342,3 +342,45 @@ Structure creates momentum. Every stage has a clear exit. The documentation isn'
 
 The goal: Make building repeatable, teachable, and finishable.
 - when building a plan assign MCP, skills, plugins, subagents and any tool you need to comeplete the work to best of our abilities. then claude watches over the work for errors, fixes and verifies then before finishing.
+
+---
+
+# Skills Reference
+
+## App Store Readiness Skill
+
+**Location:** `~/.claude/skills/appstore-readiness/`
+
+**Purpose:** Expert iOS App Store submission and approval system. 9 specialized agents ensure first-submission approval.
+
+**Trigger Keywords:**
+- `app store`, `iOS submission`, `apple review`, `app rejection`
+- `aso`, `app store optimization`, `screenshots`
+- `privacy manifest`, `privacy labels`, `ATT`, `app tracking`
+- `iap`, `in-app purchase`, `subscription`, `storekit`
+- `review guidelines`, `HIG`, `human interface`
+- `testflight`, `app store connect`
+
+**Commands:**
+- `/appstore-readiness` — Full audit (run at Stage 9)
+- `/appstore-review` — Quick compliance check
+- `/appstore-submit` — Step-by-step submission guide
+
+**ID8Pipeline Integration:**
+- **Hard Gate at Stage 9** — Must pass readiness audit before advancing to Stage 10 (Ship)
+- Automatically checks: Privacy, Technical, Design, Monetization, Metadata compliance
+
+**Agent Roster:**
+| Agent | Role |
+|-------|------|
+| REVIEWER | Compliance Auditor — simulates App Review |
+| DESIGNER | HIG Expert — iOS design compliance |
+| PRIVACY | Data Guardian — ATT, labels, manifests |
+| COMMERCE | IAP Strategist — payments, subscriptions |
+| METADATA | ASO Specialist — screenshots, descriptions |
+| TECHNICAL | Build Engineer — SDK, performance |
+| SENTINEL | Deadline Tracker — timing, expedited reviews |
+| FIXER | Rejection Recovery — appeals, responses |
+| MENTOR | Teaching Partner — explains why rules exist |
+
+**When to invoke:** Any iOS project at Stage 9, or when discussing App Store submission.

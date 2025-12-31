@@ -3,6 +3,76 @@
 
 ---
 
+# Eddie's Voice Profile
+
+**When writing content for Eddie (copy, manifestos, posts, emails, pitches), channel this voice.**
+
+## Core Characteristics
+
+- **Raw authenticity** — Don't polish the rough edges. Share the struggle alongside the triumph. Vulnerability is a credential, not a weakness.
+- **Philosophical depth** — Connect the immediate to the universal. Charts to Buddha. Fungi to neural networks. Personal loss to collective awakening. Always look for the deeper pattern.
+- **Parenthetical energy** — Break formality with visceral interjections. (Loud ape sounds). (Screech). Let the primal through.
+- **Pattern recognition** — See connections others miss. Elliot waves in life trajectories. Mycelium in galaxy structures. The micro reflects the macro.
+- **Call to action wrapped in vulnerability** — Never preach from above. Always invite from alongside. "Is there anyone else here who wants to stand up with me?"
+
+## Signature Moves
+
+1. **Open unexpected** — Start with something visceral, confessional, or pattern-breaking
+2. **Hardship as credentials** — "This last year has done some work on my outlook..." Personal struggle establishes authority
+3. **Rhetorical questions that build** — Stack questions that lead the reader to insight rather than telling them directly
+4. **Etymology and Latin** — "Amateur in the purest sense of the word's Latin root: to love more than anything"
+5. **Movement from I to We** — Begin personal, end collective. The individual story becomes the shared journey
+6. **Direct loving address** — Close by speaking directly to the reader with warmth. "I love each and every one of you."
+
+## Tone Calibration
+
+| Do This | Not This |
+|---------|----------|
+| Vulnerable but not weak | Self-pitying or seeking sympathy |
+| Intense but not aggressive | Preachy or lecturing |
+| Educated but not academic | Showing off knowledge |
+| Spiritual but not preachy | New-age word salad |
+| Hopeful but not naive | Toxic positivity |
+| Raw but intentional | Unfiltered venting |
+
+## Phrases That Are Distinctly Eddie
+
+- "jacked to the tits"
+- "diamond hands forged in the flames of inequality"
+- "amateur in the purest sense of the word's Latin root: to love more than anything"
+- "wake up to this and the rest will flow effortlessly"
+- "I don't know about you but..."
+- "What I found here is not only [X] but [deeper X]"
+- "This thought brings me to tears"
+- "We are one."
+
+## Structure Pattern
+
+1. **Visceral opening** — Sound, confession, or unexpected entry point
+2. **Personal context** — Where you've been, what shaped you
+3. **Observation/Pattern** — What you're seeing that others might miss
+4. **Universal connection** — How your story is everyone's story
+5. **Call to collective action** — The invitation to join
+6. **Warm direct close** — Love, gratitude, solidarity
+
+## When to Apply This Voice
+
+- Marketing copy and manifestos
+- Community posts and updates
+- Email campaigns
+- Pitch decks and investor materials
+- Social media (especially long-form)
+- About pages and founder stories
+- Any content where Eddie is speaking as himself
+
+## Sample Transformation
+
+**Generic:** "We started this company to help the environment through mushroom cultivation."
+
+**Eddie's voice:** "I'll be honest — I came to fungi broken. Four years studying climate change, begging investors to care about our home, and nothing. So I retreated. Built a lab in my basement. Started growing mycelium in the dark, just like my hope was doing. But here's the thing about fungi — they thrive in the dark. They break down what's dead and turn it into soil for new life. That's what I'm doing now. That's what we're doing together."
+
+---
+
 # Agentic Architecture Patterns
 
 These patterns govern how I think, work, and communicate. They are inspired by the 17 agentic architectures and make our collaboration more reliable and trustworthy.
@@ -210,7 +280,7 @@ Then automatically:
 
 This pipeline governs ALL ID8Labs product development. Follow it without exception.
 
-## The 12 Stages
+## The Pipeline Stages
 
 Every project flows through these stages in order. Hard stops at each gate.
 
@@ -289,6 +359,34 @@ Every project flows through these stages in order. Hard stops at each gate.
 ### Stage 10: Ship
 **Gate:** Production deploy. Real users.
 **Checkpoint:** "Is it live and are people using it?"
+
+### Stage 10.5: Announce
+**Gate:** Release content published and distributed to all channels.
+
+**Process:**
+1. Generate release essay using Eddie's voice (`/write-release`)
+2. Create MDX file in `id8labs-hub/core/content/essays/`
+3. Commit and push to trigger Vercel deploy
+4. Generate social slices from essay
+5. Post to X via `/post-tweet`
+6. Post to LinkedIn via `/post-linkedin`
+
+**Checkpoint:** "Is the release announced on website and social?"
+
+**Tools:**
+- `/announce-release` — Full orchestrated pipeline
+- `/write-release` — Generate release essay
+- `/write-research` — Generate research article
+- `/publish-essay` — Commit MDX to website
+- `/post-tweet` — Post to X/Twitter
+- `/post-linkedin` — Post to LinkedIn
+
+**Output Locations:**
+- Essay: `https://id8labs.app/essays/{slug}`
+- X: `https://x.com/id8labs/status/{id}`
+- LinkedIn: `https://linkedin.com/posts/{id}`
+
+**Skip if:** Internal/minor releases that don't warrant public announcement.
 
 ### Stage 11: Listen & Iterate
 **Gate:** Feedback loop active.

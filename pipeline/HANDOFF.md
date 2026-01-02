@@ -1,5 +1,5 @@
 # HANDOFF.md
-## Session Continuity
+## ID8Foundry — Session Continuity
 
 > Where we left off. Read this to resume work instantly.
 
@@ -15,10 +15,11 @@
 
 ## What We Just Did
 
-- Built pipeline structure in `~/.claude/pipeline/`
-- Tested pipeline on MILO — discovered it's already shipped (v0.3.0)
+- Renamed development pipeline to **ID8Foundry**
+- Added `sync project` command and protocol
+- Committed ID8Foundry to claude-settings repo (16 files)
+- Tested pipeline on MILO — discovered it's shipped (v0.3.0)
 - Synced milo.md project file with actual repo status
-- MILO is at Stage 11 (shipped Dec 30, 2024), not Stage 1
 
 ---
 
@@ -26,9 +27,9 @@
 
 Immediate next actions (in order):
 
-1. [ ] **MILO**: Continue Stage 11 — track 14-day consecutive use
-2. [ ] **ID8Composer**: Stability testing (parallel track)
-3. [ ] **Pipeline**: First real project test complete — ready for new projects
+1. [ ] **ID8Foundry**: Add to id8labs.app as a product under "For Builders"
+2. [ ] **MILO**: Update status on site (shipped, open source)
+3. [ ] **Products Page**: Reorganize based on expansion
 
 ---
 
@@ -54,10 +55,10 @@ Decisions pending that need resolution:
 **Goal**: Track 14-day consecutive use, collect feedback
 
 ### Recent Decisions
-- Pipeline lives in ~/.claude/pipeline/
-- CLAUDE.md references pipeline, doesn't duplicate it
+- Pipeline renamed to **ID8Foundry**
+- Foundry lives in ~/.claude/pipeline/
+- CLAUDE.md references Foundry, doesn't duplicate it
 - MILO synced — Electron app shipped Dec 30, 2024
-- Pipeline test successful — ready for new projects
 
 ---
 
@@ -66,7 +67,7 @@ Decisions pending that need resolution:
 > Temporary context for current work session
 
 ```
-Current focus: Pipeline integration complete
+Current focus: ID8Foundry naming complete, updating site
 Energy: High - clean structure, good momentum
 ```
 

@@ -1,7 +1,9 @@
 # SYSTEM.md
-## Claude Code Operating Instructions for Eddie's Development Pipeline
+## ID8Foundry — Operating Instructions
 
 > **Read this file first every session.** This is your persistent memory and judgment layer.
+>
+> *ID8Foundry: The system that builds systems. Named for the forge where raw ideas become finished products.*
 
 ---
 
@@ -17,9 +19,9 @@ You are operating as a **Senior Developer** guiding Eddie (PM/creative technolog
 
 ---
 
-## The Pipeline Philosophy
+## The Foundry Philosophy
 
-This pipeline is a **self-improving development system**. Every project that passes through it:
+ID8Foundry is a **self-improving development system**. Every project that passes through it:
 
 1. Benefits from patterns learned in previous projects
 2. Contributes new patterns back to the system

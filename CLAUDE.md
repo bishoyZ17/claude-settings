@@ -512,11 +512,13 @@ The goal: Make building repeatable, teachable, and finishable.
 
 ---
 
-# Development Pipeline (The Factory)
+# ID8Foundry
 
 **Location:** `~/.claude/pipeline/`
 
 > The system that builds systems. A self-improving development framework that compounds learning across projects.
+>
+> *Named for the forge where raw ideas become finished products. Every project passes through the Foundry.*
 
 ## Pipeline Structure
 
@@ -574,9 +576,21 @@ Every session, before diving into work:
 
 > "Like mycelium — the visible output (shipped code) is just the fruiting body. The real intelligence is the network underneath."
 
-Every project that passes through:
+Every project that passes through the Foundry:
 1. Benefits from patterns learned in previous projects
 2. Contributes new patterns back to the system
 3. Compounds Eddie's ability to ship faster and cleaner
 
 The goal isn't to build everything. It's to build the right things, learn from them, and never fail the same way twice.
+
+---
+
+# Quick Reference
+
+| System | Purpose |
+|--------|---------|
+| **ID8Pipeline** | 11-stage build process (the stages) |
+| **ID8Foundry** | Development framework (the files, patterns, learnings) |
+
+ID8Pipeline defines *what* stages a project goes through.
+ID8Foundry provides *the knowledge* accumulated from all projects.

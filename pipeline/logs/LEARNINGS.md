@@ -1,5 +1,5 @@
 # LEARNINGS.md
-## Captured Insights from Projects
+## ID8Foundry — Captured Insights
 
 > Every project teaches something. This is where those lessons live.
 
@@ -67,6 +67,22 @@
 **Pattern extracted**: ✅ Added to CLAUDE.md (Sync Project Protocol + command)
 
 **Tags**: #process #testing #pipeline
+
+---
+
+### 2026-01-02 | Foundry | Naming & Identity
+
+**What happened**: Renamed "Development Pipeline (The Factory)" to **ID8Foundry**. Discovered naming collision with existing "Pipeline" product (8 AI skills with decay mechanics).
+
+**What we learned**:
+- "Pipeline" was overloaded — product vs. process confusion
+- "Foundry" evokes the forge metaphor: raw ideas → finished products
+- Clear distinction now: ID8Pipeline (stages) vs. ID8Foundry (knowledge/files)
+- Added Quick Reference table to CLAUDE.md for clarity
+
+**Pattern extracted**: When naming internal systems, check for collision with existing products.
+
+**Tags**: #naming #process #identity
 
 ---
 

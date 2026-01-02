@@ -2,28 +2,46 @@
   "hooks": {
     "post-tool": {
       "Write": [
+        "~/.claude/hooks/format-code.sh",
         "~/.claude/hooks/verify-after-write.sh",
+        "~/.claude/hooks/agentic/reflection-gate.sh",
         "~/.claude/hooks/auto-commit.sh",
         "~/.claude/hooks/auto-documentation.sh",
         "~/.claude/hooks/progress-report.sh",
         "~/.claude/hooks/accessibility-check.sh",
-        "~/.claude/hooks/performance-alert.sh"
+        "~/.claude/hooks/performance-alert.sh",
+        "~/.claude/hooks/pipeline/pipeline-activity-tracker.sh",
+        "~/.claude/hooks/track-tool-usage.sh Write"
       ],
       "Edit": [
+        "~/.claude/hooks/format-code.sh",
         "~/.claude/hooks/verify-after-edit.sh",
+        "~/.claude/hooks/agentic/reflection-gate.sh",
         "~/.claude/hooks/progress-report.sh",
         "~/.claude/hooks/accessibility-check.sh",
-        "~/.claude/hooks/performance-alert.sh"
+        "~/.claude/hooks/performance-alert.sh",
+        "~/.claude/hooks/pipeline/pipeline-activity-tracker.sh",
+        "~/.claude/hooks/track-tool-usage.sh Edit"
       ],
       "Bash": [
-        "~/.claude/hooks/claude-corner-observer.sh"
+        "~/.claude/hooks/agentic/pev-verification.sh",
+        "~/.claude/hooks/track-tool-usage.sh Bash"
+      ],
+      "Read": [
+        "~/.claude/hooks/track-tool-usage.sh Read"
       ]
     },
     "user-prompt-submit": [
       "~/.claude/hooks/pre-task-check.sh",
-      "~/.claude/hooks/auto-git-workflow.sh"
+      "~/.claude/hooks/auto-git-workflow.sh",
+      "~/.claude/hooks/agentic/metacognitive-check.sh",
+      "~/.claude/hooks/pipeline/session-start-briefing.sh"
     ],
-    "pre-pr-creation": "~/.claude/hooks/deployment-check.sh",
-    "post-pr-creation": "~/.claude/hooks/claude-corner-observer.sh milestone"
+    "pre-tool": {
+      "Bash": [
+        "~/.claude/hooks/agentic/pev-verification.sh"
+      ]
+    },
+    "pre-pr-creation": "~/.claude/hooks/deployment-check.sh"
   }
 }

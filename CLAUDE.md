@@ -421,6 +421,31 @@ Every project must have a `PIPELINE_STATUS.md` in the repo root. Update it when:
 2. If no status file exists, assess and create one
 3. Resume from current stage with full rigor
 
+### Sync Project Protocol
+
+**When:** User says "sync project [name]" to import an existing repo into the pipeline.
+
+**Before creating a new project file, ALWAYS:**
+1. Check `~/Development/[name]/` for existing repo
+2. Look for `PIPELINE_STATUS.md` in repo root
+3. If found → sync with reality, don't create from scratch
+
+**Process:**
+1. Locate existing repo in `~/Development/`
+2. Read repo's `PIPELINE_STATUS.md` (source of truth)
+3. Create/update `~/.claude/pipeline/projects/[name].md` to match
+4. Pull: one-liner, scope, stack, current stage, decisions
+5. Link project file to repo's PIPELINE_STATUS.md
+6. Update HANDOFF.md with synced project
+
+**Project file should include:**
+- Actual shipped status (not hypothetical)
+- Real stack choices (from repo, not STACK.md defaults)
+- Links to repo files (PRD, technical docs, PIPELINE_STATUS.md)
+- Accurate session log from repo history
+
+**Checkpoint:** "Does the pipeline project file match the repo's reality?"
+
 ---
 
 ## Commands
@@ -431,6 +456,8 @@ When user says:
 - "skip to [stage]" → Require reason, log override, proceed
 - "client project" → Start Stage 0 discovery using CLIENT_PROJECT_TEMPLATE.md
 - "my project" → Skip Stage 0, go directly to Stage 1
+- "new project [name]" → Create fresh project file from _TEMPLATE.md (greenfield)
+- "sync project [name]" → Import existing project into pipeline (see below)
 
 ---
 
@@ -482,3 +509,74 @@ The goal: Make building repeatable, teachable, and finishable.
 | MENTOR | Teaching Partner — explains why rules exist |
 
 **When to invoke:** Any iOS project at Stage 9, or when discussing App Store submission.
+
+---
+
+# Development Pipeline (The Factory)
+
+**Location:** `~/.claude/pipeline/`
+
+> The system that builds systems. A self-improving development framework that compounds learning across projects.
+
+## Pipeline Structure
+
+```
+~/.claude/pipeline/
+├── SYSTEM.md           # Operating instructions - Sr Dev mindset
+├── CONTEXT.md          # Who Eddie is, how he works, current priorities
+├── HANDOFF.md          # Session continuity - where we left off
+├── STACK.md            # Default technology choices
+├── frameworks/
+│   ├── DECISIONS.md    # Decision-making framework
+│   ├── SCOPING.md      # Ruthless scoping discipline
+│   └── FAILURE_PATTERNS.md  # What breaks and why
+├── patterns/
+│   ├── ARCHITECTURE.md # Reusable structural patterns
+│   ├── COMPONENTS.md   # Code patterns that work
+│   └── ANTI_PATTERNS.md # What to avoid
+├── projects/
+│   ├── _TEMPLATE.md    # Template for new projects
+│   └── [project].md    # Active project files
+└── logs/
+    └── LEARNINGS.md    # Captured insights
+```
+
+## Session Startup Protocol
+
+Every session, before diving into work:
+
+1. **Read HANDOFF.md** — Where we left off, what's next
+2. **Check active project file** — Current phase, blockers, decisions
+3. **Ask**: "What's the highest-leverage thing we can do today?"
+
+## Pipeline Commands
+
+| Command | Action |
+|---------|--------|
+| `pipeline status` | Report current project, phase, and next checkpoint |
+| `new project [name]` | Create fresh project file from _TEMPLATE.md (greenfield) |
+| `sync project [name]` | Import existing repo into pipeline (checks ~/Development/ first) |
+| `log learning` | Add entry to LEARNINGS.md |
+| `extract pattern` | Move learning → appropriate pattern file |
+| `update handoff` | Update HANDOFF.md with current state |
+
+## Integration with ID8Pipeline Stages
+
+| Stage | Pipeline Resources |
+|-------|-------------------|
+| Stage 1-2 (Concept/Scope) | DECISIONS.md, SCOPING.md |
+| Stage 3 (Architecture) | ARCHITECTURE.md, STACK.md |
+| Stage 4-6 (Build) | COMPONENTS.md, project file |
+| Stage 7+ (Test/Polish) | FAILURE_PATTERNS.md, ANTI_PATTERNS.md |
+| Post-ship | LEARNINGS.md, pattern extraction |
+
+## Philosophy
+
+> "Like mycelium — the visible output (shipped code) is just the fruiting body. The real intelligence is the network underneath."
+
+Every project that passes through:
+1. Benefits from patterns learned in previous projects
+2. Contributes new patterns back to the system
+3. Compounds Eddie's ability to ship faster and cleaner
+
+The goal isn't to build everything. It's to build the right things, learn from them, and never fail the same way twice.

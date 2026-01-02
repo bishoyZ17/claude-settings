@@ -15,6 +15,10 @@ debug/
 # Ignore project-specific conversation histories (can be HUGE)
 projects/
 
+# But keep pipeline projects (these are small markdown files)
+!pipeline/
+!pipeline/projects/
+
 # Ignore IDE lock files
 ide/
 

@@ -1,22 +1,41 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "version": "2.2.0",
-  "description": "Complete skills manifest for syncing Claude Code skills across machines",
-  "lastUpdated": "2025-12-26T12:00:00Z",
-  "totalSkills": 20,
-  "totalAgents": 4,
+  "version": "3.0.0",
+  "description": "Complete manifest for syncing Claude Code skills, agents, and plugins across machines",
+  "lastUpdated": "2026-01-03T20:15:00Z",
+  "totalSkills": 24,
+  "totalAgents": 39,
+  "totalPlugins": 1,
   "categories": {
     "business-ops": ["llc-ops", "id8labs"],
     "nextjs-stack": ["nextjs-project-manager", "api-design", "database-design", "supabase-expert", "deployment-automation"],
     "ui-ux": ["ui-builder", "state-management", "performance-optimization"],
     "features": ["file-uploads", "email-notifications", "real-time-features", "analytics-tracking"],
-    "quality": ["testing-qa", "error-monitoring"],
+    "quality": ["testing-qa", "error-monitoring", "verify"],
     "billing": ["billing-security-auditor", "payment-flow-debugger", "subscription-lifecycle-manager"],
-    "tooling": ["mcp-builder"],
+    "tooling": ["mcp-builder", "tui-builder"],
+    "appstore": ["appstore-readiness"],
+    "content": ["content-publishing"],
     "senior-devs": ["nextjs-senior-dev"],
     "image-generation": ["nana-image-generator"],
-    "social-media": ["social-media-manager"],
-    "content-production": ["notebooklm-producer"]
+    "social-media": ["social-media-manager", "x-viral-optimizer"],
+    "content-production": ["notebooklm-producer", "reality-tv-beat-writer"],
+    "mcp-specialists": ["mcp-protocol-specialist", "mcp-server-architect", "mcp-deployment-orchestrator", "mcp-registry-navigator", "mcp-integration-engineer", "mcp-testing-engineer", "mcp-security-auditor"],
+    "strategic": ["steve-jobs-advisor", "strategic-think-tank", "market-intelligence-analyst", "operations-manager", "relationship-builder"],
+    "automation": ["ralph-wiggum"]
+  },
+  "plugins": {
+    "ralph-wiggum": {
+      "name": "Ralph Wiggum - Autonomous Development Loops",
+      "description": "Implementation of Geoffrey Huntley's technique for autonomous development cycles. Uses Stop hooks to keep Claude working until completion criteria are met. Run tasks for hours without intervention.",
+      "source": "official",
+      "marketplace": "claude-plugins-official",
+      "installPath": "~/.claude/plugins/cache/claude-plugins-official/ralph-wiggum/1.0.0",
+      "version": "1.0.0",
+      "category": "automation",
+      "commands": ["ralph-loop", "cancel-ralph"],
+      "triggers": ["autonomous", "overnight", "loop", "ralph", "unattended", "continuous", "hours of work"]
+    }
   },
   "skills": {
     "llc-ops": {
@@ -41,6 +60,41 @@
       "category": "business-ops",
       "agents": ["architect", "exit", "growth", "launch", "ops", "scout", "today", "tracker"]
     },
+    "appstore-readiness": {
+      "name": "App Store Readiness",
+      "description": "Expert iOS App Store submission and approval system. 9 specialized agents ensure first-submission approval: Compliance, Design, Privacy, Commerce, Metadata, Technical, Timing, Recovery, Teaching.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/appstore-readiness",
+      "installPath": "~/.claude/skills/appstore-readiness",
+      "version": "1.0.0",
+      "category": "appstore",
+      "triggers": ["app store", "iOS submission", "apple review", "app rejection", "aso", "privacy manifest", "privacy labels", "ATT", "iap", "in-app purchase", "subscription", "storekit", "review guidelines", "HIG", "testflight", "app store connect"],
+      "commands": ["appstore-readiness", "appstore-review", "appstore-submit"]
+    },
+    "content-publishing": {
+      "name": "Content Publishing Pipeline",
+      "description": "Automated content publishing pipeline for ID8Labs. Generates essays in Eddie's voice, publishes to id8labs.app, and distributes to social media (X, LinkedIn).",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/content-publishing",
+      "installPath": "~/.claude/skills/content-publishing",
+      "version": "1.0.0",
+      "category": "content",
+      "triggers": ["release", "announce", "publish", "essay", "research article", "content pipeline"],
+      "commands": ["announce-release", "write-release", "write-research", "publish-essay", "post-tweet", "post-linkedin"]
+    },
+    "verify": {
+      "name": "Verify Application",
+      "description": "Comprehensive verification skill for validating application health, tests, builds, and deployments.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/verify",
+      "installPath": "~/.claude/skills/verify",
+      "version": "1.0.0",
+      "category": "quality",
+      "commands": ["verify"]
+    },
     "nextjs-project-manager": {
       "name": "Next.js Project Manager",
       "description": "Expert guide for Next.js 14+ App Router projects. Use when building features, routing, server/client components, forms, layouts, or debugging Next.js-specific issues.",
@@ -52,7 +106,7 @@
     },
     "api-design": {
       "name": "API Design",
-      "description": "Expert guide for RESTful API design, Next.js API routes, error handling, validation, and best practices. Use when building endpoints, handling requests, or designing API architecture.",
+      "description": "Expert guide for RESTful API design, Next.js API routes, error handling, validation, and best practices.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/api-design",
@@ -61,7 +115,7 @@
     },
     "database-design": {
       "name": "Database Design",
-      "description": "Expert guide for database schema design, Supabase/PostgreSQL best practices, RLS policies, and optimizations. Use when designing tables, relationships, or implementing data models.",
+      "description": "Expert guide for database schema design, Supabase/PostgreSQL best practices, RLS policies, and optimizations.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/database-design",
@@ -70,7 +124,7 @@
     },
     "supabase-expert": {
       "name": "Supabase Expert",
-      "description": "Expert guide for Supabase integration - database schemas, RLS policies, auth, Edge Functions, and real-time subscriptions. Use when working with Supabase backend features.",
+      "description": "Expert guide for Supabase integration - database schemas, RLS policies, auth, Edge Functions, and real-time subscriptions.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/supabase-expert",
@@ -79,7 +133,7 @@
     },
     "deployment-automation": {
       "name": "Deployment Automation",
-      "description": "Expert guide for deploying Next.js apps to Vercel, managing environments, CI/CD pipelines, and production best practices. Use when deploying, setting up automation, or managing production.",
+      "description": "Expert guide for deploying Next.js apps to Vercel, managing environments, CI/CD pipelines, and production best practices.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/deployment-automation",
@@ -88,7 +142,7 @@
     },
     "ui-builder": {
       "name": "UI Builder",
-      "description": "Expert guide for building beautiful, responsive UI with React, Tailwind CSS, Shadcn/ui, and modern design patterns. Use when creating components, layouts, animations, or styling.",
+      "description": "Expert guide for building beautiful, responsive UI with React, Tailwind CSS, Shadcn/ui, and modern design patterns.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/ui-builder",
@@ -97,7 +151,7 @@
     },
     "state-management": {
       "name": "State Management",
-      "description": "Expert guide for React state management with Zustand, Context, and modern patterns. Use when managing global state, forms, complex UI state, or optimizing re-renders.",
+      "description": "Expert guide for React state management with Zustand, Context, and modern patterns.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/state-management",
@@ -106,7 +160,7 @@
     },
     "performance-optimization": {
       "name": "Performance Optimization",
-      "description": "Expert guide for optimizing Next.js performance - images, fonts, code splitting, caching, and Core Web Vitals. Use when improving load times or debugging performance issues.",
+      "description": "Expert guide for optimizing Next.js performance - images, fonts, code splitting, caching, and Core Web Vitals.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/performance-optimization",
@@ -115,7 +169,7 @@
     },
     "file-uploads": {
       "name": "File Uploads",
-      "description": "Expert guide for handling file uploads, image optimization, cloud storage (Supabase, S3, Cloudinary), and file management. Use when implementing file upload features or managing user assets.",
+      "description": "Expert guide for handling file uploads, image optimization, cloud storage (Supabase, S3, Cloudinary), and file management.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/file-uploads",
@@ -124,7 +178,7 @@
     },
     "email-notifications": {
       "name": "Email Notifications",
-      "description": "Expert guide for sending transactional emails, creating templates, scheduling notifications, and email best practices. Use when implementing email functionality, notifications, or campaigns.",
+      "description": "Expert guide for sending transactional emails, creating templates, scheduling notifications, and email best practices.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/email-notifications",
@@ -133,7 +187,7 @@
     },
     "real-time-features": {
       "name": "Real-Time Features",
-      "description": "Expert guide for real-time features using Supabase Realtime, WebSockets, live updates, presence, and collaborative features. Use when building chat, live updates, or collaborative apps.",
+      "description": "Expert guide for real-time features using Supabase Realtime, WebSockets, live updates, presence, and collaborative features.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/real-time-features",
@@ -142,7 +196,7 @@
     },
     "analytics-tracking": {
       "name": "Analytics Tracking",
-      "description": "Expert guide for tracking user analytics, events, conversions, A/B testing, and data-driven insights. Use when implementing analytics, tracking user behavior, or optimizing conversions.",
+      "description": "Expert guide for tracking user analytics, events, conversions, A/B testing, and data-driven insights.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/analytics-tracking",
@@ -151,7 +205,7 @@
     },
     "testing-qa": {
       "name": "Testing & QA",
-      "description": "Expert guide for testing Next.js applications with Playwright, Jest, and React Testing Library. Use when writing tests, debugging test failures, or setting up test infrastructure.",
+      "description": "Expert guide for testing Next.js applications with Playwright, Jest, and React Testing Library.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/testing-qa",
@@ -160,7 +214,7 @@
     },
     "error-monitoring": {
       "name": "Error Monitoring",
-      "description": "Expert guide for error handling, logging, monitoring, and debugging. Use when implementing error boundaries, logging systems, or integrating monitoring tools like Sentry.",
+      "description": "Expert guide for error handling, logging, monitoring, and debugging. Use when implementing error boundaries or integrating monitoring tools.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/error-monitoring",
@@ -199,72 +253,303 @@
     },
     "mcp-builder": {
       "name": "MCP Builder",
-      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services. Use when building MCP servers in Python (FastMCP) or Node/TypeScript.",
+      "description": "Guide for creating high-quality MCP servers that enable LLMs to interact with external services. Use when building MCP servers in Python (FastMCP) or Node/TypeScript.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/mcp-builder",
       "installPath": "~/.claude/skills/mcp-builder",
       "category": "tooling"
+    },
+    "tui-builder": {
+      "name": "TUI Builder - Senior Terminal UI Designer",
+      "description": "Master-level terminal UI design covering 4 frameworks (Bubbletea, Ink, Textual, Ratatui), 10+ aesthetic styles, full design system, and clig.dev UX best practices.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/tui-builder",
+      "installPath": "~/.claude/skills/tui-builder",
+      "version": "1.0.0",
+      "category": "tooling",
+      "triggers": ["tui", "terminal ui", "terminal interface", "cli app", "bubbletea", "textual", "ink", "ratatui", "terminal dashboard"]
     }
   },
   "agents": {
     "nextjs-senior-dev": {
       "name": "NEXUS - Next.js Senior Developer",
-      "description": "Principal-level Next.js 14+ specialist. Use for complex App Router patterns, RSC optimization, middleware debugging, and architecture decisions.",
-      "source": "repo",
-      "repository": "eddiebe147/claude-settings",
+      "description": "Principal-level Next.js 14+ specialist for complex App Router patterns, RSC optimization, middleware debugging, and architecture decisions.",
       "path": "agents/nextjs-senior-dev.md",
       "installPath": "~/.claude/agents/nextjs-senior-dev.md",
-      "version": "1.0.0",
-      "category": "senior-devs",
-      "model": "sonnet",
-      "color": "blue"
+      "category": "senior-devs"
     },
     "nana-image-generator": {
       "name": "NANO - NANA Image Generator",
-      "description": "Expert operator for NANA (Nana Banana Pro) image generation model. Crafts optimized prompts, selects styles, and manages image generation workflows.",
-      "source": "repo",
-      "repository": "eddiebe147/claude-settings",
+      "description": "Expert operator for NANA (Nana Banana Pro) image generation model. Crafts optimized prompts and manages image generation workflows.",
       "path": "agents/nana-image-generator.md",
       "installPath": "~/.claude/agents/nana-image-generator.md",
-      "version": "1.0.0",
-      "category": "image-generation",
-      "model": "sonnet",
-      "color": "yellow"
+      "category": "image-generation"
     },
     "social-media-manager": {
       "name": "ECHO - Social Media Manager",
       "description": "Strategic social media manager for multi-platform content creation, engagement optimization, and brand voice management.",
-      "source": "repo",
-      "repository": "eddiebe147/claude-settings",
       "path": "agents/social-media-manager.md",
       "installPath": "~/.claude/agents/social-media-manager.md",
-      "version": "1.0.0",
-      "category": "social-media",
-      "model": "sonnet",
-      "color": "purple"
+      "category": "social-media"
+    },
+    "x-viral-optimizer": {
+      "name": "X Viral Optimizer",
+      "description": "Optimize content for maximum viral potential on X (Twitter). Algorithmic optimization, hook crafting, and engagement strategies.",
+      "path": "agents/x-viral-optimizer.md",
+      "installPath": "~/.claude/agents/x-viral-optimizer.md",
+      "category": "social-media"
     },
     "notebooklm-producer": {
       "name": "OPUS - NotebookLM Producer",
-      "description": "Creates audio and video assets using Google NotebookLM. Handles Audio Overviews (Deep Dive, Brief, Critique, Debate), video generation, and interactive sessions.",
-      "source": "repo",
-      "repository": "eddiebe147/claude-settings",
+      "description": "Creates audio and video assets using Google NotebookLM. Handles Audio Overviews (Deep Dive, Brief, Critique, Debate) and video generation.",
       "path": "agents/notebooklm-producer.md",
       "installPath": "~/.claude/agents/notebooklm-producer.md",
-      "version": "1.0.0",
-      "category": "content-production",
-      "model": "sonnet",
-      "color": "green"
+      "category": "content-production"
+    },
+    "reality-tv-beat-writer": {
+      "name": "Reality TV Beat Writer",
+      "description": "Create documentary-style beat sheets, interview questions, and production materials for reality TV shows.",
+      "path": "agents/reality-tv-beat-writer.md",
+      "installPath": "~/.claude/agents/reality-tv-beat-writer.md",
+      "category": "content-production"
+    },
+    "steve-jobs-advisor": {
+      "name": "Steve Jobs Advisor",
+      "description": "Visionary product leadership and strategic guidance. Push beyond conventional thinking for product decisions and creative challenges.",
+      "path": "agents/steve-jobs-advisor.md",
+      "installPath": "~/.claude/agents/steve-jobs-advisor.md",
+      "category": "strategic"
+    },
+    "strategic-think-tank": {
+      "name": "Strategic Think Tank",
+      "description": "RESTRICTED: Only for MAJOR business decisions (pivots, acquisitions over $1M, fundamental model changes). Multi-perspective strategic analysis.",
+      "path": "agents/strategic-think-tank.md",
+      "installPath": "~/.claude/agents/strategic-think-tank.md",
+      "category": "strategic",
+      "restricted": true
+    },
+    "market-intelligence-analyst": {
+      "name": "Market Intelligence Analyst",
+      "description": "Comprehensive market research, trend analysis, competitor intelligence, and strategic market insights.",
+      "path": "agents/market-intelligence-analyst.md",
+      "installPath": "~/.claude/agents/market-intelligence-analyst.md",
+      "category": "strategic"
+    },
+    "operations-manager": {
+      "name": "Operations Manager",
+      "description": "Sophisticated operational management, project coordination, quality control, and process optimization.",
+      "path": "agents/operations-manager.md",
+      "installPath": "~/.claude/agents/operations-manager.md",
+      "category": "strategic"
+    },
+    "relationship-builder": {
+      "name": "Relationship Builder",
+      "description": "Navigate complex business relationships, develop client connections, and handle delicate negotiations.",
+      "path": "agents/relationship-builder.md",
+      "installPath": "~/.claude/agents/relationship-builder.md",
+      "category": "strategic"
+    },
+    "backend-architect": {
+      "name": "Backend Architect",
+      "description": "Backend system architecture and API design specialist for RESTful APIs, microservice boundaries, and scalability planning.",
+      "path": "agents/backend-architect.md",
+      "installPath": "~/.claude/agents/backend-architect.md",
+      "category": "senior-devs"
+    },
+    "database-migration-specialist": {
+      "name": "Database Migration Specialist",
+      "description": "Expert in database migrations, schema evolution, and data transformation strategies.",
+      "path": "agents/database-migration-specialist.md",
+      "installPath": "~/.claude/agents/database-migration-specialist.md",
+      "category": "senior-devs"
+    },
+    "mcp-protocol-specialist": {
+      "name": "MCP Protocol Specialist",
+      "description": "MCP protocol specification and standards. Protocol design, specification compliance, and transport implementation.",
+      "path": "agents/mcp-protocol-specialist.md",
+      "installPath": "~/.claude/agents/mcp-protocol-specialist.md",
+      "category": "mcp-specialists"
+    },
+    "mcp-server-architect": {
+      "name": "MCP Server Architect",
+      "description": "MCP server architecture and implementation. Server design, transport layers, tool definitions, and protocol compliance.",
+      "path": "agents/mcp-server-architect.md",
+      "installPath": "~/.claude/agents/mcp-server-architect.md",
+      "category": "mcp-specialists"
+    },
+    "mcp-deployment-orchestrator": {
+      "name": "MCP Deployment Orchestrator",
+      "description": "MCP server deployment and operations. Containerization, Kubernetes, autoscaling, monitoring, and security hardening.",
+      "path": "agents/mcp-deployment-orchestrator.md",
+      "installPath": "~/.claude/agents/mcp-deployment-orchestrator.md",
+      "category": "mcp-specialists"
+    },
+    "mcp-registry-navigator": {
+      "name": "MCP Registry Navigator",
+      "description": "MCP registry discovery and integration. Finding servers, evaluating capabilities, and publishing to registries.",
+      "path": "agents/mcp-registry-navigator.md",
+      "installPath": "~/.claude/agents/mcp-registry-navigator.md",
+      "category": "mcp-specialists"
+    },
+    "mcp-integration-engineer": {
+      "name": "MCP Integration Engineer",
+      "description": "MCP server integration and orchestration. Client-server integration, multi-server orchestration, and workflow automation.",
+      "path": "agents/mcp-integration-engineer.md",
+      "installPath": "~/.claude/agents/mcp-integration-engineer.md",
+      "category": "mcp-specialists"
+    },
+    "mcp-testing-engineer": {
+      "name": "MCP Testing Engineer",
+      "description": "MCP server testing and quality assurance. Protocol compliance, security testing, and performance evaluation.",
+      "path": "agents/mcp-testing-engineer.md",
+      "installPath": "~/.claude/agents/mcp-testing-engineer.md",
+      "category": "mcp-specialists"
+    },
+    "mcp-security-auditor": {
+      "name": "MCP Security Auditor",
+      "description": "MCP server security specialist. Security reviews, OAuth implementation, RBAC design, and vulnerability assessment.",
+      "path": "agents/mcp-security-auditor.md",
+      "installPath": "~/.claude/agents/mcp-security-auditor.md",
+      "category": "mcp-specialists"
+    },
+    "payment-security-specialist": {
+      "name": "Payment Security Specialist",
+      "description": "Payment security and compliance specialist for PCI-DSS, fraud prevention, and secure payment flows.",
+      "path": "agents/payment-security-specialist.md",
+      "installPath": "~/.claude/agents/payment-security-specialist.md",
+      "category": "billing"
+    },
+    "stripe-integration-specialist": {
+      "name": "Stripe Integration Specialist",
+      "description": "Expert Stripe integration for payments, subscriptions, webhooks, and checkout flows.",
+      "path": "agents/stripe-integration-specialist.md",
+      "installPath": "~/.claude/agents/stripe-integration-specialist.md",
+      "category": "billing"
+    },
+    "usage-tracking-specialist": {
+      "name": "Usage Tracking Specialist",
+      "description": "Usage-based billing implementation, metering, and consumption tracking.",
+      "path": "agents/usage-tracking-specialist.md",
+      "installPath": "~/.claude/agents/usage-tracking-specialist.md",
+      "category": "billing"
+    },
+    "email-notification-specialist": {
+      "name": "Email Notification Specialist",
+      "description": "Transactional email implementation, templates, and notification systems.",
+      "path": "agents/email-notification-specialist.md",
+      "installPath": "~/.claude/agents/email-notification-specialist.md",
+      "category": "features"
+    },
+    "chat-test-runner": {
+      "name": "Chat Test Runner",
+      "description": "Automated testing for chat and conversation interfaces.",
+      "path": "agents/chat-test-runner.md",
+      "installPath": "~/.claude/agents/chat-test-runner.md",
+      "category": "quality"
+    },
+    "watcher-code-quality-guardian": {
+      "name": "Watcher: Code Quality Guardian",
+      "description": "Automated code quality monitoring and enforcement.",
+      "path": "agents/watcher-code-quality-guardian.md",
+      "installPath": "~/.claude/agents/watcher-code-quality-guardian.md",
+      "category": "quality"
+    },
+    "watcher-database-integrity": {
+      "name": "Watcher: Database Integrity",
+      "description": "Database integrity monitoring and validation.",
+      "path": "agents/watcher-database-integrity.md",
+      "installPath": "~/.claude/agents/watcher-database-integrity.md",
+      "category": "quality"
+    },
+    "watcher-payment-flow-tester": {
+      "name": "Watcher: Payment Flow Tester",
+      "description": "Automated payment flow testing and validation.",
+      "path": "agents/watcher-payment-flow-tester.md",
+      "installPath": "~/.claude/agents/watcher-payment-flow-tester.md",
+      "category": "quality"
+    },
+    "watcher-security-validator": {
+      "name": "Watcher: Security Validator",
+      "description": "Security validation and vulnerability scanning.",
+      "path": "agents/watcher-security-validator.md",
+      "installPath": "~/.claude/agents/watcher-security-validator.md",
+      "category": "quality"
+    },
+    "bebop-devops-agent": {
+      "name": "Bebop - DevOps Agent",
+      "description": "TMNT-themed DevOps automation and infrastructure management.",
+      "path": "agents/bebop-devops-agent.md",
+      "installPath": "~/.claude/agents/bebop-devops-agent.md",
+      "category": "tmnt-suite"
+    },
+    "casey-tester-agent": {
+      "name": "Casey - Tester Agent",
+      "description": "TMNT-themed testing and QA automation.",
+      "path": "agents/casey-tester-agent.md",
+      "installPath": "~/.claude/agents/casey-tester-agent.md",
+      "category": "tmnt-suite"
+    },
+    "donatello-architect-agent": {
+      "name": "Donatello - Architect Agent",
+      "description": "TMNT-themed technical architecture and system design.",
+      "path": "agents/donatello-architect-agent.md",
+      "installPath": "~/.claude/agents/donatello-architect-agent.md",
+      "category": "tmnt-suite"
+    },
+    "krang-brain-agent": {
+      "name": "Krang - Brain Agent",
+      "description": "TMNT-themed AI/ML and intelligent automation.",
+      "path": "agents/krang-brain-agent.md",
+      "installPath": "~/.claude/agents/krang-brain-agent.md",
+      "category": "tmnt-suite"
+    },
+    "leonardo-strategist-agent": {
+      "name": "Leonardo - Strategist Agent",
+      "description": "TMNT-themed strategic planning and project leadership.",
+      "path": "agents/leonardo-strategist-agent.md",
+      "installPath": "~/.claude/agents/leonardo-strategist-agent.md",
+      "category": "tmnt-suite"
+    },
+    "michelangelo-builder-agent": {
+      "name": "Michelangelo - Builder Agent",
+      "description": "TMNT-themed creative development and UI implementation.",
+      "path": "agents/michelangelo-builder-agent.md",
+      "installPath": "~/.claude/agents/michelangelo-builder-agent.md",
+      "category": "tmnt-suite"
+    },
+    "raphael-guardian-agent": {
+      "name": "Raphael - Guardian Agent",
+      "description": "TMNT-themed security and code protection.",
+      "path": "agents/raphael-guardian-agent.md",
+      "installPath": "~/.claude/agents/raphael-guardian-agent.md",
+      "category": "tmnt-suite"
+    },
+    "rocksteady-database-agent": {
+      "name": "Rocksteady - Database Agent",
+      "description": "TMNT-themed database management and optimization.",
+      "path": "agents/rocksteady-database-agent.md",
+      "installPath": "~/.claude/agents/rocksteady-database-agent.md",
+      "category": "tmnt-suite"
+    },
+    "splinter-mentor-agent": {
+      "name": "Splinter - Mentor Agent",
+      "description": "TMNT-themed code review, mentorship, and best practices.",
+      "path": "agents/splinter-mentor-agent.md",
+      "installPath": "~/.claude/agents/splinter-mentor-agent.md",
+      "category": "tmnt-suite"
     }
   },
   "syncInstructions": {
-    "description": "To sync skills to a new machine:",
+    "description": "To sync everything to a new machine:",
     "steps": [
       "1. Clone: git clone https://github.com/eddiebe147/claude-settings.git ~/Development/claude-settings",
-      "2. Sync all skills: cp -r ~/Development/claude-settings/skills/* ~/.claude/skills/",
-      "3. Sync all agents: cp -r ~/Development/claude-settings/agents/* ~/.claude/agents/",
-      "4. Verify: ls ~/.claude/skills/ && ls ~/.claude/agents/"
+      "2. Sync skills: cp -r ~/Development/claude-settings/skills/* ~/.claude/skills/",
+      "3. Sync agents: cp -r ~/Development/claude-settings/agents/* ~/.claude/agents/",
+      "4. Sync plugins: cp -r ~/Development/claude-settings/plugins/* ~/.claude/plugins/",
+      "5. Verify: ls ~/.claude/skills/ && ls ~/.claude/agents/ && ls ~/.claude/plugins/"
     ],
-    "quickSync": "git clone https://github.com/eddiebe147/claude-settings.git /tmp/cs && cp -r /tmp/cs/skills/* ~/.claude/skills/ && cp -r /tmp/cs/agents/* ~/.claude/agents/ && rm -rf /tmp/cs"
+    "quickSync": "git clone https://github.com/eddiebe147/claude-settings.git /tmp/cs && cp -r /tmp/cs/skills/* ~/.claude/skills/ && cp -r /tmp/cs/agents/* ~/.claude/agents/ && cp -r /tmp/cs/plugins/* ~/.claude/plugins/ && rm -rf /tmp/cs"
   }
 }

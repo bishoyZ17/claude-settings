@@ -2,6 +2,7 @@
   "hooks": {
     "post-tool": {
       "Write": [
+        "~/.claude/hooks/format-code.sh",
         "~/.claude/hooks/verify-after-write.sh",
         "~/.claude/hooks/agentic/reflection-gate.sh",
         "~/.claude/hooks/auto-commit.sh",
@@ -13,6 +14,7 @@
         "~/.claude/hooks/track-tool-usage.sh Write"
       ],
       "Edit": [
+        "~/.claude/hooks/format-code.sh",
         "~/.claude/hooks/verify-after-edit.sh",
         "~/.claude/hooks/agentic/reflection-gate.sh",
         "~/.claude/hooks/progress-report.sh",

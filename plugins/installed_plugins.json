@@ -198,6 +198,17 @@
         "gitCommitSha": "5dd91a9fe23cf68da641cc4f01d90931c0f530ce",
         "isLocal": true
       }
+    ],
+    "ralph-wiggum@claude-plugins-official": [
+      {
+        "scope": "user",
+        "installPath": "/Users/eddiebelaval/.claude/plugins/cache/claude-plugins-official/ralph-wiggum/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-01-03T20:00:00.000Z",
+        "lastUpdated": "2026-01-03T20:00:00.000Z",
+        "gitCommitSha": "6d3752c000e2b3d0e6137bd7adb04895d6f40f14",
+        "isLocal": true
+      }
     ]
   }
 }

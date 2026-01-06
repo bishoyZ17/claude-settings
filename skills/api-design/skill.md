@@ -1,26 +1,50 @@
 ---
-name: api-design
+name: API Design
+slug: api-design
 description: Expert guide for RESTful API design, Next.js API routes, error handling, validation, and best practices. Use when building endpoints, handling requests, or designing API architecture.
+category: backend
+complexity: moderate
+version: "1.0.0"
+author: "ID8Labs"
+triggers:
+  - "create API"
+  - "design API"
+  - "API routes"
+  - "REST endpoints"
+  - "API validation"
+  - "API error handling"
+  - "build endpoint"
+  - "route handler"
+tags:
+  - api
+  - rest
+  - endpoints
+  - validation
+  - backend
+  - routes
+  - http
+  - zod
 ---
 
 # API Design & Integration Skill
 
-## Overview
+Comprehensive guide for designing and implementing robust, scalable APIs in Next.js applications. From RESTful endpoint design to request validation, error handling, authentication, and rate limiting, this skill covers all aspects of production-ready API development.
 
-This skill helps you design and implement robust, scalable APIs in Next.js. Use this when creating API routes, handling requests/responses, implementing validation, or integrating with external services.
+Build APIs that are intuitive to use, well-documented, and follow industry best practices. Implement proper HTTP semantics, consistent error responses, and type-safe request/response handling.
 
-## Core Principles
+## Core Workflows
 
-### 1. RESTful Design
-- Use proper HTTP methods (GET, POST, PUT, DELETE, PATCH)
-- Resource-based URLs (`/api/users` not `/api/getUsers`)
-- Consistent naming conventions
-- Proper status codes
-- Stateless requests
+### Workflow 1: RESTful Route Handlers
+**Purpose:** Create well-organized API routes following REST conventions
 
-### 2. Next.js API Routes
+**Steps:**
+1. Plan resource-based URL structure
+2. Create route handlers for each HTTP method
+3. Implement request validation
+4. Add proper error handling
+5. Return consistent response format
 
-**Basic Route Handler:**
+**Implementation:**
 ```typescript
 // app/api/users/route.ts
 import { NextRequest, NextResponse } from 'next/server'
@@ -49,10 +73,7 @@ export async function POST(request: NextRequest) {
     )
   }
 }
-```
 
-**Dynamic Route:**
-```typescript
 // app/api/users/[id]/route.ts
 export async function GET(
   request: NextRequest,
@@ -92,9 +113,10 @@ export async function DELETE(
 }
 ```
 
-## Request Validation
+### Workflow 2: Request Validation with Zod
+**Purpose:** Type-safe request validation with detailed error messages
 
-### Using Zod
+**Implementation:**
 ```typescript
 import { z } from 'zod'
 import { NextRequest, NextResponse } from 'next/server'
@@ -127,51 +149,10 @@ export async function POST(request: NextRequest) {
 }
 ```
 
-## HTTP Status Codes
+### Workflow 3: Authentication Middleware
+**Purpose:** Secure API routes with authentication checks
 
-### Success Codes
-- `200 OK` - Successful GET, PUT, PATCH
-- `201 Created` - Successful POST (resource created)
-- `204 No Content` - Successful DELETE
-
-### Client Error Codes
-- `400 Bad Request` - Invalid request body/params
-- `401 Unauthorized` - Missing/invalid authentication
-- `403 Forbidden` - Authenticated but not authorized
-- `404 Not Found` - Resource doesn't exist
-- `409 Conflict` - Resource conflict (duplicate)
-- `422 Unprocessable Entity` - Validation failed
-
-### Server Error Codes
-- `500 Internal Server Error` - Unexpected error
-- `503 Service Unavailable` - Temporary unavailability
-
-## Error Response Format
-
-**Consistent Error Structure:**
-```typescript
-type ErrorResponse = {
-  error: string              // Human-readable message
-  code?: string             // Machine-readable code
-  details?: Record<string, any>  // Additional context
-  timestamp?: string
-}
-
-// Usage
-return NextResponse.json(
-  {
-    error: 'Validation failed',
-    code: 'VALIDATION_ERROR',
-    details: { field: 'email', reason: 'Invalid format' },
-    timestamp: new Date().toISOString()
-  },
-  { status: 400 }
-)
-```
-
-## Authentication & Authorization
-
-**Middleware Pattern:**
+**Implementation:**
 ```typescript
 // lib/auth-middleware.ts
 import { NextRequest, NextResponse } from 'next/server'
@@ -191,7 +172,7 @@ export async function withAuth(
 
     try {
       const user = await verifyToken(token)
-      req.user = user  // Attach user to request
+      req.user = user
       return handler(req, context)
     } catch (error) {
       return NextResponse.json(
@@ -209,60 +190,10 @@ export const GET = withAuth(async (request: NextRequest) => {
 })
 ```
 
-## Query Parameters
+### Workflow 4: Rate Limiting
+**Purpose:** Protect API from abuse
 
-```typescript
-export async function GET(request: NextRequest) {
-  const searchParams = request.nextUrl.searchParams
-  const page = parseInt(searchParams.get('page') || '1')
-  const limit = parseInt(searchParams.get('limit') || '10')
-  const search = searchParams.get('search') || ''
-
-  const users = await db.users.findMany({
-    where: { name: { contains: search } },
-    skip: (page - 1) * limit,
-    take: limit
-  })
-
-  return NextResponse.json({
-    users,
-    pagination: {
-      page,
-      limit,
-      total: await db.users.count()
-    }
-  })
-}
-```
-
-## CORS Configuration
-
-```typescript
-// middleware.ts
-import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
-
-export function middleware(request: NextRequest) {
-  const response = NextResponse.next()
-
-  response.headers.set('Access-Control-Allow-Origin', '*')
-  response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
-  response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-
-  if (request.method === 'OPTIONS') {
-    return new NextResponse(null, { status: 200, headers: response.headers })
-  }
-
-  return response
-}
-
-export const config = {
-  matcher: '/api/:path*'
-}
-```
-
-## Rate Limiting
-
+**Implementation:**
 ```typescript
 // lib/rate-limit.ts
 const rateLimitMap = new Map<string, { count: number; reset: number }>()
@@ -299,8 +230,10 @@ export async function GET(request: NextRequest) {
 }
 ```
 
-## Pagination Pattern
+### Workflow 5: Pagination Pattern
+**Purpose:** Handle large datasets efficiently
 
+**Implementation:**
 ```typescript
 type PaginatedResponse<T> = {
   data: T[]
@@ -314,23 +247,27 @@ type PaginatedResponse<T> = {
   }
 }
 
-async function getPaginated<T>(
-  model: any,
-  page: number,
-  limit: number,
-  where = {}
-): Promise<PaginatedResponse<T>> {
+export async function GET(request: NextRequest) {
+  const searchParams = request.nextUrl.searchParams
+  const page = parseInt(searchParams.get('page') || '1')
+  const limit = parseInt(searchParams.get('limit') || '10')
+  const search = searchParams.get('search') || ''
+
   const skip = (page - 1) * limit
 
-  const [data, total] = await Promise.all([
-    model.findMany({ where, skip, take: limit }),
-    model.count({ where })
+  const [users, total] = await Promise.all([
+    db.users.findMany({
+      where: { name: { contains: search } },
+      skip,
+      take: limit
+    }),
+    db.users.count({ where: { name: { contains: search } } })
   ])
 
   const totalPages = Math.ceil(total / limit)
 
-  return {
-    data,
+  return NextResponse.json({
+    data: users,
     pagination: {
       page,
       limit,
@@ -339,89 +276,101 @@ async function getPaginated<T>(
       hasNext: page < totalPages,
       hasPrev: page > 1
     }
-  }
+  })
 }
 ```
 
-## File Upload
+## Quick Reference
+
+| Action | HTTP Method | URL Pattern |
+|--------|-------------|-------------|
+| List resources | GET | /api/resources |
+| Get single | GET | /api/resources/:id |
+| Create | POST | /api/resources |
+| Update | PATCH/PUT | /api/resources/:id |
+| Delete | DELETE | /api/resources/:id |
+| Actions | POST | /api/resources/:id/action |
+
+## HTTP Status Codes
+
+### Success Codes
+- `200 OK` - Successful GET, PUT, PATCH
+- `201 Created` - Successful POST (resource created)
+- `204 No Content` - Successful DELETE
+
+### Client Error Codes
+- `400 Bad Request` - Invalid request body/params
+- `401 Unauthorized` - Missing/invalid authentication
+- `403 Forbidden` - Authenticated but not authorized
+- `404 Not Found` - Resource doesn't exist
+- `409 Conflict` - Resource conflict (duplicate)
+- `422 Unprocessable Entity` - Validation failed
+- `429 Too Many Requests` - Rate limit exceeded
+
+### Server Error Codes
+- `500 Internal Server Error` - Unexpected error
+- `503 Service Unavailable` - Temporary unavailability
+
+## Error Response Format
 
 ```typescript
-export async function POST(request: NextRequest) {
-  const formData = await request.formData()
-  const file = formData.get('file') as File
-
-  if (!file) {
-    return NextResponse.json(
-      { error: 'No file provided' },
-      { status: 400 }
-    )
-  }
-
-  // Validate file type
-  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
-  if (!allowedTypes.includes(file.type)) {
-    return NextResponse.json(
-      { error: 'Invalid file type' },
-      { status: 400 }
-    )
-  }
-
-  // Validate file size (5MB)
-  if (file.size > 5 * 1024 * 1024) {
-    return NextResponse.json(
-      { error: 'File too large' },
-      { status: 400 }
-    )
-  }
-
-  // Upload to storage...
-  const url = await uploadFile(file)
-
-  return NextResponse.json({ url }, { status: 201 })
+type ErrorResponse = {
+  error: string              // Human-readable message
+  code?: string             // Machine-readable code
+  details?: Record<string, any>  // Additional context
+  timestamp?: string
 }
+
+// Usage
+return NextResponse.json(
+  {
+    error: 'Validation failed',
+    code: 'VALIDATION_ERROR',
+    details: { field: 'email', reason: 'Invalid format' },
+    timestamp: new Date().toISOString()
+  },
+  { status: 400 }
+)
 ```
 
-## Webhook Handler
+## CORS Configuration
 
 ```typescript
-export async function POST(request: NextRequest) {
-  const signature = request.headers.get('x-webhook-signature')
-  const body = await request.text()
+// middleware.ts
+import { NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
 
-  // Verify signature
-  const isValid = verifyWebhookSignature(body, signature)
-  if (!isValid) {
-    return NextResponse.json(
-      { error: 'Invalid signature' },
-      { status: 401 }
-    )
+export function middleware(request: NextRequest) {
+  const response = NextResponse.next()
+
+  response.headers.set('Access-Control-Allow-Origin', '*')
+  response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
+  response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+
+  if (request.method === 'OPTIONS') {
+    return new NextResponse(null, { status: 200, headers: response.headers })
   }
 
-  const event = JSON.parse(body)
+  return response
+}
 
-  // Process event
-  await processWebhookEvent(event)
-
-  return NextResponse.json({ received: true })
+export const config = {
+  matcher: '/api/:path*'
 }
 ```
 
-## Best Practices Checklist
+## Best Practices
 
-- [ ] Use proper HTTP methods and status codes
-- [ ] Validate all input with Zod or similar
-- [ ] Implement consistent error responses
-- [ ] Add authentication/authorization
-- [ ] Handle errors gracefully
-- [ ] Use TypeScript for type safety
-- [ ] Implement rate limiting
-- [ ] Add request logging
-- [ ] Use pagination for lists
-- [ ] Validate file uploads
-- [ ] Set appropriate CORS headers
-- [ ] Document API with comments
-- [ ] Use environment variables for secrets
-- [ ] Implement proper security headers
+- **Use HTTP Semantics:** Correct status codes (201 for create, 204 for delete)
+- **Consistent Response Format:** Always return `{ data }` or `{ error, code }`
+- **Validate Everything:** Use Zod for request body, query, and params
+- **Handle Errors Gracefully:** Never expose internal errors to clients
+- **Document APIs:** Use OpenAPI/Swagger for documentation
+- **Version APIs:** Use /api/v1/ for breaking changes
+- **Paginate Lists:** Always paginate list endpoints
+- **Use CORS:** Configure properly for client-side requests
+- **Log Requests:** Log all API requests for debugging
+- **Rate Limit:** Protect against abuse
 
 ## Common Patterns
 
@@ -437,22 +386,85 @@ export async function GET() {
 }
 ```
 
-### Batch Operations
+### File Upload
 ```typescript
 export async function POST(request: NextRequest) {
-  const { operations } = await request.json()
+  const formData = await request.formData()
+  const file = formData.get('file') as File
 
-  const results = await Promise.allSettled(
-    operations.map(op => processOperation(op))
-  )
+  if (!file) {
+    return NextResponse.json(
+      { error: 'No file provided' },
+      { status: 400 }
+    )
+  }
 
-  return NextResponse.json({
-    success: results.filter(r => r.status === 'fulfilled').length,
-    failed: results.filter(r => r.status === 'rejected').length,
-    results
-  })
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
+  if (!allowedTypes.includes(file.type)) {
+    return NextResponse.json(
+      { error: 'Invalid file type' },
+      { status: 400 }
+    )
+  }
+
+  const url = await uploadFile(file)
+  return NextResponse.json({ url }, { status: 201 })
 }
 ```
+
+### Webhook Handler
+```typescript
+export async function POST(request: NextRequest) {
+  const signature = request.headers.get('x-webhook-signature')
+  const body = await request.text()
+
+  const isValid = verifyWebhookSignature(body, signature)
+  if (!isValid) {
+    return NextResponse.json(
+      { error: 'Invalid signature' },
+      { status: 401 }
+    )
+  }
+
+  const event = JSON.parse(body)
+  await processWebhookEvent(event)
+
+  return NextResponse.json({ received: true })
+}
+```
+
+## Dependencies
+
+```bash
+# Validation
+npm install zod
+
+# Rate limiting
+npm install @upstash/redis @upstash/ratelimit
+
+# API documentation
+npm install swagger-ui-react swagger-jsdoc
+```
+
+## Error Handling
+
+- **400 Bad Request:** Invalid input, validation errors
+- **401 Unauthorized:** Missing or invalid authentication
+- **403 Forbidden:** Valid auth but insufficient permissions
+- **404 Not Found:** Resource doesn't exist
+- **409 Conflict:** Resource already exists or state conflict
+- **422 Unprocessable:** Valid syntax but semantic errors
+- **429 Too Many Requests:** Rate limit exceeded
+- **500 Internal Error:** Server-side failures
+
+## Performance Tips
+
+- Use database indexes for query fields
+- Implement cursor-based pagination for large datasets
+- Cache frequent reads with Redis or SWR
+- Use database connection pooling
+- Minimize payload size with field selection
+- Compress responses with gzip
 
 ## When to Use This Skill
 

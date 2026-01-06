@@ -1,25 +1,55 @@
 ---
-name: analytics-tracking
+name: Analytics Tracking
+slug: analytics-tracking
 description: Expert guide for tracking user analytics, events, conversions, A/B testing, and data-driven insights. Use when implementing analytics, tracking user behavior, or optimizing conversions.
+category: observability
+complexity: moderate
+version: "1.0.0"
+author: "ID8Labs"
+triggers:
+  - "add analytics"
+  - "track events"
+  - "implement tracking"
+  - "conversion tracking"
+  - "A/B testing"
+  - "user behavior"
+  - "analytics setup"
+  - "page views"
+  - "funnel analysis"
+tags:
+  - analytics
+  - tracking
+  - events
+  - conversions
+  - A/B testing
+  - metrics
+  - user-behavior
+  - posthog
+  - google-analytics
 ---
 
 # Analytics & Tracking Skill
 
-## Overview
+Comprehensive analytics and event tracking implementation for Next.js applications. From basic page views to complex conversion funnels, this skill covers everything needed for data-driven decisions including provider integration, custom event systems, A/B testing, and privacy compliance.
 
-This skill helps you implement comprehensive analytics and event tracking in your Next.js application. From basic page views to complex conversion funnels, this covers everything you need for data-driven decisions.
+Track user interactions, measure conversion funnels, run experiments, and gain actionable insights into user behavior. Integrate with popular analytics platforms like Vercel Analytics, PostHog, Mixpanel, and Google Analytics while maintaining privacy compliance.
 
-## Analytics Providers
+## Core Workflows
 
-### Google Analytics 4 (GA4)
+### Workflow 1: Google Analytics 4 (GA4) Setup
+**Purpose:** Implement Google Analytics for comprehensive web analytics
 
-**Install:**
-```bash
-npm install @next/third-parties
-```
+**Steps:**
+1. Install @next/third-parties package
+2. Add GoogleAnalytics component to layout
+3. Implement custom event tracking
+4. Set up conversion goals
 
-**Setup:**
+**Implementation:**
 ```typescript
+// Install
+// npm install @next/third-parties
+
 // app/layout.tsx
 import { GoogleAnalytics } from '@next/third-parties/google'
 
@@ -33,15 +63,12 @@ export default function RootLayout({ children }) {
     </html>
   )
 }
-```
 
-**Track Events:**
-```typescript
+// Track Events
 'use client'
 
 export function TrackableButton() {
   const handleClick = () => {
-    // Track custom event
     window.gtag('event', 'button_click', {
       event_category: 'engagement',
       event_label: 'cta_button',
@@ -53,17 +80,21 @@ export function TrackableButton() {
 }
 ```
 
-### Vercel Analytics
+### Workflow 2: Vercel Analytics Integration
+**Purpose:** Zero-config analytics for Vercel deployments
 
-**Install:**
-```bash
-npm install @vercel/analytics
-```
+**Steps:**
+1. Install @vercel/analytics
+2. Add Analytics component
+3. Track custom events
 
-**Setup:**
+**Implementation:**
 ```typescript
+// npm install @vercel/analytics
+
 // app/layout.tsx
 import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 export default function RootLayout({ children }) {
   return (
@@ -71,28 +102,28 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
 }
-```
 
-**Track Custom Events:**
-```typescript
+// Track Custom Events
 import { track } from '@vercel/analytics'
 
-// Track event
 track('Purchase', { amount: 99.99, currency: 'USD' })
 ```
 
-### PostHog (Open Source)
+### Workflow 3: PostHog (Open Source Analytics)
+**Purpose:** Full-featured product analytics with feature flags and session replay
 
-**Install:**
-```bash
-npm install posthog-js
-```
+**Steps:**
+1. Install posthog-js
+2. Create PostHog provider
+3. Implement event tracking
+4. Set up feature flags
 
-**Setup:**
+**Implementation:**
 ```typescript
 // lib/posthog.ts
 import posthog from 'posthog-js'
@@ -120,10 +151,8 @@ export function Providers({ children }) {
 
   return <>{children}</>
 }
-```
 
-**Track Events:**
-```typescript
+// Track Events
 import posthog from 'posthog-js'
 
 posthog.capture('user_signed_up', {
@@ -132,9 +161,10 @@ posthog.capture('user_signed_up', {
 })
 ```
 
-## Custom Analytics System
+### Workflow 4: Custom Analytics System
+**Purpose:** Build a unified analytics abstraction layer
 
-### Event Tracking Hook
+**Implementation:**
 ```typescript
 // hooks/use-analytics.ts
 'use client'
@@ -144,7 +174,6 @@ type EventProperties = Record<string, any>
 
 export function useAnalytics() {
   const track = useCallback((eventName: string, properties?: EventProperties) => {
-    // Send to multiple providers
     if (typeof window !== 'undefined') {
       // Google Analytics
       window.gtag?.('event', eventName, properties)
@@ -163,7 +192,7 @@ export function useAnalytics() {
           url: window.location.href,
           referrer: document.referrer,
         })
-      }).catch(() => {}) // Fail silently
+      }).catch(() => {})
     }
   }, [])
 
@@ -186,89 +215,12 @@ export function useAnalytics() {
 
   return { track, identify, page }
 }
-
-// Usage
-function Component() {
-  const { track } = useAnalytics()
-
-  const handlePurchase = () => {
-    track('Purchase Completed', {
-      amount: 99.99,
-      currency: 'USD',
-      product: 'Pro Plan'
-    })
-  }
-
-  return <button onClick={handlePurchase}>Buy Now</button>
-}
 ```
 
-### Page View Tracking
-```typescript
-// app/providers.tsx
-'use client'
-import { useEffect } from 'react'
-import { usePathname, useSearchParams } from 'next/navigation'
-import { useAnalytics } from '@/hooks/use-analytics'
+### Workflow 5: Conversion Funnel Tracking
+**Purpose:** Track and analyze multi-step conversion funnels
 
-export function AnalyticsProvider({ children }) {
-  const pathname = usePathname()
-  const searchParams = useSearchParams()
-  const { page } = useAnalytics()
-
-  useEffect(() => {
-    page(pathname, {
-      search: searchParams.toString()
-    })
-  }, [pathname, searchParams, page])
-
-  return <>{children}</>
-}
-```
-
-## Event Types
-
-### Common Events to Track
-
-**User Authentication:**
-```typescript
-track('User Signed Up', { method: 'email' })
-track('User Logged In', { method: 'google' })
-track('User Logged Out')
-```
-
-**Engagement:**
-```typescript
-track('Button Clicked', { button_id: 'cta', location: 'hero' })
-track('Link Clicked', { url: '/pricing', text: 'See Pricing' })
-track('Video Played', { video_id: 'intro', duration: 120 })
-track('Form Submitted', { form_id: 'contact', success: true })
-```
-
-**E-commerce:**
-```typescript
-track('Product Viewed', { product_id: '123', name: 'Pro Plan' })
-track('Product Added to Cart', { product_id: '123', quantity: 1 })
-track('Checkout Started', { cart_total: 99.99 })
-track('Order Completed', {
-  order_id: 'ORD-123',
-  total: 99.99,
-  items: 3
-})
-```
-
-**Errors:**
-```typescript
-track('Error Occurred', {
-  error_type: 'payment_failed',
-  error_message: 'Card declined',
-  location: 'checkout'
-})
-```
-
-## Conversion Tracking
-
-### Funnel Tracking
+**Implementation:**
 ```typescript
 // lib/funnel.ts
 type FunnelStep =
@@ -299,60 +251,25 @@ export class FunnelTracker {
           steps_completed: this.steps.length
         })
       }
-    }, 60000) // 1 minute timeout
+    }, 60000)
   }
 }
 
 // Usage
 const funnel = new FunnelTracker()
-
-// On landing page
 funnel.trackStep('landing')
-
-// After signup
 funnel.trackStep('signup', { method: 'email' })
-
-// After onboarding
 funnel.trackStep('onboarding', { completed_steps: 3 })
 ```
 
-### Goal Tracking
-```typescript
-// lib/goals.ts
-type Goal =
-  | 'signup'
-  | 'first_purchase'
-  | 'referral'
-  | 'upgrade_to_pro'
+### Workflow 6: A/B Testing Implementation
+**Purpose:** Run controlled experiments with statistical significance
 
-export function trackGoal(goal: Goal, value?: number, properties?: Record<string, any>) {
-  track('Goal Achieved', {
-    goal,
-    value,
-    ...properties
-  })
-
-  // Send to backend for revenue tracking
-  fetch('/api/analytics/goals', {
-    method: 'POST',
-    body: JSON.stringify({
-      goal,
-      value,
-      timestamp: new Date().toISOString()
-    })
-  })
-}
-
-// Usage
-trackGoal('first_purchase', 99.99, { plan: 'pro' })
-```
-
-## A/B Testing
-
-### Simple A/B Test
+**Implementation:**
 ```typescript
 // lib/ab-test.ts
 'use client'
+import { useState, useEffect } from 'react'
 
 type Variant = 'A' | 'B'
 
@@ -360,7 +277,6 @@ export function useABTest(testName: string): Variant {
   const [variant, setVariant] = useState<Variant>('A')
 
   useEffect(() => {
-    // Get or set variant
     const key = `ab_test_${testName}`
     let userVariant = localStorage.getItem(key) as Variant
 
@@ -368,7 +284,6 @@ export function useABTest(testName: string): Variant {
       userVariant = Math.random() > 0.5 ? 'A' : 'B'
       localStorage.setItem(key, userVariant)
 
-      // Track assignment
       track('AB Test Assigned', {
         test_name: testName,
         variant: userVariant
@@ -390,10 +305,8 @@ function PricingPage() {
   }
   return <PricingLayoutB />
 }
-```
 
-### Advanced A/B Testing with PostHog
-```typescript
+// Advanced A/B Testing with PostHog
 import { useFeatureFlagEnabled } from 'posthog-js/react'
 
 export function PricingPage() {
@@ -406,71 +319,50 @@ export function PricingPage() {
 }
 ```
 
-## User Properties
+## Quick Reference
 
-### Set User Properties
+| Action | Command/Trigger |
+|--------|-----------------|
+| Basic setup | "add analytics to my app" |
+| Track event | "track [event name]" |
+| Page views | "track page views" |
+| Conversions | "set up conversion tracking" |
+| A/B testing | "implement A/B test" |
+| Feature flags | "add feature flags" |
+| User identification | "identify users" |
+| Funnel analysis | "track conversion funnel" |
+
+## Common Events to Track
+
+**User Authentication:**
 ```typescript
-import posthog from 'posthog-js'
-
-// Set properties
-posthog.identify('user-123', {
-  email: 'user@example.com',
-  plan: 'pro',
-  signup_date: '2024-01-01',
-  total_purchases: 5,
-  lifetime_value: 499.99
-})
-
-// Set properties incrementally
-posthog.people.set({ plan: 'enterprise' })
-posthog.people.set_once({ first_login: new Date() })
-posthog.people.increment('page_views')
+track('User Signed Up', { method: 'email' })
+track('User Logged In', { method: 'google' })
+track('User Logged Out')
 ```
 
-## Cohort Analysis
-
-### Track User Cohorts
+**Engagement:**
 ```typescript
-// lib/cohorts.ts
-export function assignCohort(userId: string, signupDate: Date) {
-  const cohortMonth = signupDate.toISOString().slice(0, 7) // '2024-01'
-
-  posthog.identify(userId, {
-    cohort_month: cohortMonth,
-    signup_date: signupDate.toISOString()
-  })
-
-  track('User Assigned to Cohort', {
-    cohort_month: cohortMonth
-  })
-}
-
-// Usage
-assignCohort('user-123', new Date('2024-01-15'))
+track('Button Clicked', { button_id: 'cta', location: 'hero' })
+track('Link Clicked', { url: '/pricing', text: 'See Pricing' })
+track('Video Played', { video_id: 'intro', duration: 120 })
+track('Form Submitted', { form_id: 'contact', success: true })
 ```
 
-## Session Recording
-
-### PostHog Session Replay
+**E-commerce:**
 ```typescript
-posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
-  api_host: 'https://app.posthog.com',
-  session_recording: {
-    maskAllInputs: true,  // Privacy: mask sensitive inputs
-    maskTextSelector: '[data-sensitive]',
-    recordCrossOriginIframes: true
-  }
-})
-
-// Optionally trigger on errors
-window.addEventListener('error', () => {
-  posthog.sessionReplayStart()
+track('Product Viewed', { product_id: '123', name: 'Pro Plan' })
+track('Product Added to Cart', { product_id: '123', quantity: 1 })
+track('Checkout Started', { cart_total: 99.99 })
+track('Order Completed', {
+  order_id: 'ORD-123',
+  total: 99.99,
+  items: 3
 })
 ```
 
 ## Privacy & Consent
 
-### Cookie Consent
 ```typescript
 // components/cookie-consent.tsx
 'use client'
@@ -484,7 +376,6 @@ export function CookieConsent() {
     if (!consent) {
       setShowBanner(true)
     } else if (consent === 'accepted') {
-      // Initialize analytics
       initAnalytics()
     }
   }, [])
@@ -510,114 +401,53 @@ export function CookieConsent() {
     </div>
   )
 }
-
-function initAnalytics() {
-  // Initialize GA, PostHog, etc.
-  window.gtag?.('consent', 'update', {
-    analytics_storage: 'granted'
-  })
-}
 ```
 
-### GDPR Compliance
-```typescript
-// lib/analytics.ts
-export function optOut() {
-  // Disable all tracking
-  window['ga-disable-GA_MEASUREMENT_ID'] = true
-  posthog.opt_out_capturing()
-  localStorage.setItem('analytics_opt_out', 'true')
-}
+## Best Practices
 
-export function optIn() {
-  window['ga-disable-GA_MEASUREMENT_ID'] = false
-  posthog.opt_in_capturing()
-  localStorage.removeItem('analytics_opt_out')
-}
+- **Privacy First:** Respect user consent and privacy regulations (GDPR, CCPA)
+- **Consistent Naming:** Use snake_case for event names
+- **Rich Context:** Include relevant properties with every event
+- **User Identification:** Link anonymous and authenticated sessions
+- **Event Taxonomy:** Document your event naming conventions
+- **Sampling:** Use sampling for high-volume events
+- **Testing:** Test tracking in development before production
+- **Data Quality:** Validate events before sending
+- **Performance:** Batch events and avoid blocking the main thread
+- **Documentation:** Maintain an event dictionary
 
-// Check opt-out on load
-if (localStorage.getItem('analytics_opt_out') === 'true') {
-  optOut()
-}
+## Dependencies
+
+```bash
+# Vercel Analytics
+npm install @vercel/analytics @vercel/speed-insights
+
+# Google Analytics
+npm install @next/third-parties
+
+# PostHog
+npm install posthog-js
+
+# Mixpanel
+npm install mixpanel-browser
 ```
 
-## Analytics Dashboard
+## Error Handling
 
-### Backend Analytics API
-```typescript
-// app/api/analytics/stats/route.ts
-import { createClient } from '@/lib/supabase/server'
+- **Network Failures:** Queue events locally and retry
+- **Blocked Trackers:** Gracefully degrade without breaking the app
+- **Invalid Events:** Validate event structure before sending
+- **Rate Limits:** Implement client-side rate limiting
+- **Missing User ID:** Use anonymous IDs until identification
 
-export async function GET() {
-  const supabase = createClient()
+## Performance Tips
 
-  // Get event stats from database
-  const { data: events } = await supabase
-    .from('analytics_events')
-    .select('event_name, count')
-    .gte('created_at', new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString())
-
-  // Get user stats
-  const { count: totalUsers } = await supabase
-    .from('users')
-    .select('*', { count: 'exact', head: true })
-
-  const { count: activeUsers } = await supabase
-    .from('users')
-    .select('*', { count: 'exact', head: true })
-    .gte('last_seen', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString())
-
-  return Response.json({
-    events,
-    users: {
-      total: totalUsers,
-      active_24h: activeUsers
-    }
-  })
-}
-```
-
-## Performance Metrics
-
-### Track Performance
-```typescript
-'use client'
-import { useEffect } from 'react'
-
-export function PerformanceTracker() {
-  useEffect(() => {
-    // Track Core Web Vitals
-    if ('web-vital' in window) {
-      import('web-vitals').then(({ getCLS, getFID, getFCP, getLCP, getTTFB }) => {
-        getCLS((metric) => track('Web Vital', { name: 'CLS', value: metric.value }))
-        getFID((metric) => track('Web Vital', { name: 'FID', value: metric.value }))
-        getFCP((metric) => track('Web Vital', { name: 'FCP', value: metric.value }))
-        getLCP((metric) => track('Web Vital', { name: 'LCP', value: metric.value }))
-        getTTFB((metric) => track('Web Vital', { name: 'TTFB', value: metric.value }))
-      })
-    }
-  }, [])
-
-  return null
-}
-```
-
-## Best Practices Checklist
-
-- [ ] Implement privacy-compliant tracking
-- [ ] Get user consent for cookies
-- [ ] Track key conversion events
-- [ ] Set up funnel analysis
-- [ ] Implement A/B testing
-- [ ] Track user properties
-- [ ] Monitor Core Web Vitals
-- [ ] Set up goal tracking
-- [ ] Implement session recording (with privacy)
-- [ ] Track errors and exceptions
-- [ ] Use cohort analysis
-- [ ] Respect Do Not Track
-- [ ] Document tracked events
-- [ ] Regular analytics review
+- Use `requestIdleCallback` for non-critical tracking
+- Batch multiple events into single requests
+- Lazy load analytics scripts
+- Use beacon API for page unload events
+- Avoid tracking on every keystroke
+- Sample high-frequency events
 
 ## When to Use This Skill
 

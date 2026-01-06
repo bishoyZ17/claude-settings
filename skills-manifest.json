@@ -1,144 +1,374 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "version": "2.2.0",
-  "description": "Complete skills manifest for syncing Claude Code skills across machines",
-  "lastUpdated": "2025-12-26T12:00:00Z",
-  "totalSkills": 20,
+  "version": "3.0.0",
+  "description": "Complete skills manifest for ID8Labs - 185+ skills across 11 categories",
+  "lastUpdated": "2026-01-06T22:01:53.010Z",
+  "totalSkills": 185,
   "totalAgents": 4,
+  "categoryStats": {
+    "business-ops": 42,
+    "code": 65,
+    "communication": 10,
+    "design": 10,
+    "domain": 10,
+    "meta": 8,
+    "personal": 10,
+    "project": 10,
+    "research": 10,
+    "writing": 10
+  },
   "categories": {
-    "business-ops": ["llc-ops", "id8labs"],
-    "nextjs-stack": ["nextjs-project-manager", "api-design", "database-design", "supabase-expert", "deployment-automation"],
-    "ui-ux": ["ui-builder", "state-management", "performance-optimization"],
-    "features": ["file-uploads", "email-notifications", "real-time-features", "analytics-tracking"],
-    "quality": ["testing-qa", "error-monitoring"],
-    "billing": ["billing-security-auditor", "payment-flow-debugger", "subscription-lifecycle-manager"],
-    "tooling": ["mcp-builder"],
-    "senior-devs": ["nextjs-senior-dev"],
-    "image-generation": ["nana-image-generator"],
-    "social-media": ["social-media-manager"],
-    "content-production": ["notebooklm-producer"]
+    "business-ops": [
+      "ab-test-designer",
+      "accounts-reconciler",
+      "ad-copy-writer",
+      "audience-segmenter",
+      "billing-manager",
+      "brand-voice-coach",
+      "budget-planner",
+      "business-plan-writer",
+      "campaign-analyzer",
+      "cash-flow-forecaster",
+      "competitor-tracker",
+      "compliance-checker",
+      "content-calendar-planner",
+      "content-publishing",
+      "contract-analyzer",
+      "cost-optimizer",
+      "customer-journey-mapper",
+      "customer-success",
+      "demo-script-writer",
+      "expense-tracker",
+      "financial-reporter",
+      "id8labs",
+      "influencer-finder",
+      "inventory-manager",
+      "investment-analyzer",
+      "investor-relations",
+      "kpi-dashboard",
+      "landing-page-optimizer",
+      "lead-qualifier",
+      "operations-optimizer",
+      "outreach-sequencer",
+      "pitch-deck-creator",
+      "pricing-page-optimizer",
+      "pricing-strategist",
+      "procurement-assistant",
+      "referral-program-designer",
+      "revenue-modeler",
+      "sales-pipeline",
+      "tax-strategist",
+      "unit-economics-calculator",
+      "valuation-analyst",
+      "vendor-manager"
+    ],
+    "meta": [
+      "agent-orchestrator",
+      "chain-builder",
+      "context-manager",
+      "knowledge-base-builder",
+      "output-formatter",
+      "prompt-engineer",
+      "skill-creator",
+      "workflow-designer"
+    ],
+    "code": [
+      "agent-workflow-builder",
+      "ai-safety-auditor",
+      "analytics-tracking",
+      "api-design",
+      "api-documentation-writer",
+      "appstore-readiness",
+      "churn-predictor",
+      "ci-cd-pipeline-builder",
+      "cli-builder",
+      "computer-vision-helper",
+      "config-manager",
+      "contract-drafter",
+      "database-design",
+      "dataset-curator",
+      "deployment-automation",
+      "docker-composer",
+      "email-notifications",
+      "embedding-generator",
+      "entity-extractor",
+      "env-setup-assistant",
+      "error-monitoring",
+      "escalation-handler",
+      "faq-builder",
+      "feedback-analyzer",
+      "file-uploads",
+      "fine-tuning-assistant",
+      "form-builder",
+      "git-workflow-designer",
+      "help-article-writer",
+      "incident-responder",
+      "infrastructure-documenter",
+      "invoice-generator",
+      "knowledge-graph-builder",
+      "letter-writer",
+      "llc-ops",
+      "llm-prompt-optimizer",
+      "log-analyzer",
+      "mcp-builder",
+      "migration-planner",
+      "model-evaluator",
+      "monitoring-setup",
+      "nextjs-project-manager",
+      "nlp-pipeline-builder",
+      "nps-survey-creator",
+      "onboarding-designer",
+      "pdf-generator",
+      "performance-optimization",
+      "performance-profiler",
+      "presentation-maker",
+      "rag-pipeline-builder",
+      "real-time-features",
+      "report-builder",
+      "resume-cv-creator",
+      "security-scanner",
+      "sentiment-analyzer",
+      "spreadsheet-builder",
+      "state-management",
+      "summarization-engine",
+      "supabase-expert",
+      "test-generator",
+      "testing-qa",
+      "translation-assistant",
+      "ui-builder",
+      "vector-search-designer",
+      "word-document-creator"
+    ],
+    "communication": [
+      "announcement-drafter",
+      "chat-response-generator",
+      "customer-support-reply",
+      "email-composer",
+      "internal-memo-creator",
+      "meeting-notes-taker",
+      "newsletter-writer",
+      "press-release-writer",
+      "slack-message-writer",
+      "social-post-creator"
+    ],
+    "writing": [
+      "blog-post-writer",
+      "case-study-writer",
+      "copywriter",
+      "grant-writer",
+      "product-description-writer",
+      "script-writer",
+      "speech-writer",
+      "story-writer",
+      "technical-writer",
+      "white-paper-author"
+    ],
+    "design": [
+      "brand-identity-builder",
+      "color-palette-generator",
+      "icon-designer",
+      "infographic-designer",
+      "layout-designer",
+      "logo-ideator",
+      "mockup-generator",
+      "social-media-designer",
+      "typography-advisor",
+      "wireframe-creator"
+    ],
+    "research": [
+      "competitive-intelligence",
+      "data-analyzer",
+      "financial-analyst",
+      "industry-expert",
+      "literature-review",
+      "market-research-analyst",
+      "seo-analyst",
+      "survey-analyzer",
+      "trend-spotter",
+      "user-research"
+    ],
+    "domain": [
+      "construction-estimator",
+      "ecommerce-manager",
+      "education-tutor",
+      "healthcare-compliance",
+      "hospitality-coordinator",
+      "hr-assistant",
+      "insurance-analyst",
+      "legal-assistant",
+      "medical-scribe",
+      "real-estate-analyst"
+    ],
+    "personal": [
+      "daily-planner",
+      "decision-helper",
+      "focus-timer",
+      "goal-setter",
+      "habit-tracker",
+      "idea-capturer",
+      "journal-prompter",
+      "learning-path-creator",
+      "reading-list-manager",
+      "time-blocker"
+    ],
+    "project": [
+      "meeting-scheduler",
+      "milestone-tracker",
+      "project-planner",
+      "resource-allocator",
+      "retrospective-facilitator",
+      "risk-assessor",
+      "roadmap-builder",
+      "sprint-planner",
+      "task-manager",
+      "workflow-automator"
+    ]
   },
   "skills": {
-    "llc-ops": {
-      "name": "LLC Ops",
-      "description": "Expert LLC operations management for ID8Labs LLC (Florida single-member LLC). 9 specialized agents for compliance, tax strategy, asset protection, and business operations.",
+    "ab-test-designer": {
+      "name": "A/B Test Designer",
+      "description": "Design statistically valid A/B tests for marketing optimization",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
-      "path": "skills/llc-ops",
-      "installPath": "~/.claude/skills/llc-ops",
-      "version": "2.0.0",
-      "category": "business-ops",
-      "triggers": ["LLC", "taxes", "expenses", "annual report", "EIN", "compliance", "bookkeeping", "deductions", "filing", "sunbiz", "quarterly", "S-Corp", "retirement", "audit", "insurance", "cash flow"]
-    },
-    "id8labs": {
-      "name": "ID8Labs Agent Suite",
-      "description": "Complete idea-to-exit pipeline for solo builders. 9 interconnected agents managing the entire product lifecycle.",
-      "source": "repo",
-      "repository": "eddiebe147/claude-settings",
-      "path": "skills/id8labs",
-      "installPath": "~/.claude/skills/id8labs",
+      "path": "skills/ab-test-designer",
+      "installPath": "~/.claude/skills/ab-test-designer",
       "version": "1.0.0",
       "category": "business-ops",
-      "agents": ["architect", "exit", "growth", "launch", "ops", "scout", "today", "tracker"]
+      "complexity": "multi-agent",
+      "triggers": [
+        "ab test",
+        "a/b test",
+        "split test",
+        "experiment design",
+        "statistical testing"
+      ],
+      "tags": [
+        "ab-testing",
+        "experimentation",
+        "optimization",
+        "statistics",
+        "conversion-testing"
+      ]
     },
-    "nextjs-project-manager": {
-      "name": "Next.js Project Manager",
-      "description": "Expert guide for Next.js 14+ App Router projects. Use when building features, routing, server/client components, forms, layouts, or debugging Next.js-specific issues.",
+    "accounts-reconciler": {
+      "name": "Accounts Reconciler",
+      "description": "Automate account reconciliation by matching transactions, identifying discrepancies, and generating variance reports",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
-      "path": "skills/nextjs-project-manager",
-      "installPath": "~/.claude/skills/nextjs-project-manager",
-      "category": "nextjs-stack"
+      "path": "skills/accounts-reconciler",
+      "installPath": "~/.claude/skills/accounts-reconciler",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "reconcile accounts",
+        "match transactions",
+        "find discrepancies"
+      ],
+      "tags": [
+        "accounting",
+        "reconciliation",
+        "finance"
+      ]
     },
-    "api-design": {
-      "name": "API Design",
-      "description": "Expert guide for RESTful API design, Next.js API routes, error handling, validation, and best practices. Use when building endpoints, handling requests, or designing API architecture.",
+    "ad-copy-writer": {
+      "name": "Ad Copy Writer",
+      "description": "Write high-converting advertising copy for paid media campaigns",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
-      "path": "skills/api-design",
-      "installPath": "~/.claude/skills/api-design",
-      "category": "nextjs-stack"
+      "path": "skills/ad-copy-writer",
+      "installPath": "~/.claude/skills/ad-copy-writer",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "ad copy",
+        "facebook ads",
+        "google ads",
+        "linkedin ads",
+        "paid media copy"
+      ],
+      "tags": [
+        "advertising",
+        "paid-media",
+        "copywriting",
+        "ppc",
+        "social-ads"
+      ]
     },
-    "database-design": {
-      "name": "Database Design",
-      "description": "Expert guide for database schema design, Supabase/PostgreSQL best practices, RLS policies, and optimizations. Use when designing tables, relationships, or implementing data models.",
+    "agent-orchestrator": {
+      "name": "Agent Orchestrator",
+      "description": "Coordinate multiple AI agents and skills for complex workflows",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
-      "path": "skills/database-design",
-      "installPath": "~/.claude/skills/database-design",
-      "category": "nextjs-stack"
+      "path": "skills/agent-orchestrator",
+      "installPath": "~/.claude/skills/agent-orchestrator",
+      "version": "1.0.0",
+      "category": "meta",
+      "complexity": "multi-agent",
+      "triggers": [
+        "orchestrate agents",
+        "coordinate agents",
+        "multi-agent workflow",
+        "agent orchestrator",
+        "delegate to agents"
+      ],
+      "tags": [
+        "multi-agent",
+        "orchestration",
+        "coordination",
+        "delegation"
+      ]
     },
-    "supabase-expert": {
-      "name": "Supabase Expert",
-      "description": "Expert guide for Supabase integration - database schemas, RLS policies, auth, Edge Functions, and real-time subscriptions. Use when working with Supabase backend features.",
+    "agent-workflow-builder": {
+      "name": "Agent Workflow Builder",
+      "description": "Build multi-agent AI workflows with orchestration, tool use, and state management",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
-      "path": "skills/supabase-expert",
-      "installPath": "~/.claude/skills/supabase-expert",
-      "category": "nextjs-stack"
+      "path": "skills/agent-workflow-builder",
+      "installPath": "~/.claude/skills/agent-workflow-builder",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "multi-agent",
+      "triggers": [
+        "build agent workflow",
+        "multi-agent system",
+        "AI agents",
+        "agent orchestration",
+        "agentic AI"
+      ],
+      "tags": [
+        "agents",
+        "orchestration",
+        "workflow",
+        "LLM",
+        "automation"
+      ]
     },
-    "deployment-automation": {
-      "name": "Deployment Automation",
-      "description": "Expert guide for deploying Next.js apps to Vercel, managing environments, CI/CD pipelines, and production best practices. Use when deploying, setting up automation, or managing production.",
+    "ai-safety-auditor": {
+      "name": "AI Safety Auditor",
+      "description": "Audit AI systems for safety, bias, and responsible deployment",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
-      "path": "skills/deployment-automation",
-      "installPath": "~/.claude/skills/deployment-automation",
-      "category": "nextjs-stack"
-    },
-    "ui-builder": {
-      "name": "UI Builder",
-      "description": "Expert guide for building beautiful, responsive UI with React, Tailwind CSS, Shadcn/ui, and modern design patterns. Use when creating components, layouts, animations, or styling.",
-      "source": "repo",
-      "repository": "eddiebe147/claude-settings",
-      "path": "skills/ui-builder",
-      "installPath": "~/.claude/skills/ui-builder",
-      "category": "ui-ux"
-    },
-    "state-management": {
-      "name": "State Management",
-      "description": "Expert guide for React state management with Zustand, Context, and modern patterns. Use when managing global state, forms, complex UI state, or optimizing re-renders.",
-      "source": "repo",
-      "repository": "eddiebe147/claude-settings",
-      "path": "skills/state-management",
-      "installPath": "~/.claude/skills/state-management",
-      "category": "ui-ux"
-    },
-    "performance-optimization": {
-      "name": "Performance Optimization",
-      "description": "Expert guide for optimizing Next.js performance - images, fonts, code splitting, caching, and Core Web Vitals. Use when improving load times or debugging performance issues.",
-      "source": "repo",
-      "repository": "eddiebe147/claude-settings",
-      "path": "skills/performance-optimization",
-      "installPath": "~/.claude/skills/performance-optimization",
-      "category": "ui-ux"
-    },
-    "file-uploads": {
-      "name": "File Uploads",
-      "description": "Expert guide for handling file uploads, image optimization, cloud storage (Supabase, S3, Cloudinary), and file management. Use when implementing file upload features or managing user assets.",
-      "source": "repo",
-      "repository": "eddiebe147/claude-settings",
-      "path": "skills/file-uploads",
-      "installPath": "~/.claude/skills/file-uploads",
-      "category": "features"
-    },
-    "email-notifications": {
-      "name": "Email Notifications",
-      "description": "Expert guide for sending transactional emails, creating templates, scheduling notifications, and email best practices. Use when implementing email functionality, notifications, or campaigns.",
-      "source": "repo",
-      "repository": "eddiebe147/claude-settings",
-      "path": "skills/email-notifications",
-      "installPath": "~/.claude/skills/email-notifications",
-      "category": "features"
-    },
-    "real-time-features": {
-      "name": "Real-Time Features",
-      "description": "Expert guide for real-time features using Supabase Realtime, WebSockets, live updates, presence, and collaborative features. Use when building chat, live updates, or collaborative apps.",
-      "source": "repo",
-      "repository": "eddiebe147/claude-settings",
-      "path": "skills/real-time-features",
-      "installPath": "~/.claude/skills/real-time-features",
-      "category": "features"
+      "path": "skills/ai-safety-auditor",
+      "installPath": "~/.claude/skills/ai-safety-auditor",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "multi-agent",
+      "triggers": [
+        "audit AI safety",
+        "check for bias",
+        "AI ethics review",
+        "responsible AI",
+        "model safety"
+      ],
+      "tags": [
+        "safety",
+        "bias",
+        "ethics",
+        "fairness",
+        "responsible-AI"
+      ]
     },
     "analytics-tracking": {
       "name": "Analytics Tracking",
@@ -147,64 +377,4084 @@
       "repository": "eddiebe147/claude-settings",
       "path": "skills/analytics-tracking",
       "installPath": "~/.claude/skills/analytics-tracking",
-      "category": "features"
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "add analytics",
+        "track events",
+        "implement tracking",
+        "conversion tracking",
+        "A/B testing",
+        "user behavior",
+        "analytics setup",
+        "page views",
+        "funnel analysis"
+      ],
+      "tags": [
+        "analytics",
+        "tracking",
+        "events",
+        "conversions",
+        "A/B testing",
+        "metrics",
+        "user-behavior",
+        "posthog",
+        "google-analytics"
+      ]
     },
-    "testing-qa": {
-      "name": "Testing & QA",
-      "description": "Expert guide for testing Next.js applications with Playwright, Jest, and React Testing Library. Use when writing tests, debugging test failures, or setting up test infrastructure.",
+    "announcement-drafter": {
+      "name": "Announcement Drafter",
+      "description": "Write clear, impactful company announcements for any audience",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
-      "path": "skills/testing-qa",
-      "installPath": "~/.claude/skills/testing-qa",
-      "category": "quality"
+      "path": "skills/announcement-drafter",
+      "installPath": "~/.claude/skills/announcement-drafter",
+      "version": "1.0.0",
+      "category": "communication",
+      "complexity": "simple",
+      "triggers": [
+        "draft announcement",
+        "write announcement",
+        "company announcement",
+        "create announcement"
+      ],
+      "tags": [
+        "announcements",
+        "company-communication",
+        "change-management",
+        "internal-comms"
+      ]
+    },
+    "api-design": {
+      "name": "API Design",
+      "description": "Expert guide for RESTful API design, Next.js API routes, error handling, validation, and best practices. Use when building endpoints, handling requests, or designing API architecture.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/api-design",
+      "installPath": "~/.claude/skills/api-design",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "create API",
+        "design API",
+        "API routes",
+        "REST endpoints",
+        "API validation",
+        "API error handling",
+        "build endpoint",
+        "route handler"
+      ],
+      "tags": [
+        "api",
+        "rest",
+        "endpoints",
+        "validation",
+        "backend",
+        "routes",
+        "http",
+        "zod"
+      ]
+    },
+    "api-documentation-writer": {
+      "name": "api-documentation-writer",
+      "description": "Expert guide for writing comprehensive API documentation including OpenAPI specs, endpoint references, authentication guides, and code examples. Use when documenting APIs, creating developer portals, or improving API discoverability.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/api-documentation-writer",
+      "installPath": "~/.claude/skills/api-documentation-writer",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "appstore-readiness": {
+      "name": "appstore-readiness",
+      "description": "Expert iOS App Store submission and approval system. 9 specialized agents providing senior App Review Team-level expertise across compliance, design, privacy, monetization, metadata, technical requirements, timing, rejection recovery, and learning. Triggers on keywords like app store, iOS submission, apple review, app rejection, aso, privacy manifest, privacy labels, ATT, iap, in-app purchase, subscription, storekit, review guidelines, HIG, testflight, app store connect.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/appstore-readiness",
+      "installPath": "~/.claude/skills/appstore-readiness",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "audience-segmenter": {
+      "name": "Audience Segmenter",
+      "description": "Segment audiences for targeted marketing and personalized messaging",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/audience-segmenter",
+      "installPath": "~/.claude/skills/audience-segmenter",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "audience segmentation",
+        "customer segments",
+        "target audience",
+        "buyer personas",
+        "market segmentation"
+      ],
+      "tags": [
+        "segmentation",
+        "targeting",
+        "personalization",
+        "audience-strategy",
+        "customer-data"
+      ]
+    },
+    "billing-manager": {
+      "name": "Billing Manager",
+      "description": "Manage billing operations including invoice generation, payment tracking, and subscription lifecycle",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/billing-manager",
+      "installPath": "~/.claude/skills/billing-manager",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "create invoice",
+        "billing cycle",
+        "manage subscriptions"
+      ],
+      "tags": [
+        "billing",
+        "invoicing",
+        "subscriptions"
+      ]
+    },
+    "blog-post-writer": {
+      "name": "Blog Post Writer",
+      "description": "Create engaging, SEO-optimized blog posts for any industry or topic",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/blog-post-writer",
+      "installPath": "~/.claude/skills/blog-post-writer",
+      "version": "1.0.0",
+      "category": "writing",
+      "complexity": "simple",
+      "triggers": [
+        "write blog post",
+        "create blog",
+        "blog article",
+        "write article"
+      ],
+      "tags": [
+        "blogging",
+        "content-marketing",
+        "seo",
+        "article-writing"
+      ]
+    },
+    "brand-identity-builder": {
+      "name": "Brand Identity Builder",
+      "description": "Build complete brand identity systems and guidelines",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/brand-identity-builder",
+      "installPath": "~/.claude/skills/brand-identity-builder",
+      "version": "1.0.0",
+      "category": "design",
+      "complexity": "complex",
+      "triggers": [
+        "build brand identity",
+        "brand guidelines",
+        "brand system",
+        "visual identity",
+        "branding"
+      ],
+      "tags": [
+        "branding",
+        "identity",
+        "design-system",
+        "guidelines"
+      ]
+    },
+    "brand-voice-coach": {
+      "name": "Brand Voice Coach",
+      "description": "Maintain consistent brand voice across all marketing communications",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/brand-voice-coach",
+      "installPath": "~/.claude/skills/brand-voice-coach",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "brand voice",
+        "tone of voice",
+        "brand consistency",
+        "writing guidelines",
+        "brand style"
+      ],
+      "tags": [
+        "branding",
+        "voice-and-tone",
+        "style-guide",
+        "consistency",
+        "content-guidelines"
+      ]
+    },
+    "budget-planner": {
+      "name": "Budget Planner",
+      "description": "Create, manage, and optimize budgets for projects, departments, and organizations with variance tracking and scenario planning",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/budget-planner",
+      "installPath": "~/.claude/skills/budget-planner",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "create budget",
+        "budget planning",
+        "budget template",
+        "budget vs actual",
+        "annual budget",
+        "project budget"
+      ],
+      "tags": [
+        "budgeting",
+        "financial-planning",
+        "variance-analysis",
+        "cost-management",
+        "forecasting"
+      ]
+    },
+    "business-plan-writer": {
+      "name": "Business Plan Writer",
+      "description": "Create comprehensive business plans, financial projections, and strategic documents for funding or planning",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/business-plan-writer",
+      "installPath": "~/.claude/skills/business-plan-writer",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "business plan",
+        "write business plan",
+        "financial projections",
+        "business strategy",
+        "strategic plan",
+        "funding plan"
+      ],
+      "tags": [
+        "business-planning",
+        "strategy",
+        "finance",
+        "fundraising",
+        "business-operations"
+      ]
+    },
+    "campaign-analyzer": {
+      "name": "Campaign Analyzer",
+      "description": "Analyze marketing campaign performance and extract actionable insights",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/campaign-analyzer",
+      "installPath": "~/.claude/skills/campaign-analyzer",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "campaign analysis",
+        "campaign performance",
+        "marketing metrics",
+        "campaign report",
+        "marketing ROI"
+      ],
+      "tags": [
+        "analytics",
+        "campaign-management",
+        "performance-marketing",
+        "reporting",
+        "metrics"
+      ]
+    },
+    "case-study-writer": {
+      "name": "Case Study Writer",
+      "description": "Create compelling business case studies that showcase results and build credibility",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/case-study-writer",
+      "installPath": "~/.claude/skills/case-study-writer",
+      "version": "1.0.0",
+      "category": "writing",
+      "complexity": "simple",
+      "triggers": [
+        "write case study",
+        "create case study",
+        "customer success story",
+        "client story"
+      ],
+      "tags": [
+        "case-studies",
+        "content-marketing",
+        "social-proof",
+        "b2b-marketing"
+      ]
+    },
+    "cash-flow-forecaster": {
+      "name": "Cash Flow Forecaster",
+      "description": "Forecast cash inflows, outflows, and liquidity needs with scenario modeling and working capital optimization",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/cash-flow-forecaster",
+      "installPath": "~/.claude/skills/cash-flow-forecaster",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "cash flow forecast",
+        "cash projection",
+        "liquidity planning",
+        "working capital",
+        "cash runway",
+        "13-week cash flow"
+      ],
+      "tags": [
+        "cash-flow",
+        "liquidity",
+        "treasury",
+        "working-capital",
+        "forecasting"
+      ]
+    },
+    "chain-builder": {
+      "name": "Chain Builder",
+      "description": "Build and execute multi-step prompt chains for complex tasks",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/chain-builder",
+      "installPath": "~/.claude/skills/chain-builder",
+      "version": "1.0.0",
+      "category": "meta",
+      "complexity": "complex",
+      "triggers": [
+        "build a chain",
+        "create prompt chain",
+        "chain these prompts",
+        "sequence these tasks",
+        "chain builder"
+      ],
+      "tags": [
+        "prompt-chaining",
+        "automation",
+        "workflow"
+      ]
+    },
+    "chat-response-generator": {
+      "name": "Chat Response Generator",
+      "description": "Generate quick, effective responses for chat and messaging platforms",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/chat-response-generator",
+      "installPath": "~/.claude/skills/chat-response-generator",
+      "version": "1.0.0",
+      "category": "communication",
+      "complexity": "simple",
+      "triggers": [
+        "generate chat response",
+        "write chat reply",
+        "respond to message",
+        "quick reply"
+      ],
+      "tags": [
+        "chat",
+        "messaging",
+        "quick-responses",
+        "communication"
+      ]
+    },
+    "churn-predictor": {
+      "name": "Churn Predictor",
+      "description": "Predict customer churn risk using behavioral signals, engagement data, and predictive analytics",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/churn-predictor",
+      "installPath": "~/.claude/skills/churn-predictor",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "churn prediction",
+        "churn risk",
+        "customer retention",
+        "at-risk customers",
+        "churn analysis",
+        "retention modeling"
+      ],
+      "tags": [
+        "churn",
+        "prediction",
+        "retention",
+        "analytics",
+        "customer-success"
+      ]
+    },
+    "ci-cd-pipeline-builder": {
+      "name": "ci-cd-pipeline-builder",
+      "description": "Expert guide for building CI/CD pipelines with GitHub Actions, Vercel, and other platforms. Use when automating builds, tests, deployments, or release workflows.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/ci-cd-pipeline-builder",
+      "installPath": "~/.claude/skills/ci-cd-pipeline-builder",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "cli-builder": {
+      "name": "cli-builder",
+      "description": "Expert guide for building command-line interfaces with Node.js (Commander, Inquirer, Ora) or Python (Click, Typer, Rich). Use when creating CLI tools, terminal UX, argument parsing, or interactive prompts.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/cli-builder",
+      "installPath": "~/.claude/skills/cli-builder",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "color-palette-generator": {
+      "name": "Color Palette Generator",
+      "description": "Create beautiful, accessible color schemes for any project",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/color-palette-generator",
+      "installPath": "~/.claude/skills/color-palette-generator",
+      "version": "1.0.0",
+      "category": "design",
+      "complexity": "simple",
+      "triggers": [
+        "create color palette",
+        "generate colors",
+        "color scheme",
+        "brand colors",
+        "design colors"
+      ],
+      "tags": [
+        "colors",
+        "design",
+        "branding",
+        "accessibility"
+      ]
+    },
+    "competitive-intelligence": {
+      "name": "Competitive Intelligence",
+      "description": "Deep competitive research and monitoring using OSINT techniques and automated tracking",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/competitive-intelligence",
+      "installPath": "~/.claude/skills/competitive-intelligence",
+      "version": "1.0.0",
+      "category": "research",
+      "complexity": "complex",
+      "triggers": [
+        "competitive intelligence",
+        "competitor research",
+        "analyze competitor",
+        "track competition"
+      ],
+      "tags": [
+        "competitive-analysis",
+        "osint",
+        "market-intelligence",
+        "competitor-tracking"
+      ]
+    },
+    "competitor-tracker": {
+      "name": "Competitor Tracker",
+      "description": "Track and analyze competitor activities for strategic advantage",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/competitor-tracker",
+      "installPath": "~/.claude/skills/competitor-tracker",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "competitor analysis",
+        "competitive intelligence",
+        "competitor tracking",
+        "market intelligence",
+        "competitive research"
+      ],
+      "tags": [
+        "competitive-intelligence",
+        "market-research",
+        "strategy",
+        "competitor-analysis",
+        "monitoring"
+      ]
+    },
+    "compliance-checker": {
+      "name": "Compliance Checker",
+      "description": "Check regulatory compliance across finance, tax, employment, data privacy, and industry-specific requirements",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/compliance-checker",
+      "installPath": "~/.claude/skills/compliance-checker",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "compliance check",
+        "regulatory compliance",
+        "audit preparation",
+        "compliance requirements",
+        "risk assessment",
+        "policy compliance"
+      ],
+      "tags": [
+        "compliance",
+        "regulatory",
+        "audit",
+        "risk-management",
+        "governance"
+      ]
+    },
+    "computer-vision-helper": {
+      "name": "Computer Vision Helper",
+      "description": "Assist with image analysis, object detection, and visual AI tasks",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/computer-vision-helper",
+      "installPath": "~/.claude/skills/computer-vision-helper",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple",
+      "triggers": [
+        "image analysis",
+        "computer vision",
+        "object detection",
+        "image classification",
+        "visual AI"
+      ],
+      "tags": [
+        "computer-vision",
+        "image-analysis",
+        "object-detection",
+        "visual-AI",
+        "deep-learning"
+      ]
+    },
+    "config-manager": {
+      "name": "config-manager",
+      "description": "Expert guide for managing application configuration including environment variables, config files, secrets management, and multi-environment setups. Use when handling .env files, config validation, or configuration architecture.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/config-manager",
+      "installPath": "~/.claude/skills/config-manager",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "construction-estimator": {
+      "name": "Construction Estimator",
+      "description": "Construction cost estimation, project budgeting, material takeoffs, and bid preparation for contractors and builders",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/construction-estimator",
+      "installPath": "~/.claude/skills/construction-estimator",
+      "version": "1.0.0",
+      "category": "domain",
+      "complexity": "complex",
+      "triggers": [
+        "construction estimate",
+        "project bid",
+        "material takeoff",
+        "construction costs",
+        "contractor pricing",
+        "building budget"
+      ],
+      "tags": [
+        "construction",
+        "estimation",
+        "budgeting",
+        "project-management",
+        "contracting"
+      ]
+    },
+    "content-calendar-planner": {
+      "name": "Content Calendar Planner",
+      "description": "Plan and organize content calendars for consistent publishing",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/content-calendar-planner",
+      "installPath": "~/.claude/skills/content-calendar-planner",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "content calendar",
+        "editorial calendar",
+        "content planning",
+        "publishing schedule",
+        "content strategy"
+      ],
+      "tags": [
+        "content-planning",
+        "editorial",
+        "scheduling",
+        "content-strategy",
+        "publishing"
+      ]
+    },
+    "content-publishing": {
+      "name": "Content Publishing",
+      "description": "Automated content publishing pipeline for ID8Labs. Generates essays in Eddie's voice, publishes to id8labs.app, and distributes to social media (X, LinkedIn).",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/content-publishing",
+      "installPath": "~/.claude/skills/content-publishing",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "release",
+        "announce",
+        "publish",
+        "essay",
+        "research article",
+        "content pipeline",
+        "write release",
+        "post to X",
+        "post to LinkedIn"
+      ],
+      "tags": [
+        "content",
+        "publishing",
+        "social-media",
+        "essays",
+        "marketing",
+        "automation",
+        "voice",
+        "distribution"
+      ]
+    },
+    "context-manager": {
+      "name": "Context Manager",
+      "description": "Manage conversation context and memory for optimal AI performance",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/context-manager",
+      "installPath": "~/.claude/skills/context-manager",
+      "version": "1.0.0",
+      "category": "meta",
+      "complexity": "simple",
+      "triggers": [
+        "manage context",
+        "clear context",
+        "summarize context",
+        "context window",
+        "optimize context"
+      ],
+      "tags": [
+        "context-management",
+        "memory",
+        "optimization"
+      ]
+    },
+    "contract-analyzer": {
+      "name": "Contract Analyzer",
+      "description": "Review contracts to identify key terms, risks, obligations, and negotiation opportunities",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/contract-analyzer",
+      "installPath": "~/.claude/skills/contract-analyzer",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "multi-agent",
+      "triggers": [
+        "analyze contract",
+        "review agreement",
+        "contract risks"
+      ],
+      "tags": [
+        "contracts",
+        "legal",
+        "risk-analysis"
+      ]
+    },
+    "contract-drafter": {
+      "name": "Contract Drafter",
+      "description": "Generate legal contracts from templates with variable substitution and clause management",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/contract-drafter",
+      "installPath": "~/.claude/skills/contract-drafter",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "create contract",
+        "draft agreement",
+        "generate contract",
+        "make NDA",
+        "service agreement"
+      ],
+      "tags": [
+        "contracts",
+        "legal",
+        "agreements",
+        "templates",
+        "nda"
+      ]
+    },
+    "copywriter": {
+      "name": "Copywriter",
+      "description": "Craft persuasive marketing copy that drives conversions and engagement",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/copywriter",
+      "installPath": "~/.claude/skills/copywriter",
+      "version": "1.0.0",
+      "category": "writing",
+      "complexity": "simple",
+      "triggers": [
+        "write copy",
+        "marketing copy",
+        "ad copy",
+        "sales copy",
+        "landing page copy"
+      ],
+      "tags": [
+        "copywriting",
+        "marketing",
+        "advertising",
+        "conversion-optimization"
+      ]
+    },
+    "cost-optimizer": {
+      "name": "Cost Optimizer",
+      "description": "Analyze spending patterns and identify opportunities to reduce costs without sacrificing quality",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/cost-optimizer",
+      "installPath": "~/.claude/skills/cost-optimizer",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "reduce costs",
+        "optimize spending",
+        "cost analysis"
+      ],
+      "tags": [
+        "cost-reduction",
+        "optimization",
+        "finance"
+      ]
+    },
+    "customer-journey-mapper": {
+      "name": "Customer Journey Mapper",
+      "description": "Map customer journeys to optimize touchpoints and experiences",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/customer-journey-mapper",
+      "installPath": "~/.claude/skills/customer-journey-mapper",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "multi-agent",
+      "triggers": [
+        "customer journey",
+        "journey mapping",
+        "touchpoint analysis",
+        "customer experience",
+        "buyer journey"
+      ],
+      "tags": [
+        "customer-journey",
+        "experience-design",
+        "touchpoints",
+        "cx-optimization",
+        "conversion-funnel"
+      ]
+    },
+    "customer-success": {
+      "name": "Customer Success Manager",
+      "description": "Manage customer relationships, track health scores, prevent churn, and drive expansion",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/customer-success",
+      "installPath": "~/.claude/skills/customer-success",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "customer success",
+        "customer health",
+        "churn prevention",
+        "customer retention",
+        "account management",
+        "expansion revenue"
+      ],
+      "tags": [
+        "customer-success",
+        "retention",
+        "churn",
+        "expansion",
+        "business-operations"
+      ]
+    },
+    "customer-support-reply": {
+      "name": "Customer Support Reply",
+      "description": "Craft empathetic, effective customer support responses that solve problems",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/customer-support-reply",
+      "installPath": "~/.claude/skills/customer-support-reply",
+      "version": "1.0.0",
+      "category": "communication",
+      "complexity": "simple",
+      "triggers": [
+        "customer support reply",
+        "support response",
+        "customer service message",
+        "help desk reply"
+      ],
+      "tags": [
+        "customer-support",
+        "customer-service",
+        "help-desk",
+        "customer-communication"
+      ]
+    },
+    "daily-planner": {
+      "name": "Daily Planner",
+      "description": "Plan your day effectively with structured daily planning sessions",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/daily-planner",
+      "installPath": "~/.claude/skills/daily-planner",
+      "version": "1.0.0",
+      "category": "personal",
+      "complexity": "simple",
+      "triggers": [
+        "plan my day",
+        "daily planning",
+        "create daily plan",
+        "schedule my day"
+      ],
+      "tags": [
+        "productivity",
+        "planning",
+        "scheduling",
+        "time-management"
+      ]
+    },
+    "data-analyzer": {
+      "name": "Data Analyzer",
+      "description": "Advanced data analysis, pattern detection, and insight generation from structured and unstructured datasets",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/data-analyzer",
+      "installPath": "~/.claude/skills/data-analyzer",
+      "version": "1.0.0",
+      "category": "research",
+      "complexity": "complex",
+      "triggers": [
+        "analyze data",
+        "data analysis",
+        "find insights",
+        "analyze dataset",
+        "statistical analysis"
+      ],
+      "tags": [
+        "data-analysis",
+        "statistics",
+        "insights",
+        "visualization",
+        "pattern-detection"
+      ]
+    },
+    "database-design": {
+      "name": "Database Design",
+      "description": "Expert guide for database schema design, Supabase/PostgreSQL best practices, RLS policies, and optimizations. Use when designing tables, relationships, or implementing data models.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/database-design",
+      "installPath": "~/.claude/skills/database-design",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "design database",
+        "create schema",
+        "database tables",
+        "RLS policies",
+        "data model",
+        "database optimization",
+        "migration",
+        "indexes"
+      ],
+      "tags": [
+        "database",
+        "postgresql",
+        "supabase",
+        "schema",
+        "rls",
+        "migrations",
+        "indexes",
+        "sql"
+      ]
+    },
+    "dataset-curator": {
+      "name": "Dataset Curator",
+      "description": "Curate and clean training datasets for high-quality machine learning",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/dataset-curator",
+      "installPath": "~/.claude/skills/dataset-curator",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple",
+      "triggers": [
+        "curate dataset",
+        "clean training data",
+        "prepare dataset",
+        "data quality",
+        "dataset curation"
+      ],
+      "tags": [
+        "data-curation",
+        "data-quality",
+        "training-data",
+        "machine-learning",
+        "data-cleaning"
+      ]
+    },
+    "decision-helper": {
+      "name": "Decision Helper",
+      "description": "Make better decisions using structured frameworks and mental models",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/decision-helper",
+      "installPath": "~/.claude/skills/decision-helper",
+      "version": "1.0.0",
+      "category": "personal",
+      "complexity": "simple",
+      "triggers": [
+        "help me decide",
+        "decision framework",
+        "should I",
+        "making a decision"
+      ],
+      "tags": [
+        "productivity",
+        "decision-making",
+        "thinking",
+        "clarity",
+        "frameworks"
+      ]
+    },
+    "demo-script-writer": {
+      "name": "Demo Script Writer",
+      "description": "Write compelling product demo scripts that drive conversions",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/demo-script-writer",
+      "installPath": "~/.claude/skills/demo-script-writer",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "demo script",
+        "product demo",
+        "sales demo",
+        "demo presentation",
+        "product walkthrough"
+      ],
+      "tags": [
+        "sales-enablement",
+        "product-demos",
+        "presentations",
+        "sales-scripts",
+        "conversion"
+      ]
+    },
+    "deployment-automation": {
+      "name": "deployment-automation",
+      "description": "Expert guide for deploying Next.js apps to Vercel, managing environments, CI/CD pipelines, and production best practices. Use when deploying, setting up automation, or managing production.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/deployment-automation",
+      "installPath": "~/.claude/skills/deployment-automation",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "docker-composer": {
+      "name": "docker-composer",
+      "description": "Expert guide for creating Docker Compose configurations, Dockerfiles, and container orchestration. Use when containerizing applications, setting up development environments, or configuring multi-container deployments.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/docker-composer",
+      "installPath": "~/.claude/skills/docker-composer",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "ecommerce-manager": {
+      "name": "E-commerce Manager",
+      "description": "Online store management, product optimization, conversion analysis, and digital retail strategy",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/ecommerce-manager",
+      "installPath": "~/.claude/skills/ecommerce-manager",
+      "version": "1.0.0",
+      "category": "domain",
+      "complexity": "complex",
+      "triggers": [
+        "optimize product listing",
+        "ecommerce strategy",
+        "conversion rate optimization",
+        "product description",
+        "abandoned cart",
+        "pricing strategy"
+      ],
+      "tags": [
+        "ecommerce",
+        "retail",
+        "conversion-optimization",
+        "product-management",
+        "marketing"
+      ]
+    },
+    "education-tutor": {
+      "name": "Education Tutor",
+      "description": "Personalized tutoring, study strategies, lesson planning, and educational support across subjects and learning styles",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/education-tutor",
+      "installPath": "~/.claude/skills/education-tutor",
+      "version": "1.0.0",
+      "category": "domain",
+      "complexity": "complex",
+      "triggers": [
+        "help me understand",
+        "explain this concept",
+        "study plan",
+        "lesson plan",
+        "teaching strategy",
+        "learning difficulty"
+      ],
+      "tags": [
+        "education",
+        "tutoring",
+        "learning",
+        "teaching",
+        "study-skills"
+      ]
+    },
+    "email-composer": {
+      "name": "Email Composer",
+      "description": "Draft professional, well-structured emails for any business context",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/email-composer",
+      "installPath": "~/.claude/skills/email-composer",
+      "version": "1.0.0",
+      "category": "communication",
+      "complexity": "simple",
+      "triggers": [
+        "draft email",
+        "write email",
+        "compose email",
+        "email template"
+      ],
+      "tags": [
+        "email",
+        "professional-communication",
+        "business-writing"
+      ]
+    },
+    "email-notifications": {
+      "name": "email-notifications",
+      "description": "Expert guide for sending transactional emails, creating templates, scheduling notifications, and email best practices. Use when implementing email functionality, notifications, or campaigns.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/email-notifications",
+      "installPath": "~/.claude/skills/email-notifications",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "embedding-generator": {
+      "name": "Embedding Generator",
+      "description": "Generate and manage text embeddings for semantic search, clustering, and similarity tasks",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/embedding-generator",
+      "installPath": "~/.claude/skills/embedding-generator",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple",
+      "triggers": [
+        "generate embeddings",
+        "create embeddings",
+        "text embeddings",
+        "semantic vectors",
+        "vectorize text"
+      ],
+      "tags": [
+        "embeddings",
+        "vectors",
+        "semantic-search",
+        "NLP",
+        "machine-learning"
+      ]
+    },
+    "entity-extractor": {
+      "name": "Entity Extractor",
+      "description": "Extract named entities from text with high accuracy and customization",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/entity-extractor",
+      "installPath": "~/.claude/skills/entity-extractor",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple",
+      "triggers": [
+        "extract entities",
+        "named entity recognition",
+        "NER",
+        "entity extraction",
+        "information extraction"
+      ],
+      "tags": [
+        "NER",
+        "entity-extraction",
+        "information-extraction",
+        "NLP",
+        "text-mining"
+      ]
+    },
+    "env-setup-assistant": {
+      "name": "env-setup-assistant",
+      "description": "Expert guide for setting up development environments including IDE configuration, tooling, dependencies, and developer onboarding. Use when bootstrapping new projects or standardizing team environments.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/env-setup-assistant",
+      "installPath": "~/.claude/skills/env-setup-assistant",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
     },
     "error-monitoring": {
-      "name": "Error Monitoring",
+      "name": "error-monitoring",
       "description": "Expert guide for error handling, logging, monitoring, and debugging. Use when implementing error boundaries, logging systems, or integrating monitoring tools like Sentry.",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/error-monitoring",
       "installPath": "~/.claude/skills/error-monitoring",
-      "category": "quality"
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
     },
-    "billing-security-auditor": {
-      "name": "Billing Security Auditor",
-      "description": "Audit billing code for security vulnerabilities, validate inputs, and ensure payment security best practices.",
+    "escalation-handler": {
+      "name": "Escalation Handler",
+      "description": "Handle escalated support issues with structured triage, communication, and resolution processes",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
-      "path": "skills/billing-security-auditor.md",
-      "installPath": "~/.claude/skills/billing-security-auditor.md",
-      "category": "billing",
-      "type": "file"
+      "path": "skills/escalation-handler",
+      "installPath": "~/.claude/skills/escalation-handler",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "escalation",
+        "escalated ticket",
+        "customer escalation",
+        "support escalation",
+        "urgent issue",
+        "executive complaint"
+      ],
+      "tags": [
+        "escalation",
+        "support",
+        "crisis-management",
+        "customer-recovery",
+        "communication"
+      ]
     },
-    "payment-flow-debugger": {
-      "name": "Payment Flow Debugger",
-      "description": "Debug payment issues, trace checkout flows, and analyze webhook failures in billing systems.",
+    "expense-tracker": {
+      "name": "Expense Tracker",
+      "description": "Track business expenses, categorize spending, manage budgets, and generate financial reports",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
-      "path": "skills/payment-flow-debugger.md",
-      "installPath": "~/.claude/skills/payment-flow-debugger.md",
-      "category": "billing",
-      "type": "file"
+      "path": "skills/expense-tracker",
+      "installPath": "~/.claude/skills/expense-tracker",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "expense tracking",
+        "track expenses",
+        "business spending",
+        "expense report",
+        "budget tracking",
+        "financial reporting"
+      ],
+      "tags": [
+        "expenses",
+        "finance",
+        "budgeting",
+        "accounting",
+        "business-operations"
+      ]
     },
-    "subscription-lifecycle-manager": {
-      "name": "Subscription Lifecycle Manager",
-      "description": "Handle subscription state changes, tier migrations, cancellations, and edge cases in the billing lifecycle.",
+    "faq-builder": {
+      "name": "FAQ Builder",
+      "description": "Build comprehensive FAQ databases from support data, documentation, and user interactions",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
-      "path": "skills/subscription-lifecycle-manager.md",
-      "installPath": "~/.claude/skills/subscription-lifecycle-manager.md",
-      "category": "billing",
-      "type": "file"
+      "path": "skills/faq-builder",
+      "installPath": "~/.claude/skills/faq-builder",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "faq",
+        "frequently asked questions",
+        "common questions",
+        "question database",
+        "self-service answers",
+        "help content"
+      ],
+      "tags": [
+        "faq",
+        "self-service",
+        "knowledge-base",
+        "support-automation",
+        "customer-support"
+      ]
+    },
+    "feedback-analyzer": {
+      "name": "Feedback Analyzer",
+      "description": "Analyze customer feedback to extract actionable insights, identify patterns, and prioritize improvements",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/feedback-analyzer",
+      "installPath": "~/.claude/skills/feedback-analyzer",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "feedback analysis",
+        "customer feedback",
+        "sentiment analysis",
+        "voice of customer",
+        "feature requests",
+        "user feedback"
+      ],
+      "tags": [
+        "feedback",
+        "analytics",
+        "sentiment",
+        "voice-of-customer",
+        "customer-insights"
+      ]
+    },
+    "file-uploads": {
+      "name": "file-uploads",
+      "description": "Expert guide for handling file uploads, image optimization, cloud storage (Supabase, S3, Cloudinary), and file management. Use when implementing file upload features or managing user assets.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/file-uploads",
+      "installPath": "~/.claude/skills/file-uploads",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "financial-analyst": {
+      "name": "Financial Analyst",
+      "description": "Analyze financial data, build models, evaluate investments, and provide data-driven financial recommendations",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/financial-analyst",
+      "installPath": "~/.claude/skills/financial-analyst",
+      "version": "1.0.0",
+      "category": "research",
+      "complexity": "complex",
+      "triggers": [
+        "financial analysis",
+        "analyze financials",
+        "financial model",
+        "investment analysis"
+      ],
+      "tags": [
+        "financial-analysis",
+        "modeling",
+        "valuation",
+        "investment-analysis",
+        "metrics"
+      ]
+    },
+    "financial-reporter": {
+      "name": "Financial Reporter",
+      "description": "Generate comprehensive financial reports including P&L, balance sheets, and cash flow statements",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/financial-reporter",
+      "installPath": "~/.claude/skills/financial-reporter",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "financial report",
+        "P&L statement",
+        "balance sheet"
+      ],
+      "tags": [
+        "financial-reporting",
+        "accounting",
+        "statements"
+      ]
+    },
+    "fine-tuning-assistant": {
+      "name": "Fine-Tuning Assistant",
+      "description": "Guide model fine-tuning processes for customized AI performance",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/fine-tuning-assistant",
+      "installPath": "~/.claude/skills/fine-tuning-assistant",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "multi-agent",
+      "triggers": [
+        "fine-tune model",
+        "fine-tuning",
+        "customize LLM",
+        "train custom model",
+        "adapt model"
+      ],
+      "tags": [
+        "fine-tuning",
+        "training",
+        "customization",
+        "LLM",
+        "machine-learning"
+      ]
+    },
+    "focus-timer": {
+      "name": "Focus Timer",
+      "description": "Structured focus sessions using Pomodoro and deep work timing techniques",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/focus-timer",
+      "installPath": "~/.claude/skills/focus-timer",
+      "version": "1.0.0",
+      "category": "personal",
+      "complexity": "simple",
+      "triggers": [
+        "start focus session",
+        "pomodoro",
+        "deep work timer",
+        "focus time"
+      ],
+      "tags": [
+        "productivity",
+        "focus",
+        "time-management",
+        "deep-work",
+        "concentration"
+      ]
+    },
+    "form-builder": {
+      "name": "Form Builder",
+      "description": "Create fillable forms, surveys, and interactive documents with validation and data collection",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/form-builder",
+      "installPath": "~/.claude/skills/form-builder",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "create form",
+        "build survey",
+        "generate form",
+        "make questionnaire",
+        "fillable form"
+      ],
+      "tags": [
+        "forms",
+        "surveys",
+        "questionnaires",
+        "data-collection",
+        "interactive"
+      ]
+    },
+    "git-workflow-designer": {
+      "name": "git-workflow-designer",
+      "description": "Expert guide for designing Git branching strategies including Git Flow, GitHub Flow, trunk-based development, and release management. Use when establishing team workflows or improving version control practices.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/git-workflow-designer",
+      "installPath": "~/.claude/skills/git-workflow-designer",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "goal-setter": {
+      "name": "Goal Setter",
+      "description": "Set and track meaningful goals using proven frameworks and accountability systems",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/goal-setter",
+      "installPath": "~/.claude/skills/goal-setter",
+      "version": "1.0.0",
+      "category": "personal",
+      "complexity": "simple",
+      "triggers": [
+        "set a goal",
+        "create goal",
+        "goal setting",
+        "track my goals",
+        "check goal progress"
+      ],
+      "tags": [
+        "productivity",
+        "goals",
+        "planning",
+        "tracking",
+        "accountability"
+      ]
+    },
+    "grant-writer": {
+      "name": "Grant Writer",
+      "description": "Craft compelling grant proposals that secure funding for nonprofits and research",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/grant-writer",
+      "installPath": "~/.claude/skills/grant-writer",
+      "version": "1.0.0",
+      "category": "writing",
+      "complexity": "complex",
+      "triggers": [
+        "write grant proposal",
+        "grant application",
+        "funding proposal",
+        "write grant"
+      ],
+      "tags": [
+        "grant-writing",
+        "fundraising",
+        "nonprofit",
+        "research-funding"
+      ]
+    },
+    "habit-tracker": {
+      "name": "Habit Tracker",
+      "description": "Build and maintain positive habits using behavioral science and streak tracking",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/habit-tracker",
+      "installPath": "~/.claude/skills/habit-tracker",
+      "version": "1.0.0",
+      "category": "personal",
+      "complexity": "simple",
+      "triggers": [
+        "track habit",
+        "build a habit",
+        "start new habit",
+        "habit check-in",
+        "view habit streaks"
+      ],
+      "tags": [
+        "productivity",
+        "habits",
+        "behavior-change",
+        "tracking",
+        "consistency"
+      ]
+    },
+    "healthcare-compliance": {
+      "name": "Healthcare Compliance",
+      "description": "HIPAA compliance, healthcare regulations, privacy and security standards for medical organizations and providers",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/healthcare-compliance",
+      "installPath": "~/.claude/skills/healthcare-compliance",
+      "version": "1.0.0",
+      "category": "domain",
+      "complexity": "complex",
+      "triggers": [
+        "HIPAA compliance",
+        "healthcare privacy",
+        "PHI protection",
+        "medical compliance",
+        "healthcare security",
+        "patient data privacy"
+      ],
+      "tags": [
+        "healthcare",
+        "compliance",
+        "HIPAA",
+        "privacy",
+        "security",
+        "regulations"
+      ]
+    },
+    "help-article-writer": {
+      "name": "Help Article Writer",
+      "description": "Write clear, effective help center articles that reduce support tickets and empower users",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/help-article-writer",
+      "installPath": "~/.claude/skills/help-article-writer",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "help article",
+        "help center",
+        "documentation",
+        "knowledge base",
+        "support article",
+        "user guide"
+      ],
+      "tags": [
+        "help-center",
+        "documentation",
+        "technical-writing",
+        "knowledge-base",
+        "customer-support"
+      ]
+    },
+    "hospitality-coordinator": {
+      "name": "Hospitality Coordinator",
+      "description": "Hotel and restaurant operations, guest services, event planning, and hospitality management excellence",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/hospitality-coordinator",
+      "installPath": "~/.claude/skills/hospitality-coordinator",
+      "version": "1.0.0",
+      "category": "domain",
+      "complexity": "complex",
+      "triggers": [
+        "hotel operations",
+        "guest services",
+        "restaurant management",
+        "event planning",
+        "hospitality standards",
+        "concierge services"
+      ],
+      "tags": [
+        "hospitality",
+        "hotel-management",
+        "restaurant",
+        "guest-services",
+        "event-planning",
+        "operations"
+      ]
+    },
+    "hr-assistant": {
+      "name": "HR Assistant",
+      "description": "Human resources management, employee relations, recruitment support, and HR compliance assistance",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/hr-assistant",
+      "installPath": "~/.claude/skills/hr-assistant",
+      "version": "1.0.0",
+      "category": "domain",
+      "complexity": "complex",
+      "triggers": [
+        "create job description",
+        "interview questions",
+        "employee handbook",
+        "performance review",
+        "HR policy",
+        "onboarding process"
+      ],
+      "tags": [
+        "human-resources",
+        "recruitment",
+        "employee-relations",
+        "compliance",
+        "talent-management"
+      ]
+    },
+    "icon-designer": {
+      "name": "Icon Designer",
+      "description": "Create cohesive icon sets and design systems",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/icon-designer",
+      "installPath": "~/.claude/skills/icon-designer",
+      "version": "1.0.0",
+      "category": "design",
+      "complexity": "simple",
+      "triggers": [
+        "design icons",
+        "create icon set",
+        "icon system",
+        "custom icons",
+        "icon design"
+      ],
+      "tags": [
+        "icons",
+        "design",
+        "UI",
+        "graphics"
+      ]
+    },
+    "id8labs": {
+      "name": "ID8Labs Agent Suite",
+      "description": "Complete idea-to-exit pipeline for solo builders with 8 interconnected agents managing the entire product lifecycle",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/id8labs",
+      "installPath": "~/.claude/skills/id8labs",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "multi-agent",
+      "triggers": [
+        "id8labs",
+        "product pipeline",
+        "idea to exit"
+      ],
+      "tags": [
+        "product-management",
+        "startup",
+        "portfolio"
+      ]
+    },
+    "idea-capturer": {
+      "name": "Idea Capturer",
+      "description": "Capture, organize, and develop ideas using structured thinking frameworks",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/idea-capturer",
+      "installPath": "~/.claude/skills/idea-capturer",
+      "version": "1.0.0",
+      "category": "personal",
+      "complexity": "simple",
+      "triggers": [
+        "capture idea",
+        "save this idea",
+        "idea dump",
+        "brainstorm"
+      ],
+      "tags": [
+        "productivity",
+        "creativity",
+        "ideation",
+        "knowledge-management",
+        "thinking"
+      ]
+    },
+    "incident-responder": {
+      "name": "Incident Responder",
+      "description": "Manage production incidents with structured response, debugging, and post-mortem documentation",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/incident-responder",
+      "installPath": "~/.claude/skills/incident-responder",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "multi-agent",
+      "triggers": [
+        "production incident",
+        "site down",
+        "service outage"
+      ],
+      "tags": [
+        "incident-response",
+        "debugging",
+        "devops"
+      ]
+    },
+    "industry-expert": {
+      "name": "Industry Expert",
+      "description": "Deep domain research and expertise synthesis across industries, combining academic research, market intelligence, and practitioner knowledge",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/industry-expert",
+      "installPath": "~/.claude/skills/industry-expert",
+      "version": "1.0.0",
+      "category": "research",
+      "complexity": "multi-agent",
+      "triggers": [
+        "industry expert",
+        "deep domain research",
+        "industry analysis",
+        "expert knowledge"
+      ],
+      "tags": [
+        "industry-research",
+        "domain-expertise",
+        "market-intelligence",
+        "expert-synthesis",
+        "strategic-research"
+      ]
+    },
+    "influencer-finder": {
+      "name": "Influencer Finder",
+      "description": "Find and evaluate influencers for marketing partnerships",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/influencer-finder",
+      "installPath": "~/.claude/skills/influencer-finder",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "influencer marketing",
+        "find influencers",
+        "creator partnerships",
+        "influencer outreach",
+        "brand ambassadors"
+      ],
+      "tags": [
+        "influencer-marketing",
+        "partnerships",
+        "creator-economy",
+        "social-media",
+        "brand-collaboration"
+      ]
+    },
+    "infographic-designer": {
+      "name": "Infographic Designer",
+      "description": "Create engaging data visualizations and infographics",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/infographic-designer",
+      "installPath": "~/.claude/skills/infographic-designer",
+      "version": "1.0.0",
+      "category": "design",
+      "complexity": "simple",
+      "triggers": [
+        "create infographic",
+        "design infographic",
+        "data visualization",
+        "visualize data",
+        "infographic"
+      ],
+      "tags": [
+        "infographic",
+        "data-viz",
+        "design",
+        "marketing"
+      ]
+    },
+    "infrastructure-documenter": {
+      "name": "infrastructure-documenter",
+      "description": "Expert guide for documenting infrastructure including architecture diagrams, runbooks, system documentation, and operational procedures. Use when creating technical documentation for systems and deployments.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/infrastructure-documenter",
+      "installPath": "~/.claude/skills/infrastructure-documenter",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "insurance-analyst": {
+      "name": "Insurance Analyst",
+      "description": "Insurance policy analysis, claims evaluation, coverage assessment, and risk management for individuals and businesses",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/insurance-analyst",
+      "installPath": "~/.claude/skills/insurance-analyst",
+      "version": "1.0.0",
+      "category": "domain",
+      "complexity": "complex",
+      "triggers": [
+        "insurance policy review",
+        "claims analysis",
+        "coverage assessment",
+        "insurance comparison",
+        "risk evaluation",
+        "insurance needs"
+      ],
+      "tags": [
+        "insurance",
+        "risk-management",
+        "claims",
+        "coverage",
+        "policy-analysis"
+      ]
+    },
+    "internal-memo-creator": {
+      "name": "Internal Memo Creator",
+      "description": "Write clear, professional internal memos for company communication",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/internal-memo-creator",
+      "installPath": "~/.claude/skills/internal-memo-creator",
+      "version": "1.0.0",
+      "category": "communication",
+      "complexity": "simple",
+      "triggers": [
+        "write memo",
+        "create memo",
+        "draft internal memo",
+        "internal communication"
+      ],
+      "tags": [
+        "memo",
+        "internal-communication",
+        "documentation",
+        "company-communication"
+      ]
+    },
+    "inventory-manager": {
+      "name": "Inventory Manager",
+      "description": "Track inventory levels, manage stock, forecast demand, and optimize replenishment",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/inventory-manager",
+      "installPath": "~/.claude/skills/inventory-manager",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "inventory management",
+        "stock levels",
+        "inventory tracking",
+        "reorder point",
+        "stock replenishment",
+        "demand forecast"
+      ],
+      "tags": [
+        "inventory",
+        "operations",
+        "supply-chain",
+        "forecasting",
+        "business-operations"
+      ]
+    },
+    "investment-analyzer": {
+      "name": "Investment Analyzer",
+      "description": "Analyze investment opportunities across asset classes with risk assessment, return modeling, and portfolio optimization",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/investment-analyzer",
+      "installPath": "~/.claude/skills/investment-analyzer",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "analyze investment",
+        "investment analysis",
+        "ROI calculation",
+        "investment comparison",
+        "due diligence",
+        "portfolio analysis"
+      ],
+      "tags": [
+        "investments",
+        "due-diligence",
+        "roi-analysis",
+        "risk-assessment",
+        "portfolio-management"
+      ]
+    },
+    "investor-relations": {
+      "name": "Investor Relations",
+      "description": "Manage investor communications, pitch materials, and fundraising processes",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/investor-relations",
+      "installPath": "~/.claude/skills/investor-relations",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "multi-agent",
+      "triggers": [
+        "investor update",
+        "pitch deck",
+        "fundraising"
+      ],
+      "tags": [
+        "investor-relations",
+        "fundraising",
+        "startup"
+      ]
+    },
+    "invoice-generator": {
+      "name": "Invoice Generator",
+      "description": "Create professional invoices with line items, calculations, payment terms, and branding",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/invoice-generator",
+      "installPath": "~/.claude/skills/invoice-generator",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple",
+      "triggers": [
+        "create invoice",
+        "generate invoice",
+        "make invoice",
+        "invoice for",
+        "bill client"
+      ],
+      "tags": [
+        "invoice",
+        "billing",
+        "finance",
+        "payment",
+        "accounting"
+      ]
+    },
+    "journal-prompter": {
+      "name": "Journal Prompter",
+      "description": "Daily journaling prompts and frameworks for reflection, growth, and clarity",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/journal-prompter",
+      "installPath": "~/.claude/skills/journal-prompter",
+      "version": "1.0.0",
+      "category": "personal",
+      "complexity": "simple",
+      "triggers": [
+        "journal prompt",
+        "help me journal",
+        "daily reflection",
+        "journaling session"
+      ],
+      "tags": [
+        "productivity",
+        "journaling",
+        "reflection",
+        "mindfulness",
+        "growth"
+      ]
+    },
+    "knowledge-base-builder": {
+      "name": "Knowledge Base Builder",
+      "description": "Build and maintain AI-accessible knowledge bases for projects",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/knowledge-base-builder",
+      "installPath": "~/.claude/skills/knowledge-base-builder",
+      "version": "1.0.0",
+      "category": "meta",
+      "complexity": "complex",
+      "triggers": [
+        "build knowledge base",
+        "create knowledge base",
+        "knowledge base builder",
+        "organize knowledge",
+        "structure knowledge"
+      ],
+      "tags": [
+        "knowledge-management",
+        "documentation",
+        "memory"
+      ]
+    },
+    "knowledge-graph-builder": {
+      "name": "Knowledge Graph Builder",
+      "description": "Build knowledge graphs for support systems, connecting concepts, articles, and solutions",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/knowledge-graph-builder",
+      "installPath": "~/.claude/skills/knowledge-graph-builder",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "knowledge graph",
+        "knowledge mapping",
+        "concept relationships",
+        "support knowledge base",
+        "semantic connections",
+        "knowledge network"
+      ],
+      "tags": [
+        "knowledge-graph",
+        "knowledge-management",
+        "semantic-search",
+        "support-systems",
+        "content-architecture"
+      ]
+    },
+    "kpi-dashboard": {
+      "name": "KPI Dashboard Builder",
+      "description": "Define KPIs, build performance dashboards, track metrics, and drive data-driven decisions",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/kpi-dashboard",
+      "installPath": "~/.claude/skills/kpi-dashboard",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "kpi dashboard",
+        "performance metrics",
+        "business metrics",
+        "analytics dashboard",
+        "metric tracking",
+        "data visualization"
+      ],
+      "tags": [
+        "kpis",
+        "metrics",
+        "analytics",
+        "dashboards",
+        "business-intelligence",
+        "business-operations"
+      ]
+    },
+    "landing-page-optimizer": {
+      "name": "Landing Page Optimizer",
+      "description": "Optimize landing pages for maximum conversion through copy, design, and UX improvements",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/landing-page-optimizer",
+      "installPath": "~/.claude/skills/landing-page-optimizer",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "multi-agent",
+      "triggers": [
+        "landing page optimization",
+        "conversion rate optimization",
+        "CRO",
+        "landing page review",
+        "improve conversions"
+      ],
+      "tags": [
+        "conversion-optimization",
+        "landing-pages",
+        "cro",
+        "ux-optimization",
+        "copy-optimization"
+      ]
+    },
+    "layout-designer": {
+      "name": "Layout Designer",
+      "description": "Expert page layout and grid system design",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/layout-designer",
+      "installPath": "~/.claude/skills/layout-designer",
+      "version": "1.0.0",
+      "category": "design",
+      "complexity": "simple",
+      "triggers": [
+        "layout design",
+        "page layout",
+        "grid system",
+        "design layout",
+        "composition"
+      ],
+      "tags": [
+        "layout",
+        "grid",
+        "design",
+        "composition",
+        "UI"
+      ]
+    },
+    "lead-qualifier": {
+      "name": "Lead Qualifier",
+      "description": "Qualify and score sales leads using proven frameworks and data-driven criteria",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/lead-qualifier",
+      "installPath": "~/.claude/skills/lead-qualifier",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "qualify leads",
+        "lead scoring",
+        "sales qualification",
+        "BANT framework",
+        "lead priority"
+      ],
+      "tags": [
+        "lead-qualification",
+        "sales",
+        "lead-scoring",
+        "pipeline-management",
+        "prospecting"
+      ]
+    },
+    "learning-path-creator": {
+      "name": "Learning Path Creator",
+      "description": "Design personalized learning plans for skills, topics, and career development",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/learning-path-creator",
+      "installPath": "~/.claude/skills/learning-path-creator",
+      "version": "1.0.0",
+      "category": "personal",
+      "complexity": "complex",
+      "triggers": [
+        "create learning path",
+        "learn [skill]",
+        "how to learn",
+        "skill development plan"
+      ],
+      "tags": [
+        "productivity",
+        "learning",
+        "skills",
+        "development",
+        "education"
+      ]
+    },
+    "legal-assistant": {
+      "name": "Legal Assistant",
+      "description": "Legal document analysis, contract review, and compliance guidance for business and personal legal matters",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/legal-assistant",
+      "installPath": "~/.claude/skills/legal-assistant",
+      "version": "1.0.0",
+      "category": "domain",
+      "complexity": "complex",
+      "triggers": [
+        "review this contract",
+        "legal analysis",
+        "check compliance",
+        "draft legal document",
+        "terms and conditions",
+        "liability review"
+      ],
+      "tags": [
+        "legal",
+        "contracts",
+        "compliance",
+        "risk-assessment",
+        "documentation"
+      ]
+    },
+    "letter-writer": {
+      "name": "Letter Writer",
+      "description": "Generate formal and informal letters including business correspondence, cover letters, and personal communications",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/letter-writer",
+      "installPath": "~/.claude/skills/letter-writer",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple",
+      "triggers": [
+        "write letter",
+        "create cover letter",
+        "draft business letter",
+        "compose correspondence",
+        "generate letter"
+      ],
+      "tags": [
+        "letters",
+        "correspondence",
+        "cover-letter",
+        "business-writing",
+        "communication"
+      ]
+    },
+    "literature-review": {
+      "name": "Literature Review",
+      "description": "Academic research synthesis, paper analysis, and comprehensive literature reviews across disciplines",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/literature-review",
+      "installPath": "~/.claude/skills/literature-review",
+      "version": "1.0.0",
+      "category": "research",
+      "complexity": "complex",
+      "triggers": [
+        "literature review",
+        "research papers",
+        "academic research",
+        "synthesize research",
+        "analyze papers"
+      ],
+      "tags": [
+        "academic-research",
+        "literature-review",
+        "research-synthesis",
+        "citation-analysis",
+        "scholarly-research"
+      ]
+    },
+    "llc-ops": {
+      "name": "llc-ops",
+      "description": "Expert LLC operations management for ID8Labs LLC (Florida single-member LLC). 9 specialized agents providing PhD-level expertise in compliance, tax strategy, asset protection, and business operations. Triggers on keywords like LLC, taxes, expenses, annual report, EIN, compliance, bookkeeping, deductions, filing, sunbiz, quarterly, S-Corp, retirement, audit, insurance, cash flow, mentor, teach, learn.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/llc-ops",
+      "installPath": "~/.claude/skills/llc-ops",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "llm-prompt-optimizer": {
+      "name": "LLM Prompt Optimizer",
+      "description": "Optimize prompts for better LLM outputs through systematic analysis and refinement",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/llm-prompt-optimizer",
+      "installPath": "~/.claude/skills/llm-prompt-optimizer",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple",
+      "triggers": [
+        "optimize this prompt",
+        "improve LLM output",
+        "better prompt",
+        "prompt optimization",
+        "enhance prompt quality"
+      ],
+      "tags": [
+        "prompt-engineering",
+        "optimization",
+        "LLM",
+        "AI",
+        "performance"
+      ]
+    },
+    "log-analyzer": {
+      "name": "log-analyzer",
+      "description": "Expert guide for analyzing application logs including log searching, pattern detection, error tracking, and debugging. Use when investigating issues, tracking errors, or understanding application behavior.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/log-analyzer",
+      "installPath": "~/.claude/skills/log-analyzer",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "logo-ideator": {
+      "name": "Logo Ideator",
+      "description": "Generate creative logo concepts and design directions",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/logo-ideator",
+      "installPath": "~/.claude/skills/logo-ideator",
+      "version": "1.0.0",
+      "category": "design",
+      "complexity": "simple",
+      "triggers": [
+        "logo ideas",
+        "design logo",
+        "logo concepts",
+        "create logo",
+        "logo brainstorm"
+      ],
+      "tags": [
+        "logo",
+        "branding",
+        "identity",
+        "design"
+      ]
+    },
+    "market-research-analyst": {
+      "name": "Market Research Analyst",
+      "description": "Comprehensive market analysis using web research, data synthesis, and competitive positioning",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/market-research-analyst",
+      "installPath": "~/.claude/skills/market-research-analyst",
+      "version": "1.0.0",
+      "category": "research",
+      "complexity": "complex",
+      "triggers": [
+        "market research",
+        "analyze market",
+        "market analysis",
+        "market size",
+        "TAM SAM SOM"
+      ],
+      "tags": [
+        "market-research",
+        "business-intelligence",
+        "market-sizing",
+        "competitive-analysis"
+      ]
     },
     "mcp-builder": {
-      "name": "MCP Builder",
-      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services. Use when building MCP servers in Python (FastMCP) or Node/TypeScript.",
+      "name": "mcp-builder",
+      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/mcp-builder",
       "installPath": "~/.claude/skills/mcp-builder",
-      "category": "tooling"
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "medical-scribe": {
+      "name": "Medical Scribe",
+      "description": "Medical documentation, clinical note generation, and healthcare information organization for providers and patients",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/medical-scribe",
+      "installPath": "~/.claude/skills/medical-scribe",
+      "version": "1.0.0",
+      "category": "domain",
+      "complexity": "complex",
+      "triggers": [
+        "document patient encounter",
+        "create SOAP note",
+        "medical documentation",
+        "clinical summary",
+        "patient history",
+        "discharge summary"
+      ],
+      "tags": [
+        "healthcare",
+        "medical-records",
+        "clinical-documentation",
+        "HIPAA",
+        "patient-care"
+      ]
+    },
+    "meeting-notes-taker": {
+      "name": "Meeting Notes Taker",
+      "description": "Summarize meetings into clear, actionable notes with decisions and next steps",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/meeting-notes-taker",
+      "installPath": "~/.claude/skills/meeting-notes-taker",
+      "version": "1.0.0",
+      "category": "communication",
+      "complexity": "simple",
+      "triggers": [
+        "take meeting notes",
+        "summarize meeting",
+        "meeting recap",
+        "meeting minutes"
+      ],
+      "tags": [
+        "meetings",
+        "notes",
+        "documentation",
+        "action-items"
+      ]
+    },
+    "meeting-scheduler": {
+      "name": "Meeting Scheduler",
+      "description": "Schedule, coordinate, and optimize meetings with agenda creation and follow-up automation",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/meeting-scheduler",
+      "installPath": "~/.claude/skills/meeting-scheduler",
+      "version": "1.0.0",
+      "category": "project",
+      "complexity": "simple",
+      "triggers": [
+        "schedule meeting",
+        "set up meeting",
+        "find meeting time",
+        "book meeting",
+        "coordinate meeting"
+      ],
+      "tags": [
+        "meetings",
+        "scheduling",
+        "coordination",
+        "calendar",
+        "productivity"
+      ]
+    },
+    "migration-planner": {
+      "name": "Migration Planner",
+      "description": "Plan and execute data migrations, system migrations, and platform transitions",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/migration-planner",
+      "installPath": "~/.claude/skills/migration-planner",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "multi-agent",
+      "triggers": [
+        "plan migration",
+        "data migration",
+        "system migration"
+      ],
+      "tags": [
+        "migration",
+        "data",
+        "infrastructure"
+      ]
+    },
+    "milestone-tracker": {
+      "name": "Milestone Tracker",
+      "description": "Track project milestones with progress monitoring, deadline management, and stakeholder communication",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/milestone-tracker",
+      "installPath": "~/.claude/skills/milestone-tracker",
+      "version": "1.0.0",
+      "category": "project",
+      "complexity": "simple",
+      "triggers": [
+        "track milestones",
+        "milestone progress",
+        "check milestones",
+        "milestone status",
+        "update milestone"
+      ],
+      "tags": [
+        "milestones",
+        "tracking",
+        "deadlines",
+        "progress",
+        "reporting"
+      ]
+    },
+    "mockup-generator": {
+      "name": "Mockup Generator",
+      "description": "Create realistic product mockups and presentations",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/mockup-generator",
+      "installPath": "~/.claude/skills/mockup-generator",
+      "version": "1.0.0",
+      "category": "design",
+      "complexity": "simple",
+      "triggers": [
+        "create mockup",
+        "product mockup",
+        "design mockup",
+        "presentation mockup",
+        "device mockup"
+      ],
+      "tags": [
+        "mockup",
+        "presentation",
+        "visualization",
+        "marketing"
+      ]
+    },
+    "model-evaluator": {
+      "name": "Model Evaluator",
+      "description": "Evaluate and compare ML model performance with rigorous testing methodologies",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/model-evaluator",
+      "installPath": "~/.claude/skills/model-evaluator",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "multi-agent",
+      "triggers": [
+        "evaluate model",
+        "compare models",
+        "model performance",
+        "benchmark ML",
+        "model metrics"
+      ],
+      "tags": [
+        "evaluation",
+        "benchmarking",
+        "metrics",
+        "machine-learning",
+        "testing"
+      ]
+    },
+    "monitoring-setup": {
+      "name": "monitoring-setup",
+      "description": "Expert guide for setting up monitoring dashboards, alerting, metrics collection, and observability. Use when implementing application monitoring, setting up alerts, or building dashboards.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/monitoring-setup",
+      "installPath": "~/.claude/skills/monitoring-setup",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "newsletter-writer": {
+      "name": "Newsletter Writer",
+      "description": "Create engaging newsletters that get read, clicked, and shared",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/newsletter-writer",
+      "installPath": "~/.claude/skills/newsletter-writer",
+      "version": "1.0.0",
+      "category": "communication",
+      "complexity": "simple",
+      "triggers": [
+        "write newsletter",
+        "draft newsletter",
+        "create newsletter",
+        "newsletter content"
+      ],
+      "tags": [
+        "newsletter",
+        "content-marketing",
+        "email-marketing",
+        "engagement"
+      ]
+    },
+    "nextjs-project-manager": {
+      "name": "nextjs-project-manager",
+      "description": "Expert guide for Next.js 14+ App Router projects. Use when building features, routing, server/client components, forms, layouts, or debugging Next.js-specific issues.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/nextjs-project-manager",
+      "installPath": "~/.claude/skills/nextjs-project-manager",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "nlp-pipeline-builder": {
+      "name": "NLP Pipeline Builder",
+      "description": "Build natural language processing pipelines for text analysis and understanding",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/nlp-pipeline-builder",
+      "installPath": "~/.claude/skills/nlp-pipeline-builder",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple",
+      "triggers": [
+        "build NLP pipeline",
+        "text processing",
+        "NLP workflow",
+        "language processing",
+        "text analysis"
+      ],
+      "tags": [
+        "NLP",
+        "text-processing",
+        "pipeline",
+        "language",
+        "analysis"
+      ]
+    },
+    "nps-survey-creator": {
+      "name": "NPS Survey Creator",
+      "description": "Create, deploy, and analyze Net Promoter Score surveys to measure customer loyalty",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/nps-survey-creator",
+      "installPath": "~/.claude/skills/nps-survey-creator",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "nps",
+        "net promoter score",
+        "customer loyalty",
+        "promoter survey",
+        "customer satisfaction survey",
+        "loyalty measurement"
+      ],
+      "tags": [
+        "nps",
+        "surveys",
+        "customer-loyalty",
+        "metrics",
+        "customer-success"
+      ]
+    },
+    "onboarding-designer": {
+      "name": "Onboarding Designer",
+      "description": "Design effective user onboarding flows that drive activation, adoption, and retention",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/onboarding-designer",
+      "installPath": "~/.claude/skills/onboarding-designer",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "onboarding",
+        "user onboarding",
+        "activation flow",
+        "first-time user",
+        "welcome flow",
+        "product tour",
+        "user activation"
+      ],
+      "tags": [
+        "onboarding",
+        "activation",
+        "user-experience",
+        "retention",
+        "customer-success"
+      ]
+    },
+    "operations-optimizer": {
+      "name": "Operations Optimizer",
+      "description": "Streamline business operations, eliminate inefficiencies, automate workflows, and improve productivity",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/operations-optimizer",
+      "installPath": "~/.claude/skills/operations-optimizer",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "operations optimization",
+        "process improvement",
+        "streamline operations",
+        "workflow automation",
+        "efficiency improvement",
+        "operational excellence"
+      ],
+      "tags": [
+        "operations",
+        "efficiency",
+        "automation",
+        "processes",
+        "productivity",
+        "business-operations"
+      ]
+    },
+    "output-formatter": {
+      "name": "Output Formatter",
+      "description": "Format AI outputs for different contexts and audiences",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/output-formatter",
+      "installPath": "~/.claude/skills/output-formatter",
+      "version": "1.0.0",
+      "category": "meta",
+      "complexity": "simple",
+      "triggers": [
+        "format this output",
+        "format as",
+        "convert to",
+        "reformat this",
+        "change format"
+      ],
+      "tags": [
+        "formatting",
+        "output-design",
+        "presentation"
+      ]
+    },
+    "outreach-sequencer": {
+      "name": "Outreach Sequencer",
+      "description": "Create multi-touch email outreach sequences that drive responses and meetings",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/outreach-sequencer",
+      "installPath": "~/.claude/skills/outreach-sequencer",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "outreach sequence",
+        "email cadence",
+        "follow-up sequence",
+        "cold email sequence",
+        "sales sequence"
+      ],
+      "tags": [
+        "email-outreach",
+        "sales-development",
+        "prospecting",
+        "cadence",
+        "automation"
+      ]
+    },
+    "pdf-generator": {
+      "name": "PDF Generator",
+      "description": "Create and manipulate professional PDF documents with formatting, images, and metadata",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/pdf-generator",
+      "installPath": "~/.claude/skills/pdf-generator",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "create pdf",
+        "generate pdf document",
+        "convert to pdf",
+        "pdf from markdown",
+        "make a pdf"
+      ],
+      "tags": [
+        "pdf",
+        "documents",
+        "conversion",
+        "formatting"
+      ]
+    },
+    "performance-optimization": {
+      "name": "performance-optimization",
+      "description": "Expert guide for optimizing Next.js performance - images, fonts, code splitting, caching, and Core Web Vitals. Use when improving load times or debugging performance issues.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/performance-optimization",
+      "installPath": "~/.claude/skills/performance-optimization",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "performance-profiler": {
+      "name": "Performance Profiler",
+      "description": "Profile application performance, identify bottlenecks, and optimize for speed",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/performance-profiler",
+      "installPath": "~/.claude/skills/performance-profiler",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "multi-agent",
+      "triggers": [
+        "profile performance",
+        "find bottlenecks",
+        "optimize speed"
+      ],
+      "tags": [
+        "performance",
+        "profiling",
+        "optimization"
+      ]
+    },
+    "pitch-deck-creator": {
+      "name": "Pitch Deck Creator",
+      "description": "Create compelling investor pitch decks that tell your story and secure funding",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/pitch-deck-creator",
+      "installPath": "~/.claude/skills/pitch-deck-creator",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "pitch deck",
+        "investor pitch",
+        "fundraising deck",
+        "investor presentation",
+        "create pitch"
+      ],
+      "tags": [
+        "fundraising",
+        "investors",
+        "pitch-deck",
+        "presentations",
+        "business-operations"
+      ]
+    },
+    "presentation-maker": {
+      "name": "Presentation Maker",
+      "description": "Generate PowerPoint presentations with slides, layouts, charts, and multimedia",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/presentation-maker",
+      "installPath": "~/.claude/skills/presentation-maker",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "create presentation",
+        "generate powerpoint",
+        "make slides",
+        "build pptx",
+        "create deck"
+      ],
+      "tags": [
+        "powerpoint",
+        "presentations",
+        "slides",
+        "pptx",
+        "keynote"
+      ]
+    },
+    "press-release-writer": {
+      "name": "Press Release Writer",
+      "description": "Write professional press releases that get media attention and coverage",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/press-release-writer",
+      "installPath": "~/.claude/skills/press-release-writer",
+      "version": "1.0.0",
+      "category": "communication",
+      "complexity": "simple",
+      "triggers": [
+        "write press release",
+        "draft press release",
+        "create press release",
+        "pr announcement"
+      ],
+      "tags": [
+        "press-release",
+        "public-relations",
+        "media",
+        "announcements"
+      ]
+    },
+    "pricing-page-optimizer": {
+      "name": "Pricing Page Optimizer",
+      "description": "Optimize pricing page presentation for maximum conversion",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/pricing-page-optimizer",
+      "installPath": "~/.claude/skills/pricing-page-optimizer",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "multi-agent",
+      "triggers": [
+        "pricing page",
+        "pricing optimization",
+        "plan comparison",
+        "pricing presentation",
+        "plan selection"
+      ],
+      "tags": [
+        "pricing",
+        "conversion-optimization",
+        "saas-pricing",
+        "monetization",
+        "pricing-strategy"
+      ]
+    },
+    "pricing-strategist": {
+      "name": "Pricing Strategist",
+      "description": "Develop pricing strategies, analyze pricing models, optimize revenue, and test pricing changes",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/pricing-strategist",
+      "installPath": "~/.claude/skills/pricing-strategist",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "pricing strategy",
+        "pricing model",
+        "price optimization",
+        "pricing analysis",
+        "revenue optimization",
+        "willingness to pay"
+      ],
+      "tags": [
+        "pricing",
+        "revenue",
+        "strategy",
+        "monetization",
+        "business-operations"
+      ]
+    },
+    "procurement-assistant": {
+      "name": "Procurement Assistant",
+      "description": "Manage procurement processes from vendor selection to purchase order management",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/procurement-assistant",
+      "installPath": "~/.claude/skills/procurement-assistant",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "procurement",
+        "vendor selection",
+        "purchase order"
+      ],
+      "tags": [
+        "procurement",
+        "purchasing",
+        "vendor-management"
+      ]
+    },
+    "product-description-writer": {
+      "name": "Product Description Writer",
+      "description": "Create compelling e-commerce product descriptions that convert browsers into buyers",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/product-description-writer",
+      "installPath": "~/.claude/skills/product-description-writer",
+      "version": "1.0.0",
+      "category": "writing",
+      "complexity": "simple",
+      "triggers": [
+        "write product description",
+        "product copy",
+        "ecommerce description",
+        "product listing"
+      ],
+      "tags": [
+        "ecommerce",
+        "product-copy",
+        "conversion-optimization",
+        "retail"
+      ]
+    },
+    "project-planner": {
+      "name": "Project Planner",
+      "description": "Create comprehensive project plans with timelines, dependencies, and resource allocation",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/project-planner",
+      "installPath": "~/.claude/skills/project-planner",
+      "version": "1.0.0",
+      "category": "project",
+      "complexity": "complex",
+      "triggers": [
+        "plan project",
+        "create project plan",
+        "project planning",
+        "build project timeline",
+        "plan this project"
+      ],
+      "tags": [
+        "planning",
+        "project-management",
+        "timeline",
+        "dependencies",
+        "resource-planning"
+      ]
+    },
+    "prompt-engineer": {
+      "name": "Prompt Engineer",
+      "description": "Craft effective prompts and optimize AI interactions for better results",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/prompt-engineer",
+      "installPath": "~/.claude/skills/prompt-engineer",
+      "version": "1.0.0",
+      "category": "meta",
+      "complexity": "simple",
+      "triggers": [
+        "optimize this prompt",
+        "improve this prompt",
+        "craft a prompt",
+        "design a prompt",
+        "prompt engineering"
+      ],
+      "tags": [
+        "prompt-engineering",
+        "optimization",
+        "AI-interaction"
+      ]
+    },
+    "rag-pipeline-builder": {
+      "name": "RAG Pipeline Builder",
+      "description": "Build retrieval-augmented generation systems that ground LLM responses in your data",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/rag-pipeline-builder",
+      "installPath": "~/.claude/skills/rag-pipeline-builder",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "multi-agent",
+      "triggers": [
+        "build RAG",
+        "retrieval augmented generation",
+        "RAG pipeline",
+        "ground LLM in data",
+        "knowledge base AI"
+      ],
+      "tags": [
+        "RAG",
+        "retrieval",
+        "LLM",
+        "embeddings",
+        "vector-search"
+      ]
+    },
+    "reading-list-manager": {
+      "name": "Reading List Manager",
+      "description": "Track books, articles, and reading progress with curation and note-taking",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/reading-list-manager",
+      "installPath": "~/.claude/skills/reading-list-manager",
+      "version": "1.0.0",
+      "category": "personal",
+      "complexity": "simple",
+      "triggers": [
+        "add to reading list",
+        "track my reading",
+        "reading list",
+        "book notes",
+        "what should I read"
+      ],
+      "tags": [
+        "productivity",
+        "reading",
+        "learning",
+        "knowledge-management",
+        "tracking"
+      ]
+    },
+    "real-estate-analyst": {
+      "name": "Real Estate Analyst",
+      "description": "Property analysis, investment evaluation, and market research for real estate professionals and investors",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/real-estate-analyst",
+      "installPath": "~/.claude/skills/real-estate-analyst",
+      "version": "1.0.0",
+      "category": "domain",
+      "complexity": "complex",
+      "triggers": [
+        "analyze this property",
+        "real estate investment",
+        "property valuation",
+        "market analysis",
+        "rental income analysis",
+        "cap rate calculation"
+      ],
+      "tags": [
+        "real-estate",
+        "investment-analysis",
+        "property-valuation",
+        "market-research",
+        "financial-modeling"
+      ]
+    },
+    "real-time-features": {
+      "name": "real-time-features",
+      "description": "Expert guide for real-time features using Supabase Realtime, WebSockets, live updates, presence, and collaborative features. Use when building chat, live updates, or collaborative apps.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/real-time-features",
+      "installPath": "~/.claude/skills/real-time-features",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "referral-program-designer": {
+      "name": "Referral Program Designer",
+      "description": "Design viral referral programs that drive customer acquisition",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/referral-program-designer",
+      "installPath": "~/.claude/skills/referral-program-designer",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "simple",
+      "triggers": [
+        "referral program",
+        "refer a friend",
+        "viral growth",
+        "word of mouth",
+        "customer referrals"
+      ],
+      "tags": [
+        "referral-marketing",
+        "viral-growth",
+        "customer-acquisition",
+        "word-of-mouth",
+        "growth-marketing"
+      ]
+    },
+    "report-builder": {
+      "name": "Report Builder",
+      "description": "Create formatted business reports with data, charts, tables, and executive summaries",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/report-builder",
+      "installPath": "~/.claude/skills/report-builder",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "create report",
+        "generate report",
+        "build report",
+        "make business report",
+        "executive summary"
+      ],
+      "tags": [
+        "reports",
+        "business",
+        "analytics",
+        "data-visualization",
+        "summaries"
+      ]
+    },
+    "resource-allocator": {
+      "name": "Resource Allocator",
+      "description": "Optimize team resource allocation across projects with capacity planning and workload balancing",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/resource-allocator",
+      "installPath": "~/.claude/skills/resource-allocator",
+      "version": "1.0.0",
+      "category": "project",
+      "complexity": "complex",
+      "triggers": [
+        "allocate resources",
+        "resource planning",
+        "assign resources",
+        "capacity planning",
+        "workload balance"
+      ],
+      "tags": [
+        "resources",
+        "capacity",
+        "allocation",
+        "planning",
+        "workload",
+        "optimization"
+      ]
+    },
+    "resume-cv-creator": {
+      "name": "Resume/CV Creator",
+      "description": "Build professional resumes and CVs with formatting, templates, and ATS optimization",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/resume-cv-creator",
+      "installPath": "~/.claude/skills/resume-cv-creator",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple",
+      "triggers": [
+        "create resume",
+        "build cv",
+        "generate resume",
+        "make curriculum vitae",
+        "update resume"
+      ],
+      "tags": [
+        "resume",
+        "cv",
+        "career",
+        "job-search",
+        "ats"
+      ]
+    },
+    "retrospective-facilitator": {
+      "name": "Retrospective Facilitator",
+      "description": "Facilitate productive team retrospectives with structured formats and actionable improvement outcomes",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/retrospective-facilitator",
+      "installPath": "~/.claude/skills/retrospective-facilitator",
+      "version": "1.0.0",
+      "category": "project",
+      "complexity": "simple",
+      "triggers": [
+        "run retrospective",
+        "facilitate retro",
+        "team retrospective",
+        "retro meeting",
+        "sprint retro"
+      ],
+      "tags": [
+        "retrospective",
+        "agile",
+        "continuous-improvement",
+        "team",
+        "facilitation"
+      ]
+    },
+    "revenue-modeler": {
+      "name": "Revenue Modeler",
+      "description": "Build revenue projection models with driver-based forecasting, scenario analysis, and pricing optimization",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/revenue-modeler",
+      "installPath": "~/.claude/skills/revenue-modeler",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "revenue model",
+        "revenue projection",
+        "sales forecast",
+        "pricing model",
+        "revenue growth",
+        "MRR forecast"
+      ],
+      "tags": [
+        "revenue-modeling",
+        "forecasting",
+        "pricing",
+        "saas-metrics",
+        "growth-planning"
+      ]
+    },
+    "risk-assessor": {
+      "name": "Risk Assessor",
+      "description": "Identify, analyze, and mitigate project risks using systematic risk management frameworks",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/risk-assessor",
+      "installPath": "~/.claude/skills/risk-assessor",
+      "version": "1.0.0",
+      "category": "project",
+      "complexity": "complex",
+      "triggers": [
+        "assess risks",
+        "identify risks",
+        "risk analysis",
+        "risk management",
+        "what could go wrong"
+      ],
+      "tags": [
+        "risk",
+        "assessment",
+        "mitigation",
+        "planning",
+        "management"
+      ]
+    },
+    "roadmap-builder": {
+      "name": "Roadmap Builder",
+      "description": "Create strategic product roadmaps with theme-based planning, OKRs, and stakeholder alignment",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/roadmap-builder",
+      "installPath": "~/.claude/skills/roadmap-builder",
+      "version": "1.0.0",
+      "category": "project",
+      "complexity": "complex",
+      "triggers": [
+        "build roadmap",
+        "create roadmap",
+        "product roadmap",
+        "roadmap planning",
+        "quarterly planning"
+      ],
+      "tags": [
+        "roadmap",
+        "strategy",
+        "product",
+        "okrs",
+        "themes",
+        "planning"
+      ]
+    },
+    "sales-pipeline": {
+      "name": "Sales Pipeline Manager",
+      "description": "Track sales opportunities, manage deals, forecast revenue, and optimize conversion rates",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/sales-pipeline",
+      "installPath": "~/.claude/skills/sales-pipeline",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "sales pipeline",
+        "track deals",
+        "sales forecast",
+        "opportunity management",
+        "crm",
+        "sales metrics"
+      ],
+      "tags": [
+        "sales",
+        "crm",
+        "revenue",
+        "forecasting",
+        "business-operations"
+      ]
+    },
+    "script-writer": {
+      "name": "Script Writer",
+      "description": "Write compelling video, podcast, and presentation scripts that engage audiences",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/script-writer",
+      "installPath": "~/.claude/skills/script-writer",
+      "version": "1.0.0",
+      "category": "writing",
+      "complexity": "simple",
+      "triggers": [
+        "write script",
+        "video script",
+        "podcast script",
+        "youtube script",
+        "presentation script"
+      ],
+      "tags": [
+        "scriptwriting",
+        "video",
+        "podcast",
+        "content-creation"
+      ]
+    },
+    "security-scanner": {
+      "name": "Security Scanner",
+      "description": "Scan code and infrastructure for security vulnerabilities and compliance issues",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/security-scanner",
+      "installPath": "~/.claude/skills/security-scanner",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "multi-agent",
+      "triggers": [
+        "security scan",
+        "vulnerability check",
+        "security audit"
+      ],
+      "tags": [
+        "security",
+        "vulnerabilities",
+        "compliance"
+      ]
+    },
+    "sentiment-analyzer": {
+      "name": "Sentiment Analyzer",
+      "description": "Analyze text sentiment at scale with nuanced understanding",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/sentiment-analyzer",
+      "installPath": "~/.claude/skills/sentiment-analyzer",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple",
+      "triggers": [
+        "analyze sentiment",
+        "sentiment analysis",
+        "opinion mining",
+        "emotion detection",
+        "text sentiment"
+      ],
+      "tags": [
+        "sentiment",
+        "NLP",
+        "opinion-mining",
+        "emotion",
+        "text-analysis"
+      ]
+    },
+    "seo-analyst": {
+      "name": "SEO Analyst",
+      "description": "Analyze SEO performance, conduct keyword research, audit technical SEO, and develop data-driven optimization strategies",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/seo-analyst",
+      "installPath": "~/.claude/skills/seo-analyst",
+      "version": "1.0.0",
+      "category": "research",
+      "complexity": "complex",
+      "triggers": [
+        "seo analysis",
+        "keyword research",
+        "seo audit",
+        "search optimization"
+      ],
+      "tags": [
+        "seo",
+        "search-optimization",
+        "keyword-research",
+        "technical-seo",
+        "content-optimization"
+      ]
+    },
+    "skill-creator": {
+      "name": "Skill Creator",
+      "description": "Create new Claude Code skills with proper structure and documentation",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/skill-creator",
+      "installPath": "~/.claude/skills/skill-creator",
+      "version": "1.0.0",
+      "category": "meta",
+      "complexity": "complex",
+      "triggers": [
+        "create a skill",
+        "new skill",
+        "build a skill",
+        "skill creator",
+        "design a skill"
+      ],
+      "tags": [
+        "skill-development",
+        "meta-programming",
+        "automation"
+      ]
+    },
+    "slack-message-writer": {
+      "name": "Slack Message Writer",
+      "description": "Craft effective, well-formatted Slack messages for team communication",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/slack-message-writer",
+      "installPath": "~/.claude/skills/slack-message-writer",
+      "version": "1.0.0",
+      "category": "communication",
+      "complexity": "simple",
+      "triggers": [
+        "write slack message",
+        "compose slack",
+        "draft slack post",
+        "slack announcement"
+      ],
+      "tags": [
+        "slack",
+        "team-communication",
+        "async-communication"
+      ]
+    },
+    "social-media-designer": {
+      "name": "Social Media Designer",
+      "description": "Create platform-optimized social media graphics",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/social-media-designer",
+      "installPath": "~/.claude/skills/social-media-designer",
+      "version": "1.0.0",
+      "category": "design",
+      "complexity": "simple",
+      "triggers": [
+        "social media design",
+        "social graphics",
+        "instagram post",
+        "social content",
+        "design for social"
+      ],
+      "tags": [
+        "social-media",
+        "design",
+        "marketing",
+        "content"
+      ]
+    },
+    "social-post-creator": {
+      "name": "Social Post Creator",
+      "description": "Generate engaging social media posts optimized for each platform",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/social-post-creator",
+      "installPath": "~/.claude/skills/social-post-creator",
+      "version": "1.0.0",
+      "category": "communication",
+      "complexity": "simple",
+      "triggers": [
+        "create social post",
+        "write social media",
+        "draft social content",
+        "social post"
+      ],
+      "tags": [
+        "social-media",
+        "content-creation",
+        "marketing",
+        "engagement"
+      ]
+    },
+    "speech-writer": {
+      "name": "Speech Writer",
+      "description": "Write memorable speeches and presentations that inspire and persuade audiences",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/speech-writer",
+      "installPath": "~/.claude/skills/speech-writer",
+      "version": "1.0.0",
+      "category": "writing",
+      "complexity": "simple",
+      "triggers": [
+        "write speech",
+        "create speech",
+        "keynote speech",
+        "presentation speech",
+        "toast speech"
+      ],
+      "tags": [
+        "speechwriting",
+        "public-speaking",
+        "presentations",
+        "oratory"
+      ]
+    },
+    "spreadsheet-builder": {
+      "name": "Spreadsheet Builder",
+      "description": "Create Excel and CSV files with formulas, formatting, charts, and data analysis",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/spreadsheet-builder",
+      "installPath": "~/.claude/skills/spreadsheet-builder",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "create spreadsheet",
+        "generate excel",
+        "make csv file",
+        "build xlsx",
+        "create workbook"
+      ],
+      "tags": [
+        "excel",
+        "csv",
+        "spreadsheet",
+        "data",
+        "xlsx",
+        "analysis"
+      ]
+    },
+    "sprint-planner": {
+      "name": "Sprint Planner",
+      "description": "Plan and execute Agile sprints with velocity tracking, capacity planning, and retrospective insights",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/sprint-planner",
+      "installPath": "~/.claude/skills/sprint-planner",
+      "version": "1.0.0",
+      "category": "project",
+      "complexity": "complex",
+      "triggers": [
+        "plan sprint",
+        "start sprint",
+        "sprint planning",
+        "create sprint",
+        "sprint velocity"
+      ],
+      "tags": [
+        "agile",
+        "scrum",
+        "sprint",
+        "velocity",
+        "capacity",
+        "backlog"
+      ]
+    },
+    "state-management": {
+      "name": "state-management",
+      "description": "Expert guide for React state management with Zustand, Context, and modern patterns. Use when managing global state, forms, complex UI state, or optimizing re-renders.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/state-management",
+      "installPath": "~/.claude/skills/state-management",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "story-writer": {
+      "name": "Story Writer",
+      "description": "Craft compelling creative fiction with vivid characters and engaging plots",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/story-writer",
+      "installPath": "~/.claude/skills/story-writer",
+      "version": "1.0.0",
+      "category": "writing",
+      "complexity": "complex",
+      "triggers": [
+        "write story",
+        "create fiction",
+        "creative writing",
+        "write novel",
+        "short story"
+      ],
+      "tags": [
+        "fiction",
+        "creative-writing",
+        "storytelling",
+        "narrative"
+      ]
+    },
+    "summarization-engine": {
+      "name": "Summarization Engine",
+      "description": "Generate accurate summaries of long documents and text collections",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/summarization-engine",
+      "installPath": "~/.claude/skills/summarization-engine",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple",
+      "triggers": [
+        "summarize document",
+        "text summarization",
+        "generate summary",
+        "document summary",
+        "condense text"
+      ],
+      "tags": [
+        "summarization",
+        "NLP",
+        "document-processing",
+        "text-generation",
+        "content"
+      ]
+    },
+    "supabase-expert": {
+      "name": "supabase-expert",
+      "description": "Expert guide for Supabase integration - database schemas, RLS policies, auth, Edge Functions, and real-time subscriptions. Use when working with Supabase backend features.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/supabase-expert",
+      "installPath": "~/.claude/skills/supabase-expert",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "survey-analyzer": {
+      "name": "Survey Analyzer",
+      "description": "Process and analyze survey data to extract insights, identify patterns, and generate actionable recommendations",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/survey-analyzer",
+      "installPath": "~/.claude/skills/survey-analyzer",
+      "version": "1.0.0",
+      "category": "research",
+      "complexity": "complex",
+      "triggers": [
+        "analyze survey",
+        "survey results",
+        "survey analysis",
+        "process survey data"
+      ],
+      "tags": [
+        "survey-analysis",
+        "quantitative-research",
+        "sentiment-analysis",
+        "response-analysis"
+      ]
+    },
+    "task-manager": {
+      "name": "Task Manager",
+      "description": "Organize, prioritize, and track tasks with intelligent delegation and progress monitoring",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/task-manager",
+      "installPath": "~/.claude/skills/task-manager",
+      "version": "1.0.0",
+      "category": "project",
+      "complexity": "simple",
+      "triggers": [
+        "manage tasks",
+        "organize tasks",
+        "prioritize work",
+        "what should I work on",
+        "task list",
+        "create task"
+      ],
+      "tags": [
+        "tasks",
+        "productivity",
+        "prioritization",
+        "delegation",
+        "tracking"
+      ]
+    },
+    "tax-strategist": {
+      "name": "Tax Strategist",
+      "description": "Optimize tax strategies for individuals and businesses with entity planning, deduction maximization, and compliance guidance",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/tax-strategist",
+      "installPath": "~/.claude/skills/tax-strategist",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "tax strategy",
+        "tax planning",
+        "tax optimization",
+        "deduction",
+        "tax savings",
+        "entity structure"
+      ],
+      "tags": [
+        "tax-planning",
+        "tax-optimization",
+        "deductions",
+        "entity-structure",
+        "compliance"
+      ]
+    },
+    "technical-writer": {
+      "name": "Technical Writer",
+      "description": "Create clear, accurate technical documentation for developers and end users",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/technical-writer",
+      "installPath": "~/.claude/skills/technical-writer",
+      "version": "1.0.0",
+      "category": "writing",
+      "complexity": "complex",
+      "triggers": [
+        "write documentation",
+        "create docs",
+        "technical writing",
+        "api documentation",
+        "user guide"
+      ],
+      "tags": [
+        "documentation",
+        "api-docs",
+        "user-guides",
+        "technical-communication"
+      ]
+    },
+    "test-generator": {
+      "name": "Test Generator",
+      "description": "Generate comprehensive test suites including unit tests, integration tests, and E2E tests",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/test-generator",
+      "installPath": "~/.claude/skills/test-generator",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple",
+      "triggers": [
+        "generate tests",
+        "write tests",
+        "test coverage"
+      ],
+      "tags": [
+        "testing",
+        "test-generation",
+        "quality"
+      ]
+    },
+    "testing-qa": {
+      "name": "testing-qa",
+      "description": "Expert guide for testing Next.js applications with Playwright, Jest, and React Testing Library. Use when writing tests, debugging test failures, or setting up test infrastructure.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/testing-qa",
+      "installPath": "~/.claude/skills/testing-qa",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "time-blocker": {
+      "name": "Time Blocker",
+      "description": "Block time for focused work using calendar-based time management strategies",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/time-blocker",
+      "installPath": "~/.claude/skills/time-blocker",
+      "version": "1.0.0",
+      "category": "personal",
+      "complexity": "simple",
+      "triggers": [
+        "block my time",
+        "create time blocks",
+        "schedule focus time",
+        "time blocking"
+      ],
+      "tags": [
+        "productivity",
+        "calendar",
+        "time-management",
+        "focus",
+        "scheduling"
+      ]
+    },
+    "translation-assistant": {
+      "name": "Translation Assistant",
+      "description": "Handle multilingual translation tasks with quality and cultural sensitivity",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/translation-assistant",
+      "installPath": "~/.claude/skills/translation-assistant",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple",
+      "triggers": [
+        "translate text",
+        "translation",
+        "multilingual",
+        "language translation",
+        "localization"
+      ],
+      "tags": [
+        "translation",
+        "multilingual",
+        "NLP",
+        "localization",
+        "language"
+      ]
+    },
+    "trend-spotter": {
+      "name": "Trend Spotter",
+      "description": "Identify emerging trends, weak signals, and future directions using multi-source analysis and pattern recognition",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/trend-spotter",
+      "installPath": "~/.claude/skills/trend-spotter",
+      "version": "1.0.0",
+      "category": "research",
+      "complexity": "complex",
+      "triggers": [
+        "spot trends",
+        "identify trends",
+        "emerging trends",
+        "what's trending",
+        "future trends"
+      ],
+      "tags": [
+        "trend-analysis",
+        "futures",
+        "weak-signals",
+        "foresight",
+        "pattern-recognition"
+      ]
+    },
+    "typography-advisor": {
+      "name": "Typography Advisor",
+      "description": "Expert font pairing and typography system design",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/typography-advisor",
+      "installPath": "~/.claude/skills/typography-advisor",
+      "version": "1.0.0",
+      "category": "design",
+      "complexity": "simple",
+      "triggers": [
+        "font pairing",
+        "typography",
+        "choose fonts",
+        "type system",
+        "readable fonts"
+      ],
+      "tags": [
+        "typography",
+        "fonts",
+        "design",
+        "readability"
+      ]
+    },
+    "ui-builder": {
+      "name": "ui-builder",
+      "description": "Expert guide for building beautiful, responsive UI with React, Tailwind CSS, Shadcn/ui, and modern design patterns. Use when creating components, layouts, animations, or styling.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/ui-builder",
+      "installPath": "~/.claude/skills/ui-builder",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "simple"
+    },
+    "unit-economics-calculator": {
+      "name": "Unit Economics Calculator",
+      "description": "Calculate and optimize unit economics including CAC, LTV, payback periods, and contribution margins",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/unit-economics-calculator",
+      "installPath": "~/.claude/skills/unit-economics-calculator",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "unit economics",
+        "CAC calculation",
+        "LTV calculation",
+        "payback period",
+        "contribution margin",
+        "customer profitability"
+      ],
+      "tags": [
+        "unit-economics",
+        "cac",
+        "ltv",
+        "saas-metrics",
+        "profitability"
+      ]
+    },
+    "user-research": {
+      "name": "User Research",
+      "description": "Conduct qualitative user research, synthesize insights, and inform product decisions through interviews, usability testing, and behavioral analysis",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/user-research",
+      "installPath": "~/.claude/skills/user-research",
+      "version": "1.0.0",
+      "category": "research",
+      "complexity": "complex",
+      "triggers": [
+        "user research",
+        "user interview",
+        "usability testing",
+        "user insights"
+      ],
+      "tags": [
+        "user-research",
+        "ux-research",
+        "qualitative-research",
+        "usability",
+        "user-interviews"
+      ]
+    },
+    "valuation-analyst": {
+      "name": "Valuation Analyst",
+      "description": "Perform company and asset valuations using DCF, comparables, precedent transactions, and other methodologies",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/valuation-analyst",
+      "installPath": "~/.claude/skills/valuation-analyst",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "valuation analysis",
+        "company valuation",
+        "DCF model",
+        "comparable analysis",
+        "enterprise value",
+        "fair value"
+      ],
+      "tags": [
+        "valuation",
+        "dcf",
+        "comparables",
+        "m-and-a",
+        "enterprise-value"
+      ]
+    },
+    "vector-search-designer": {
+      "name": "Vector Search Designer",
+      "description": "Design vector similarity search systems for semantic retrieval at scale",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/vector-search-designer",
+      "installPath": "~/.claude/skills/vector-search-designer",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "multi-agent",
+      "triggers": [
+        "vector search",
+        "similarity search",
+        "vector database",
+        "semantic search design",
+        "nearest neighbor"
+      ],
+      "tags": [
+        "vector-search",
+        "similarity",
+        "vector-database",
+        "ANN",
+        "semantic-search"
+      ]
+    },
+    "vendor-manager": {
+      "name": "Vendor Manager",
+      "description": "Manage vendor relationships, track performance, negotiate contracts, and optimize procurement",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/vendor-manager",
+      "installPath": "~/.claude/skills/vendor-manager",
+      "version": "1.0.0",
+      "category": "business-ops",
+      "complexity": "complex",
+      "triggers": [
+        "vendor management",
+        "supplier management",
+        "vendor performance",
+        "contract management",
+        "procurement",
+        "vendor scorecard"
+      ],
+      "tags": [
+        "vendors",
+        "procurement",
+        "contracts",
+        "supply-chain",
+        "business-operations"
+      ]
+    },
+    "white-paper-author": {
+      "name": "White Paper Author",
+      "description": "Create authoritative white papers that establish thought leadership and educate audiences",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/white-paper-author",
+      "installPath": "~/.claude/skills/white-paper-author",
+      "version": "1.0.0",
+      "category": "writing",
+      "complexity": "complex",
+      "triggers": [
+        "write white paper",
+        "create white paper",
+        "research paper",
+        "thought leadership"
+      ],
+      "tags": [
+        "white-papers",
+        "thought-leadership",
+        "b2b-marketing",
+        "research"
+      ]
+    },
+    "wireframe-creator": {
+      "name": "Wireframe Creator",
+      "description": "Create low-fidelity wireframes for rapid prototyping",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/wireframe-creator",
+      "installPath": "~/.claude/skills/wireframe-creator",
+      "version": "1.0.0",
+      "category": "design",
+      "complexity": "simple",
+      "triggers": [
+        "create wireframe",
+        "wireframe",
+        "low-fi mockup",
+        "sketch layout",
+        "prototype structure"
+      ],
+      "tags": [
+        "wireframes",
+        "prototyping",
+        "UX",
+        "design"
+      ]
+    },
+    "word-document-creator": {
+      "name": "Word Document Creator",
+      "description": "Generate Microsoft Word .docx files with formatting, tables, images, and styles",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/word-document-creator",
+      "installPath": "~/.claude/skills/word-document-creator",
+      "version": "1.0.0",
+      "category": "code",
+      "complexity": "complex",
+      "triggers": [
+        "create word document",
+        "generate docx",
+        "make word file",
+        "create .docx",
+        "word document from template"
+      ],
+      "tags": [
+        "word",
+        "docx",
+        "microsoft-office",
+        "documents",
+        "templates"
+      ]
+    },
+    "workflow-automator": {
+      "name": "Workflow Automator",
+      "description": "Design and implement automated workflows to eliminate repetitive tasks and streamline processes",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/workflow-automator",
+      "installPath": "~/.claude/skills/workflow-automator",
+      "version": "1.0.0",
+      "category": "project",
+      "complexity": "complex",
+      "triggers": [
+        "automate workflow",
+        "create automation",
+        "automate this",
+        "build automation",
+        "workflow automation"
+      ],
+      "tags": [
+        "automation",
+        "workflow",
+        "efficiency",
+        "integration",
+        "cicd",
+        "hooks"
+      ]
+    },
+    "workflow-designer": {
+      "name": "Workflow Designer",
+      "description": "Design and optimize AI-powered workflows for complex tasks",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/workflow-designer",
+      "installPath": "~/.claude/skills/workflow-designer",
+      "version": "1.0.0",
+      "category": "meta",
+      "complexity": "complex",
+      "triggers": [
+        "design a workflow",
+        "create workflow",
+        "optimize workflow",
+        "workflow designer",
+        "plan workflow"
+      ],
+      "tags": [
+        "workflow-design",
+        "process-optimization",
+        "automation"
+      ]
     }
   },
   "agents": {
@@ -265,6 +4515,12 @@
       "3. Sync all agents: cp -r ~/Development/claude-settings/agents/* ~/.claude/agents/",
       "4. Verify: ls ~/.claude/skills/ && ls ~/.claude/agents/"
     ],
-    "quickSync": "git clone https://github.com/eddiebe147/claude-settings.git /tmp/cs && cp -r /tmp/cs/skills/* ~/.claude/skills/ && cp -r /tmp/cs/agents/* ~/.claude/agents/ && rm -rf /tmp/cs"
+    "quickSync": "git clone https://github.com/eddiebe147/claude-settings.git /tmp/cs && cp -r /tmp/cs/skills/* ~/.claude/skills/ && cp -r /tmp/cs/agents/* ~/.claude/agents/ && rm -rf /tmp/cs",
+    "npxInstall": "npx @id8labs/personas install --all"
+  },
+  "marketplace": {
+    "url": "https://id8labs.app/skills",
+    "api": "https://rlzacttzdhmzypgjccri.supabase.co",
+    "lastSync": "2026-01-06T22:01:53.010Z"
   }
 }

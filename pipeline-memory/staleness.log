@@ -1,0 +1,130 @@
+[2025-12-05 18:22:43] Staleness monitor started
+[2025-12-05 18:22:43] Discovered 2 projects
+[2025-12-05 18:22:43] Generating staleness report
+[2025-12-05 18:22:43] Report complete: 0 stale, 2 active
+[2025-12-05 18:22:43] Staleness monitor completed
+[2025-12-06 09:00:05] Staleness monitor started
+[2025-12-06 09:00:05] Discovered 1 projects
+[2025-12-06 09:00:05] Generating staleness report
+[2025-12-06 09:00:05] Report complete: 0 stale, 1 active
+[2025-12-06 09:00:05] Staleness monitor completed
+[2025-12-07 09:00:05] Staleness monitor started
+[2025-12-07 09:00:05] Discovered 1 projects
+[2025-12-07 09:00:05] Generating staleness report
+[2025-12-07 09:00:05] Report complete: 1 stale, 0 active
+[2025-12-08 09:00:05] Staleness monitor started
+[2025-12-08 09:00:05] Discovered 1 projects
+[2025-12-08 09:00:05] Generating staleness report
+[2025-12-08 09:00:05] Report complete: 0 stale, 1 active
+[2025-12-08 09:00:05] Staleness monitor completed
+[2025-12-09 09:00:05] Staleness monitor started
+[2025-12-09 09:00:05] Discovered 1 projects
+[2025-12-09 09:00:05] Generating staleness report
+[2025-12-09 09:00:05] Report complete: 1 stale, 0 active
+[2025-12-09 09:00:09] Notification sent: 1 stale projects (desktop + iMessage)
+[2025-12-09 09:00:09] Staleness monitor completed
+[2025-12-10 09:03:23] Staleness monitor started
+[2025-12-10 09:03:23] Discovered 1 projects
+[2025-12-10 09:03:23] Generating staleness report
+[2025-12-10 09:03:23] Report complete: 1 stale, 0 active
+[2025-12-10 09:03:24] Notification sent: 1 stale projects (desktop + iMessage)
+[2025-12-10 09:03:24] Staleness monitor completed
+[2025-12-11 09:00:05] Staleness monitor started
+[2025-12-11 09:00:05] Discovered 1 projects
+[2025-12-11 09:00:05] Generating staleness report
+[2025-12-11 09:00:05] Report complete: 1 stale, 0 active
+[2025-12-11 09:00:06] Notification sent: 1 stale projects (desktop + iMessage)
+[2025-12-11 09:00:06] Staleness monitor completed
+[2025-12-12 09:00:05] Staleness monitor started
+[2025-12-12 09:00:05] Discovered 1 projects
+[2025-12-12 09:00:05] Generating staleness report
+[2025-12-12 09:00:05] Report complete: 1 stale, 0 active
+[2025-12-12 09:00:06] Notification sent: 1 stale projects (desktop + iMessage)
+[2025-12-12 09:00:06] Staleness monitor completed
+[2025-12-13 09:00:04] Staleness monitor started
+[2025-12-13 09:00:04] Discovered 1 projects
+[2025-12-13 09:00:04] Generating staleness report
+[2025-12-13 09:00:04] Report complete: 1 stale, 0 active
+[2025-12-13 09:00:05] Notification sent: 1 stale projects (desktop + iMessage)
+[2025-12-13 09:00:05] Staleness monitor completed
+[2025-12-14 09:00:00] Staleness monitor started
+[2025-12-14 09:00:00] Discovered 1 projects
+[2025-12-14 09:00:00] Generating staleness report
+[2025-12-14 09:00:00] Report complete: 1 stale, 0 active
+[2025-12-14 09:00:00] Notification sent: 1 stale projects (desktop + iMessage)
+[2025-12-14 09:00:00] Staleness monitor completed
+[2025-12-15 09:00:05] Staleness monitor started
+[2025-12-15 09:00:05] Discovered 1 projects
+[2025-12-15 09:00:05] Generating staleness report
+[2025-12-15 09:00:05] Report complete: 1 stale, 0 active
+[2025-12-15 09:00:05] Notification sent: 1 stale projects (desktop + iMessage)
+[2025-12-15 09:00:05] Staleness monitor completed
+[2025-12-16 09:00:05] Staleness monitor started
+[2025-12-16 09:00:05] Discovered 1 projects
+[2025-12-16 09:00:05] Generating staleness report
+[2025-12-16 09:00:05] Report complete: 0 stale, 1 active
+[2025-12-16 09:00:05] Staleness monitor completed
+[2025-12-17 09:00:02] Staleness monitor started
+[2025-12-17 09:00:03] Discovered 1 projects
+[2025-12-17 09:00:03] Generating staleness report
+[2025-12-17 09:00:03] Report complete: 0 stale, 1 active
+[2025-12-17 09:00:03] Staleness monitor completed
+[2025-12-18 09:00:05] Staleness monitor started
+[2025-12-18 09:00:05] Discovered 3 projects
+[2025-12-18 09:00:05] Generating staleness report
+[2025-12-18 09:00:05] Report complete: 0 stale, 3 active
+[2025-12-18 09:00:05] Staleness monitor completed
+[2025-12-19 09:00:05] Staleness monitor started
+[2025-12-19 09:00:05] Discovered 3 projects
+[2025-12-19 09:00:05] Generating staleness report
+[2025-12-19 09:00:05] Report complete: 2 stale, 1 active
+[2025-12-19 09:00:07] Notification sent: 2 stale projects (desktop + iMessage)
+[2025-12-19 09:00:07] Staleness monitor completed
+[2025-12-20 09:00:05] Staleness monitor started
+[2025-12-20 09:00:05] Discovered 3 projects
+[2025-12-20 09:00:05] Generating staleness report
+[2025-12-20 09:00:05] Report complete: 3 stale, 0 active
+[2025-12-20 09:00:05] Notification sent: 3 stale projects (desktop + iMessage)
+[2025-12-20 09:00:05] Staleness monitor completed
+[2025-12-21 09:00:00] Staleness monitor started
+[2025-12-21 09:00:00] Discovered 3 projects
+[2025-12-21 09:00:00] Generating staleness report
+[2025-12-21 09:00:01] Report complete: 3 stale, 0 active
+[2025-12-21 09:00:02] Notification sent: 3 stale projects (desktop + iMessage)
+[2025-12-21 09:00:02] Staleness monitor completed
+[2025-12-22 09:08:40] Staleness monitor started
+[2025-12-22 09:08:40] Discovered 3 projects
+[2025-12-22 09:08:40] Generating staleness report
+[2025-12-22 09:08:40] Report complete: 3 stale, 0 active
+[2025-12-22 09:08:40] Notification sent: 3 stale projects (desktop + iMessage)
+[2025-12-22 09:08:40] Staleness monitor completed
+[2026-01-02 09:00:05] Staleness monitor started
+[2026-01-02 09:00:06] Discovered 8 projects
+[2026-01-02 09:00:06] Generating staleness report
+[2026-01-02 09:00:06] Report complete: 3 stale, 5 active
+[2026-01-02 09:00:06] Notification sent: 3 stale projects (desktop + iMessage)
+[2026-01-02 09:00:06] Staleness monitor completed
+[2026-01-03 09:00:05] Staleness monitor started
+[2026-01-03 09:00:05] Discovered 8 projects
+[2026-01-03 09:00:05] Generating staleness report
+[2026-01-03 09:00:05] Report complete: 7 stale, 1 active
+[2026-01-03 09:00:07] Notification sent: 7 stale projects (desktop + iMessage)
+[2026-01-03 09:00:07] Staleness monitor completed
+[2026-01-04 09:00:05] Staleness monitor started
+[2026-01-04 09:00:05] Discovered 8 projects
+[2026-01-04 09:00:05] Generating staleness report
+[2026-01-04 09:00:05] Report complete: 7 stale, 1 active
+[2026-01-04 09:00:07] Notification sent: 7 stale projects (desktop + iMessage)
+[2026-01-04 09:00:07] Staleness monitor completed
+[2026-01-05 09:04:40] Staleness monitor started
+[2026-01-05 09:04:40] Discovered 8 projects
+[2026-01-05 09:04:40] Generating staleness report
+[2026-01-05 09:04:41] Report complete: 8 stale, 0 active
+[2026-01-05 09:04:41] Notification sent: 8 stale projects (desktop + iMessage)
+[2026-01-05 09:04:41] Staleness monitor completed
+[2026-01-06 09:00:05] Staleness monitor started
+[2026-01-06 09:00:05] Discovered 8 projects
+[2026-01-06 09:00:05] Generating staleness report
+[2026-01-06 09:00:05] Report complete: 8 stale, 0 active
+[2026-01-06 09:00:06] Notification sent: 8 stale projects (desktop + iMessage)
+[2026-01-06 09:00:06] Staleness monitor completed

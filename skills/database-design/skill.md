@@ -1,74 +1,68 @@
 ---
-name: database-design
+name: Database Design
+slug: database-design
 description: Expert guide for database schema design, Supabase/PostgreSQL best practices, RLS policies, and optimizations. Use when designing tables, relationships, or implementing data models.
+category: backend
+complexity: moderate
+version: "1.0.0"
+author: "ID8Labs"
+triggers:
+  - "design database"
+  - "create schema"
+  - "database tables"
+  - "RLS policies"
+  - "data model"
+  - "database optimization"
+  - "migration"
+  - "indexes"
+tags:
+  - database
+  - postgresql
+  - supabase
+  - schema
+  - rls
+  - migrations
+  - indexes
+  - sql
 ---
 
 # Database Design Skill
 
-## Overview
+Comprehensive guide for designing efficient, scalable database schemas for Next.js applications with Supabase and PostgreSQL. From table design and relationships to Row Level Security policies and query optimization, this skill covers everything needed for robust data modeling.
 
-This skill helps you design efficient, scalable database schemas for your Next.js + Supabase application. From table design to RLS policies, this covers everything you need for robust data modeling.
+Design normalized schemas, implement secure RLS policies, optimize query performance with proper indexing, and build maintainable data models that scale with your application.
 
-## Database Design Principles
+## Core Workflows
 
-### 1. Normalization
-Organize data to reduce redundancy and improve integrity.
+### Workflow 1: Schema Design from Requirements
+**Purpose:** Translate business requirements into database schema
 
-**❌ Bad - Denormalized:**
+**Steps:**
+1. Identify entities and relationships
+2. Define primary and foreign keys
+3. Choose appropriate data types
+4. Add constraints and defaults
+5. Create indexes for performance
+
+**Implementation:**
 ```sql
-CREATE TABLE orders (
-  id UUID PRIMARY KEY,
-  customer_name TEXT,
-  customer_email TEXT,
-  customer_address TEXT,
-  product_name TEXT,
-  product_price DECIMAL
-);
-```
-
-**✅ Good - Normalized:**
-```sql
-CREATE TABLE customers (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  name TEXT NOT NULL,
-  email TEXT UNIQUE NOT NULL,
-  address TEXT
-);
-
-CREATE TABLE products (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  name TEXT NOT NULL,
-  price DECIMAL NOT NULL
-);
-
-CREATE TABLE orders (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  customer_id UUID REFERENCES customers(id) ON DELETE CASCADE,
-  product_id UUID REFERENCES products(id) ON DELETE RESTRICT,
-  quantity INTEGER NOT NULL DEFAULT 1,
-  created_at TIMESTAMP DEFAULT NOW()
-);
-```
-
-### 2. Use Appropriate Data Types
-```sql
--- ✅ Correct types
+-- Correct data types
 CREATE TABLE users (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  email TEXT NOT NULL,                    -- Use TEXT, not VARCHAR in Postgres
+  email TEXT NOT NULL,                    -- Use TEXT, not VARCHAR
   age INTEGER CHECK (age >= 0),
   balance DECIMAL(10, 2),                 -- For money
   is_active BOOLEAN DEFAULT true,
-  metadata JSONB,                         -- Use JSONB for JSON data
-  created_at TIMESTAMPTZ DEFAULT NOW()    -- Use TIMESTAMPTZ, not TIMESTAMP
+  metadata JSONB,                         -- Use JSONB for JSON
+  created_at TIMESTAMPTZ DEFAULT NOW()    -- Use TIMESTAMPTZ
 );
 ```
 
-## Common Schema Patterns
+### Workflow 2: Common Relationship Patterns
+**Purpose:** Implement proper database relationships
 
-### One-to-Many Relationship
+**One-to-Many:**
 ```sql
--- Users can have many posts
 CREATE TABLE users (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   email TEXT UNIQUE NOT NULL,
@@ -84,42 +78,35 @@ CREATE TABLE posts (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Index for fast lookups
 CREATE INDEX idx_posts_user_id ON posts(user_id);
 ```
 
-### Many-to-Many Relationship
+**Many-to-Many:**
 ```sql
--- Students can enroll in many courses, courses can have many students
 CREATE TABLE students (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  name TEXT NOT NULL,
-  email TEXT UNIQUE NOT NULL
+  name TEXT NOT NULL
 );
 
 CREATE TABLE courses (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  name TEXT NOT NULL,
-  code TEXT UNIQUE NOT NULL
+  name TEXT NOT NULL
 );
 
--- Junction table
 CREATE TABLE enrollments (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   student_id UUID NOT NULL REFERENCES students(id) ON DELETE CASCADE,
   course_id UUID NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
   enrolled_at TIMESTAMPTZ DEFAULT NOW(),
-  grade TEXT,
-  UNIQUE(student_id, course_id)  -- Prevent duplicate enrollments
+  UNIQUE(student_id, course_id)
 );
 
 CREATE INDEX idx_enrollments_student ON enrollments(student_id);
 CREATE INDEX idx_enrollments_course ON enrollments(course_id);
 ```
 
-### Self-Referencing (Tree Structure)
+**Self-Referencing (Tree):**
 ```sql
--- Comments can reply to other comments
 CREATE TABLE comments (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   parent_id UUID REFERENCES comments(id) ON DELETE CASCADE,
@@ -131,75 +118,45 @@ CREATE TABLE comments (
 CREATE INDEX idx_comments_parent ON comments(parent_id);
 ```
 
-### Polymorphic Relationships
+### Workflow 3: Row Level Security (RLS)
+**Purpose:** Secure data access at the database level
+
+**Implementation:**
 ```sql
--- Likes can apply to posts or comments
-CREATE TABLE likes (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  likeable_type TEXT NOT NULL CHECK (likeable_type IN ('post', 'comment')),
-  likeable_id UUID NOT NULL,
-  created_at TIMESTAMPTZ DEFAULT NOW(),
-  UNIQUE(user_id, likeable_type, likeable_id)
-);
-
-CREATE INDEX idx_likes_likeable ON likes(likeable_type, likeable_id);
-```
-
-## Row Level Security (RLS)
-
-### Enable RLS
-```sql
+-- Enable RLS
 ALTER TABLE posts ENABLE ROW LEVEL SECURITY;
-```
 
-### Common RLS Policies
-
-**1. Users can only read their own data:**
-```sql
+-- Users can only read their own data
 CREATE POLICY "Users can read own posts"
 ON posts FOR SELECT
 USING (auth.uid() = user_id);
-```
 
-**2. Users can insert their own data:**
-```sql
+-- Users can insert their own data
 CREATE POLICY "Users can create posts"
 ON posts FOR INSERT
 WITH CHECK (auth.uid() = user_id);
-```
 
-**3. Users can update their own data:**
-```sql
+-- Users can update their own data
 CREATE POLICY "Users can update own posts"
 ON posts FOR UPDATE
 USING (auth.uid() = user_id)
 WITH CHECK (auth.uid() = user_id);
-```
 
-**4. Users can delete their own data:**
-```sql
+-- Users can delete their own data
 CREATE POLICY "Users can delete own posts"
 ON posts FOR DELETE
 USING (auth.uid() = user_id);
-```
 
-**5. Public read, authenticated write:**
-```sql
--- Anyone can read
+-- Public read, authenticated write
 CREATE POLICY "Public can read posts"
 ON posts FOR SELECT
 USING (true);
 
--- Only authenticated users can create
 CREATE POLICY "Authenticated users can create posts"
 ON posts FOR INSERT
 WITH CHECK (auth.role() = 'authenticated');
-```
 
-**6. Role-based access:**
-```sql
--- Admins can do anything
+-- Role-based access
 CREATE POLICY "Admins have full access"
 ON posts FOR ALL
 USING (
@@ -210,64 +167,34 @@ USING (
 );
 ```
 
-**7. Time-based access:**
+### Workflow 4: Indexes for Performance
+**Purpose:** Optimize query performance
+
+**Implementation:**
 ```sql
--- Users can only edit posts within 1 hour of creation
-CREATE POLICY "Users can edit recent posts"
-ON posts FOR UPDATE
-USING (
-  auth.uid() = user_id
-  AND created_at > NOW() - INTERVAL '1 hour'
-);
-```
-
-### Bypass RLS (Service Role)
-```typescript
-// Use service role key for admin operations
-import { createClient } from '@supabase/supabase-js'
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!  // Bypasses RLS
-)
-
-// This ignores RLS policies
-const { data } = await supabase.from('posts').select('*')
-```
-
-## Indexes for Performance
-
-### Single Column Index
-```sql
--- Speed up queries by email
+-- Single Column Index
 CREATE INDEX idx_users_email ON users(email);
-```
 
-### Composite Index
-```sql
--- Speed up queries by user_id and created_at together
+-- Composite Index
 CREATE INDEX idx_posts_user_created ON posts(user_id, created_at DESC);
-```
 
-### Partial Index
-```sql
--- Only index active users
+-- Partial Index
 CREATE INDEX idx_active_users ON users(email) WHERE is_active = true;
-```
 
-### Full-Text Search Index
-```sql
--- Enable full-text search on posts
-CREATE INDEX idx_posts_search ON posts USING gin(to_tsvector('english', title || ' ' || content));
+-- Full-Text Search Index
+CREATE INDEX idx_posts_search ON posts
+USING gin(to_tsvector('english', title || ' ' || content));
 
 -- Query with full-text search
 SELECT * FROM posts
-WHERE to_tsvector('english', title || ' ' || content) @@ plainto_tsquery('search term');
+WHERE to_tsvector('english', title || ' ' || content)
+@@ plainto_tsquery('search term');
 ```
 
-## Advanced Patterns
+### Workflow 5: Advanced Patterns
+**Purpose:** Implement common database patterns
 
-### Soft Deletes
+**Soft Deletes:**
 ```sql
 CREATE TABLE posts (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -276,16 +203,14 @@ CREATE TABLE posts (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Index for filtering out deleted records
 CREATE INDEX idx_posts_not_deleted ON posts(id) WHERE deleted_at IS NULL;
 
--- RLS policy excluding deleted records
 CREATE POLICY "Users see non-deleted posts"
 ON posts FOR SELECT
 USING (deleted_at IS NULL);
 ```
 
-### Audit Trail
+**Audit Trail:**
 ```sql
 CREATE TABLE audit_log (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -298,7 +223,6 @@ CREATE TABLE audit_log (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Trigger function
 CREATE OR REPLACE FUNCTION audit_trigger()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -315,22 +239,13 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- Apply to table
 CREATE TRIGGER posts_audit
 AFTER INSERT OR UPDATE OR DELETE ON posts
 FOR EACH ROW EXECUTE FUNCTION audit_trigger();
 ```
 
-### Timestamps
+**Auto-update Timestamps:**
 ```sql
-CREATE TABLE posts (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  title TEXT NOT NULL,
-  created_at TIMESTAMPTZ DEFAULT NOW(),
-  updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- Auto-update updated_at
 CREATE OR REPLACE FUNCTION update_updated_at()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -344,100 +259,28 @@ BEFORE UPDATE ON posts
 FOR EACH ROW EXECUTE FUNCTION update_updated_at();
 ```
 
-### Counters (Denormalization for Performance)
-```sql
-CREATE TABLE users (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  posts_count INTEGER DEFAULT 0
-);
+## Quick Reference
 
--- Increment counter on insert
-CREATE OR REPLACE FUNCTION increment_posts_count()
-RETURNS TRIGGER AS $$
-BEGIN
-  UPDATE users SET posts_count = posts_count + 1 WHERE id = NEW.user_id;
-  RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER posts_count_increment
-AFTER INSERT ON posts
-FOR EACH ROW EXECUTE FUNCTION increment_posts_count();
-
--- Decrement counter on delete
-CREATE OR REPLACE FUNCTION decrement_posts_count()
-RETURNS TRIGGER AS $$
-BEGIN
-  UPDATE users SET posts_count = posts_count - 1 WHERE id = OLD.user_id;
-  RETURN OLD;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER posts_count_decrement
-AFTER DELETE ON posts
-FOR EACH ROW EXECUTE FUNCTION decrement_posts_count();
-```
-
-## Constraints
-
-### Primary Key
-```sql
-CREATE TABLE users (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4()
-);
-```
-
-### Foreign Key
-```sql
-CREATE TABLE posts (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  user_id UUID REFERENCES users(id) ON DELETE CASCADE
-);
-```
-
-### Unique Constraint
-```sql
-CREATE TABLE users (
-  email TEXT UNIQUE NOT NULL
-);
-
--- Composite unique
-CREATE TABLE user_settings (
-  user_id UUID,
-  setting_key TEXT,
-  UNIQUE(user_id, setting_key)
-);
-```
-
-### Check Constraint
-```sql
-CREATE TABLE products (
-  price DECIMAL CHECK (price > 0),
-  stock INTEGER CHECK (stock >= 0),
-  status TEXT CHECK (status IN ('active', 'inactive', 'discontinued'))
-);
-```
-
-### Not Null
-```sql
-CREATE TABLE users (
-  email TEXT NOT NULL,
-  name TEXT NOT NULL
-);
-```
+| Task | SQL Pattern |
+|------|-------------|
+| Create table | `CREATE TABLE name (columns)` |
+| Add column | `ALTER TABLE name ADD COLUMN col TYPE` |
+| Add index | `CREATE INDEX name ON table(columns)` |
+| Enable RLS | `ALTER TABLE name ENABLE ROW LEVEL SECURITY` |
+| Create policy | `CREATE POLICY name ON table FOR action USING (condition)` |
+| Create function | `CREATE FUNCTION name() RETURNS type AS $$ ... $$` |
+| Create trigger | `CREATE TRIGGER name AFTER/BEFORE action ON table` |
 
 ## Migrations with Supabase
 
-### Create Migration
 ```bash
+# Create Migration
 npx supabase migration new create_posts_table
 ```
 
-### Migration File
 ```sql
 -- supabase/migrations/20240101000000_create_posts_table.sql
 
--- Create table
 CREATE TABLE posts (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -446,30 +289,22 @@ CREATE TABLE posts (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Create index
 CREATE INDEX idx_posts_user_id ON posts(user_id);
 
--- Enable RLS
 ALTER TABLE posts ENABLE ROW LEVEL SECURITY;
 
--- Create policies
 CREATE POLICY "Users can read own posts"
 ON posts FOR SELECT
 USING (auth.uid() = user_id);
-
-CREATE POLICY "Users can create posts"
-ON posts FOR INSERT
-WITH CHECK (auth.uid() = user_id);
 ```
 
-### Apply Migration
 ```bash
+# Apply Migration
 npx supabase db push
 ```
 
 ## Querying with Supabase
 
-### Basic Queries
 ```typescript
 // Select all
 const { data } = await supabase.from('posts').select('*')
@@ -494,10 +329,7 @@ const { data } = await supabase
       email
     )
   `)
-```
 
-### Advanced Queries
-```typescript
 // Count
 const { count } = await supabase
   .from('posts')
@@ -507,36 +339,78 @@ const { count } = await supabase
 const { data } = await supabase
   .from('posts')
   .select('*')
-  .range(0, 9)  // First 10 items
+  .range(0, 9)
 
 // Order
 const { data } = await supabase
   .from('posts')
   .select('*')
   .order('created_at', { ascending: false })
-
-// Full-text search
-const { data } = await supabase
-  .from('posts')
-  .select('*')
-  .textSearch('title', 'search term')
 ```
 
-## Best Practices Checklist
+## Best Practices
 
-- [ ] Use UUIDs for primary keys
-- [ ] Add created_at/updated_at timestamps
-- [ ] Enable RLS on all tables
-- [ ] Create indexes for foreign keys
-- [ ] Use appropriate data types
-- [ ] Add constraints (NOT NULL, CHECK)
-- [ ] Use migrations for schema changes
-- [ ] Implement soft deletes when needed
-- [ ] Add audit trails for sensitive data
-- [ ] Use TIMESTAMPTZ instead of TIMESTAMP
-- [ ] Test RLS policies thoroughly
-- [ ] Document complex relationships
-- [ ] Use transactions for related operations
+- **Use UUIDs:** Better for distributed systems and security
+- **Add Timestamps:** Always include created_at and updated_at
+- **Enable RLS:** On all tables by default
+- **Index Foreign Keys:** Create indexes for all foreign keys
+- **Use TIMESTAMPTZ:** Not TIMESTAMP for timezone awareness
+- **Use TEXT:** Not VARCHAR in PostgreSQL
+- **Use JSONB:** Not JSON for better performance
+- **Normalize First:** Denormalize only for performance
+- **Migrations Only:** Never modify schema directly in production
+- **Test RLS Policies:** Verify with different user contexts
+- **Use Transactions:** For related operations
+- **Document Schema:** Maintain ERD diagrams
+
+## Constraints
+
+```sql
+-- Primary Key
+id UUID PRIMARY KEY DEFAULT uuid_generate_v4()
+
+-- Foreign Key
+user_id UUID REFERENCES users(id) ON DELETE CASCADE
+
+-- Unique
+email TEXT UNIQUE NOT NULL
+
+-- Check
+price DECIMAL CHECK (price > 0)
+status TEXT CHECK (status IN ('active', 'inactive'))
+
+-- Not Null
+name TEXT NOT NULL
+```
+
+## Dependencies
+
+```bash
+# Supabase CLI for migrations
+npm install -D supabase
+
+# Generate types from schema
+npx supabase gen types typescript --local > types/database.ts
+```
+
+## Error Handling
+
+- **Foreign Key Violations:** Handle gracefully in application
+- **Unique Constraints:** Provide user-friendly error messages
+- **Check Constraints:** Validate in application before insert
+- **RLS Errors:** Return 404 instead of 403 for security
+- **Connection Limits:** Use connection pooling
+
+## Performance Tips
+
+- Use connection pooling (PgBouncer)
+- Add covering indexes for common queries
+- Use LIMIT and cursor pagination
+- Avoid SELECT * in production
+- Use prepared statements
+- Monitor slow queries with pg_stat_statements
+- Vacuum tables regularly
+- Consider table partitioning for large datasets
 
 ## When to Use This Skill
 

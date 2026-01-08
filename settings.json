@@ -1,63 +1,133 @@
 {
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/code-review-gate.sh",
-            "timeout": 30000
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/github-workflow-guardian.sh",
-            "timeout": 60000
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "echo \"$TOOL_INPUT\" > /tmp/claude_last_command",
-            "timeout": 5000
-          }
-        ]
-      }
+  "permissions": {
+    "allow": [
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(node:*)",
+      "Bash(git:*)",
+      "Bash(gh:*)",
+      "Bash(vercel:*)",
+      "Bash(railway:*)",
+      "Bash(supabase:*)",
+      "Bash(claude:*)",
+      "Bash(ollama:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(pip:*)",
+      "Bash(pytest:*)",
+      "Bash(ts-node:*)",
+      "Bash(timeout:*)",
+      "Bash(bash:*)",
+      "Bash(source:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(tree:*)",
+      "Bash(wc:*)",
+      "Bash(sort:*)",
+      "Bash(cut:*)",
+      "Bash(jq:*)",
+      "Bash(xargs:*)",
+      "Bash(tee:*)",
+      "Bash(sed:*)",
+      "Bash(awk:*)",
+      "Bash(perl:*)",
+      "Bash(echo:*)",
+      "Bash(printf:*)",
+      "Bash(test:*)",
+      "Bash([:*)",
+      "Bash(if:*)",
+      "Bash(for:*)",
+      "Bash(while:*)",
+      "Bash(do:*)",
+      "Bash(done:*)",
+      "Bash(then:*)",
+      "Bash(else:*)",
+      "Bash(fi:*)",
+      "Bash(mkdir:*)",
+      "Bash(touch:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(rm:*)",
+      "Bash(rmdir:*)",
+      "Bash(ln:*)",
+      "Bash(chmod:*)",
+      "Bash(chown:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(dig:*)",
+      "Bash(nslookup:*)",
+      "Bash(ps:*)",
+      "Bash(top:*)",
+      "Bash(kill:*)",
+      "Bash(pkill:*)",
+      "Bash(killall:*)",
+      "Bash(lsof:*)",
+      "Bash(jobs:*)",
+      "Bash(wait:*)",
+      "Bash(env:*)",
+      "Bash(export:*)",
+      "Bash(which:*)",
+      "Bash(whereis:*)",
+      "Bash(pwd:*)",
+      "Bash(cd:*)",
+      "Bash(basename:*)",
+      "Bash(dirname:*)",
+      "Bash(df:*)",
+      "Bash(du:*)",
+      "Bash(free:*)",
+      "Bash(uname:*)",
+      "Bash(hostname:*)",
+      "Bash(date:*)",
+      "Bash(time:*)",
+      "Bash(brew:*)",
+      "Bash(corepack:*)",
+      "Bash(crontab:*)",
+      "Bash(launchctl:*)",
+      "Bash(pmset:*)",
+      "Bash(vm_stat:*)",
+      "Bash(sysctl:*)",
+      "Bash(log:*)",
+      "Bash(open:*)",
+      "Bash(~/:*)",
+      "WebSearch",
+      "WebFetch",
+      "mcp__playwright-server__*",
+      "mcp__plugin_testing-suite_playwright-server__*",
+      "mcp__supabase__*",
+      "mcp__plugin_supabase-toolkit_supabase__*",
+      "mcp__firecrawl__*",
+      "mcp__perplexity__*",
+      "mcp__github__*",
+      "mcp__memory__*",
+      "mcp__ide__*",
+      "Skill(*)",
+      "SlashCommand(*)"
     ],
-    "Stop": [
+    "deny": [
+      "Bash(sudo:*)",
+      "Bash(rm -rf /:*)",
+      "Bash(rm -rf ~:*)",
+      "Bash(mkfs:*)",
+      "Bash(dd if=:*)"
+    ],
+    "defaultMode": "bypassPermissions"
+  },
+  "hooks": {
+    "PreToolUse": [
       {
-        "matcher": "",
+        "matcher": "Edit|Write|NotebookEdit",
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/verify-deployment.sh",
-            "timeout": 60000
+            "command": "$HOME/.claude/hooks/protect-main-branch.sh"
           }
         ]
       }
     ]
-  },
-  "permissions": {
-    "allow": [
-      "Bash",
-      "Read",
-      "Write",
-      "Edit",
-      "Glob",
-      "Grep",
-      "WebFetch",
-      "WebSearch",
-      "Task",
-      "mcp__notion__*",
-      "mcp__playwright__*",
-      "mcp__firecrawl__*",
-      "mcp__perplexity__*",
-      "mcp__sequential-thinking__*"
-    ],
-    "defaultMode": "bypassPermissions"
   },
   "statusLine": {
     "type": "command",
@@ -83,5 +153,5 @@
     "code-review@claude-code-plugins": true,
     "frontend-design@claude-code-plugins": true
   },
-  "alwaysThinkingEnabled": false
+  "alwaysThinkingEnabled": true
 }

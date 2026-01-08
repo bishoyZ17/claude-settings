@@ -1,11 +1,33 @@
 {
   "mcpServers": {
+    "omni.vu": {
+      "description": "Screen capture, AI vision, and GUI automation for macOS",
+      "command": "/Users/eddiebelaval/Development/id8/mcp-servers/omni-vu/.venv/bin/python",
+      "args": ["/Users/eddiebelaval/Development/id8/mcp-servers/omni-vu/src/omni_vu/server.py"],
+      "env": {
+        "OMNI_VU_ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}",
+        "OMNI_VU_OPENAI_API_KEY": "${OPENAI_API_KEY}",
+        "OMNI_VU_DEFAULT_PROVIDER": "claude"
+      }
+    },
     "notion": {
       "description": "Official MCP server for Notion API",
       "command": "npx",
       "args": ["-y", "@notionhq/notion-mcp-server"],
       "env": {
         "NOTION_TOKEN": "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"
+      }
+    },
+    "supabase": {
+      "description": "Supabase MCP with WRITE access enabled",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--project-ref=scfdoayhmcruieppwawg"
+      ],
+      "env": {
+        "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}"
       }
     }
   }

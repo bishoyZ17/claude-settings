@@ -1,0 +1,8 @@
+/Users/eddiebelaval/Development/deepstack
+/Users/eddiebelaval/Development/id8/Deepstack
+/Users/eddiebelaval/Development/id8/id8composer-rebuild
+/Users/eddiebelaval/Development/id8/id8labs
+/Users/eddiebelaval/Development/id8/milo
+/Users/eddiebelaval/Development/id8/pause
+/Users/eddiebelaval/Development/id8/x-place
+/Users/eddiebelaval/Development/pause

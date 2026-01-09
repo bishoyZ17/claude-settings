@@ -1,0 +1,98 @@
+# Parity Map
+
+> This file documents every UI action and how an agent achieves the same outcome.
+> Create during Stage 3 (Architecture Sketch). Update during Stage 5 (Feature Blocks).
+> The goal: Agent can do anything the user can do through the UI.
+
+## Project: [Project Name]
+
+---
+
+## Entity: [Entity Name 1]
+
+| User Action | Agent Tool | Status | Notes |
+|-------------|-----------|--------|-------|
+| Create | `create_[entity](name, type, properties)` | ⬜ Planned | |
+| Read (single) | `get_[entity](id)` | ⬜ Planned | |
+| Read (list) | `list_[entities](filters)` | ⬜ Planned | |
+| Update | `update_[entity](id, changes)` | ⬜ Planned | |
+| Delete | `delete_[entity](id)` | ⬜ Planned | |
+| Search | `search_[entities](query)` | ⬜ Planned | |
+
+### CRUD Status: 0/4 Complete
+
+---
+
+## Entity: [Entity Name 2]
+
+| User Action | Agent Tool | Status | Notes |
+|-------------|-----------|--------|-------|
+| Create | `create_[entity](...)` | ⬜ Planned | |
+| Read | `get_[entity](...)` | ⬜ Planned | |
+| Update | `update_[entity](...)` | ⬜ Planned | |
+| Delete | `delete_[entity](...)` | ⬜ Planned | |
+
+### CRUD Status: 0/4 Complete
+
+---
+
+## Other UI Actions
+
+| User Action | Agent Tool | Status | Notes |
+|-------------|-----------|--------|-------|
+| [Action 1] | `tool_name(params)` | ⬜ Planned | |
+| [Action 2] | `tool_name(params)` | ⬜ Planned | |
+
+---
+
+## Audit Summary
+
+| Metric | Value |
+|--------|-------|
+| **Total UI Actions** | 0 |
+| **Agent Parity** | 0/0 (0%) |
+| **CRUD Complete Entities** | 0/0 |
+| **Missing Tools** | [list] |
+
+---
+
+## Status Legend
+
+- ⬜ **Planned** - Designed, not yet implemented
+- 🔨 **In Progress** - Currently being built
+- ✅ **Complete** - Implemented and tested
+- ❌ **Missing** - Not planned, creates parity gap
+- 🔄 **Partial** - Some functionality, not complete
+
+---
+
+## Approval Flow Classification
+
+For each action, classify by stakes and reversibility:
+
+| Action | Stakes | Reversibility | Pattern |
+|--------|--------|--------------|---------|
+| Create entity | Low | Easy | Auto-apply |
+| Delete entity | High | Hard | Explicit approval |
+| Update entity | Low | Easy | Auto-apply |
+| Publish content | Low | Hard | Quick confirm |
+
+---
+
+## Completion Signals Audit
+
+For each tool, verify it returns proper completion signals:
+
+| Tool | Returns `shouldContinue`? | Notes |
+|------|--------------------------|-------|
+| `create_entity` | ⬜ TODO | |
+| `delete_entity` | ⬜ TODO | |
+
+---
+
+## How to Use This File
+
+1. **Stage 3:** Create this file with all planned UI actions
+2. **Stage 5:** Update status as tools are implemented
+3. **Stage 7:** Verify all ✅ tools have parity tests
+4. **"parity check" command:** Claude audits this file and reports gaps

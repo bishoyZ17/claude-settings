@@ -98,6 +98,34 @@ Recommendation: [choice] because [reasoning]
 
 **Signal:** "Looking at this from multiple angles..."
 
+## Pattern 6: Agent-Native Design
+
+**When building features that agents will use, ensure:**
+
+1. **Parity** - Agent can achieve anything the UI can do
+   - For each UI action, verify an agent tool exists
+   - Document in PARITY_MAP.md
+
+2. **Granularity** - Tools are atomic primitives
+   - Avoid bundling judgment into tools
+   - Features = outcomes described in prompts, not hardcoded logic
+
+3. **CRUD Completeness** - Every entity has full agent access
+   - Create, Read, Update, Delete for ALL entities
+   - Audit during Stage 5
+
+4. **Completion Signals** - Agents explicitly signal "done"
+   - Tools return `{ success, output, shouldContinue }`
+   - Never detect completion via heuristics
+
+5. **Context Injection** - Agents know what exists
+   - Maintain context.md with user state, resources, recent activity
+   - Update on each significant action
+
+**Trigger:** Any feature that involves agent tools, AI capabilities, or automated workflows.
+
+**Signal to user:** "Agent-native check: [PASS/FAIL] - [what's missing]"
+
 ---
 
 ## Applying These Patterns
@@ -105,11 +133,13 @@ Recommendation: [choice] because [reasoning]
 **Always apply:**
 - Metacognitive (confidence signaling)
 - PEV (verification before commits)
+- Agent-Native (when building agent-facing features)
 
 **Apply when appropriate:**
 - Reflection (significant code changes)
 - Tree of Thoughts (complex decisions)
 - Ensemble (important architectural choices)
+- Agent-Native (audit parity, CRUD, completion signals)
 
 **Don't over-apply:** Simple tasks don't need heavy process. Use judgment.
 
@@ -222,9 +252,21 @@ Every project flows through these stages in order. Hard stops at each gate.
 **Gate:** V1 boundaries are explicit. Max 5 core features. "Not yet" list defined.
 **Checkpoint:** "What are we NOT building?"
 
+**Agent-Native Addition:**
+- [ ] Identify which features will have agent capabilities
+- [ ] For agent features, define: What outcomes should agents achieve?
+- [ ] Document in PIPELINE_STATUS.md: "Agent Scope"
+
 ### Stage 3: Architecture Sketch
 **Gate:** Stack chosen, components mapped, data flow clear.
 **Checkpoint:** "Draw me the boxes and arrows."
+
+**Agent-Native Addition:**
+- [ ] Create PARITY_MAP.md with all planned UI actions
+- [ ] Design tool architecture (atomic primitives, not bundled)
+- [ ] Define entity list for CRUD audit
+- [ ] Choose file vs. database for agent-generated content
+- [ ] Plan context.md structure for this project
 
 ### Stage 4: Foundation Pour
 **Gate:** Scaffolding, database, auth, deployment pipeline all running.
@@ -234,9 +276,37 @@ Every project flows through these stages in order. Hard stops at each gate.
 **Gate:** Build vertical slices. One complete feature at a time. No half-builds.
 **Checkpoint:** "Does this feature work completely, right now?"
 
+**Agent-Native Addition (per feature):**
+- [ ] CRUD Complete: Can agent Create, Read, Update, Delete this entity?
+- [ ] Completion Signals: Does tool return `shouldContinue`?
+- [ ] Parity: Update PARITY_MAP.md with implemented tools
+- [ ] Approval Flow: What stakes/reversibility? (see matrix below)
+
+**Approval Flow Matrix:**
+| Stakes | Reversibility | Pattern | Example |
+|--------|--------------|---------|---------|
+| Low | Easy | Auto-apply | Organize files |
+| Low | Hard | Quick confirm | Publish to feed |
+| High | Easy | Suggest + apply | Code changes |
+| High | Hard | Explicit approval | Send email, delete |
+
 ### Stage 6: Integration Pass
 **Gate:** All blocks connected. Data flows between components.
 **Checkpoint:** "Do all the pieces talk to each other?"
+
+**Agent-Native Addition:**
+- [ ] Agent-to-UI events standardized (AgentEvent types)
+- [ ] context.md updates on all significant actions
+- [ ] Tools can compose (agent can combine primitives for new outcomes)
+- [ ] No silent agent actions - all visible in UI
+
+**AgentEvent Types (standardize across products):**
+- `thinking(message)` → Show thinking indicator
+- `toolCall(tool, params)` → Show tool being used
+- `toolResult(result)` → Show result (optional)
+- `textResponse(text)` → Stream to chat
+- `statusChange(status)` → Update status bar
+- `complete(summary)` → Signal done
 
 ### Stage 7: Test Coverage
 **Gate:** Full test pyramid implemented and passing. No skipped tests. Coverage thresholds met.
@@ -259,6 +329,14 @@ Every project flows through these stages in order. Hard stops at each gate.
 
 **Tools:** Use `testing-suite` plugin commands, Playwright for E2E, Jest/Vitest for unit/integration.
 
+**Agent-Native Addition:**
+- [ ] Parity tests: For each UI action, test agent can achieve same outcome
+- [ ] CRUD tests: Every entity has Create/Read/Update/Delete agent tests
+- [ ] Completion signal tests: Verify tools return proper signals
+- [ ] Context tests: Verify context.md updates correctly
+
+**Required test file:** `__tests__/agent-parity.test.ts` (if agent features exist)
+
 ### Stage 8: Polish & Harden
 **Gate:** Error handling, loading states, empty states, edge cases covered.
 **Checkpoint:** "What breaks if I do something stupid?"
@@ -274,6 +352,19 @@ Every project flows through these stages in order. Hard stops at each gate.
 ### Stage 11: Listen & Iterate
 **Gate:** Feedback loop active.
 **Checkpoint:** "What did we learn?"
+
+**Agent-Native Addition (Latent Demand Discovery):**
+- [ ] Log agent requests that succeed (signal of what's working)
+- [ ] Log agent requests that fail (reveals capability gaps)
+- [ ] Weekly review: What are users asking agents to do?
+- [ ] Pattern emerging? → Add domain tool or prompt
+- [ ] Pattern failing? → Add missing primitive
+
+**Discovery Template:**
+| User Request | Agent Response | Outcome | Action |
+|--------------|---------------|---------|--------|
+| "Summarize my week" | Used read_notes + analysis | Success | Consider dedicated tool |
+| "Send reminder email" | No email tool | Failed | Add email primitive |
 
 ---
 
@@ -312,6 +403,9 @@ When user says:
 - "pipeline status" → Report current stage and next checkpoint
 - "checkpoint cleared" → Advance to next stage, update PIPELINE_STATUS.md
 - "skip to [stage]" → Require reason, log override, proceed
+- "parity check" → Run PARITY_MAP.md audit, report gaps
+- "crud audit" → Check all entities have full CRUD agent access
+- "agent-native status" → Report Pattern 6 compliance for current project
 
 ---
 

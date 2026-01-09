@@ -29,6 +29,18 @@
       "env": {
         "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}"
       }
+    },
+    "playwright-coordinator": {
+      "description": "Multi-agent browser pool coordinator - manages Playwright context reservations across parallel agents",
+      "command": "node",
+      "args": ["~/.claude/playwright-coordinator/mcp-server/dist/index.js"],
+      "tools": [
+        "playwright_reserve",
+        "playwright_release",
+        "playwright_pool_status",
+        "playwright_heartbeat",
+        "playwright_force_cleanup"
+      ]
     }
   }
 }

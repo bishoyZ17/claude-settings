@@ -40,6 +40,14 @@
     "pre-tool": {
       "Bash": [
         "~/.claude/hooks/agentic/pev-verification.sh"
+      ],
+      "mcp__playwright-server__*": [
+        "~/.claude/playwright-coordinator/hooks/pre-playwright.sh"
+      ]
+    },
+    "post-tool": {
+      "mcp__playwright-server__*": [
+        "~/.claude/playwright-coordinator/hooks/post-playwright.sh"
       ]
     },
     "pre-pr-creation": "~/.claude/hooks/deployment-check.sh"

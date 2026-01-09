@@ -38,6 +38,12 @@
       "~/.claude/hooks/pipeline/session-start-briefing.sh"
     ],
     "pre-tool": {
+      "Edit": [
+        "~/.claude/hooks/protect-main-branch.sh"
+      ],
+      "Write": [
+        "~/.claude/hooks/protect-main-branch.sh"
+      ],
       "Bash": [
         "~/.claude/hooks/agentic/pev-verification.sh"
       ],

@@ -41,6 +41,23 @@
         "playwright_heartbeat",
         "playwright_force_cleanup"
       ]
+    },
+    "newsletter": {
+      "description": "Newsletter management - subscribers, stats, and sending The Innovation Brief",
+      "command": "~/.claude/newsletter-mcp/.venv/bin/python",
+      "args": ["~/.claude/newsletter-mcp/server.py"],
+      "env": {
+        "SUPABASE_URL": "${NEXT_PUBLIC_SUPABASE_URL}",
+        "SUPABASE_SERVICE_KEY": "${SUPABASE_SERVICE_ROLE_KEY}"
+      },
+      "tools": [
+        "newsletter_stats",
+        "newsletter_subscribers",
+        "newsletter_subscribe",
+        "newsletter_unsubscribe",
+        "newsletter_issues",
+        "newsletter_send_history"
+      ]
     }
   }
 }

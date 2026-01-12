@@ -36,8 +36,8 @@ if git -C "$current_dir" rev-parse --git-dir > /dev/null 2>&1; then
     fi
     
     if [ -n "$branch" ]; then
-        # Color feature branches in salmon
-        if [[ "$branch" == feature/* ]]; then
+        # Color feature branches in salmon (feature/, fix/, hotfix/, bugfix/)
+        if [[ "$branch" == feature/* || "$branch" == fix/* || "$branch" == hotfix/* || "$branch" == bugfix/* ]]; then
             git_info=" [git: \033[38;5;210m${branch}\033[2m${status}]"
         else
             git_info=" [git: ${branch}${status}]"

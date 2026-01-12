@@ -39,8 +39,8 @@ if git -C "$cwd" rev-parse --git-dir > /dev/null 2>&1; then
         git_status=""
     fi
 
-    # Only color feature branches in salmon
-    if [[ "$branch" == feature/* ]]; then
+    # Color feature branches in salmon (feature/, fix/, hotfix/, bugfix/)
+    if [[ "$branch" == feature/* || "$branch" == fix/* || "$branch" == hotfix/* || "$branch" == bugfix/* ]]; then
         salmon=$(printf '\033[38;5;210m')
         reset=$(printf '\033[0m')
         git_info=" (${salmon}${branch}${git_status}${reset})"

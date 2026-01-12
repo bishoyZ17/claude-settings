@@ -39,14 +39,10 @@ if git -C "$cwd" rev-parse --git-dir > /dev/null 2>&1; then
         git_status=""
     fi
 
-    # Color feature branches in salmon (feature/, fix/, hotfix/, bugfix/)
-    if [[ "$branch" == feature/* || "$branch" == fix/* || "$branch" == hotfix/* || "$branch" == bugfix/* ]]; then
-        salmon=$(printf '\033[38;5;210m')
-        reset=$(printf '\033[0m')
-        git_info=" (${salmon}${branch}${git_status}${reset})"
-    else
-        git_info=" (${branch}${git_status})"
-    fi
+    # Color all branches in salmon for visibility
+    salmon=$(printf '\033[38;5;210m')
+    reset=$(printf '\033[0m')
+    git_info=" (${salmon}${branch}${git_status}${reset})"
 fi
 
 # Comet browser status (check if debug port is open)

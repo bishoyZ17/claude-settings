@@ -19,12 +19,12 @@
       }
     },
     "supabase": {
-      "description": "Supabase MCP with WRITE access enabled",
+      "description": "Supabase MCP with WRITE access for Homer Pro",
       "command": "npx",
       "args": [
         "-y",
         "@supabase/mcp-server-supabase@latest",
-        "--project-ref=scfdoayhmcruieppwawg"
+        "--project-ref=rlzacttzdhmzypgjccri"
       ],
       "env": {
         "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}"

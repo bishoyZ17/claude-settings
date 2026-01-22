@@ -1,6 +1,6 @@
 #!/bin/bash
 # Claude Code Status Line
-# Displays: hostname | directory | git branch | model | Comet status | test status | costs
+# Displays: hostname | directory | git branch | model | context bar | Comet status | test status | costs
 
 # Read JSON input from stdin
 input=$(cat)
@@ -16,6 +16,10 @@ get_output_style() { echo "$input" | jq -r '.output_style.name'; }
 get_cost() { echo "$input" | jq -r '.cost.total_cost_usd'; }
 get_lines_added() { echo "$input" | jq -r '.cost.total_lines_added'; }
 get_lines_removed() { echo "$input" | jq -r '.cost.total_lines_removed'; }
+
+# Context window
+get_context_size() { echo "$input" | jq -r '.context_window.context_window_size // 200000'; }
+get_context_usage() { echo "$input" | jq -r '.context_window.current_usage'; }
 
 # ============================================================================
 # STATUS COMPONENTS
@@ -81,11 +85,57 @@ if [ "$cost" != "null" ] && [ "$cost" != "0" ]; then
     fi
 fi
 
+# Context window progress bar
+context_display=""
+context_size=$(get_context_size)
+context_usage=$(get_context_usage)
+
+if [ "$context_usage" != "null" ] && [ "$context_size" != "null" ]; then
+    # Get current tokens used
+    input_tokens=$(echo "$context_usage" | jq -r '.input_tokens // 0')
+    cache_create=$(echo "$context_usage" | jq -r '.cache_creation_input_tokens // 0')
+    cache_read=$(echo "$context_usage" | jq -r '.cache_read_input_tokens // 0')
+
+    # Calculate total and percentage
+    total_tokens=$((input_tokens + cache_create + cache_read))
+    if [ "$context_size" -gt 0 ]; then
+        percent=$((total_tokens * 100 / context_size))
+    else
+        percent=0
+    fi
+
+    # Build progress bar (10 chars wide)
+    bar_width=10
+    filled=$((percent * bar_width / 100))
+    [ $filled -gt $bar_width ] && filled=$bar_width
+    empty=$((bar_width - filled))
+
+    # Color based on usage
+    if [ $percent -ge 80 ]; then
+        bar_color=$(printf '\033[38;5;196m')  # Red
+    elif [ $percent -ge 60 ]; then
+        bar_color=$(printf '\033[38;5;208m')  # Orange/Amber
+    else
+        bar_color=$(printf '\033[38;5;34m')   # Green
+    fi
+    reset=$(printf '\033[0m')
+    dim=$(printf '\033[2m')
+
+    # Build the bar
+    bar="${bar_color}"
+    for ((i=0; i<filled; i++)); do bar+="█"; done
+    bar+="${dim}"
+    for ((i=0; i<empty; i++)); do bar+="░"; done
+    bar+="${reset}"
+
+    context_display=" [${bar}${reset} ${percent}%]"
+fi
+
 # ============================================================================
 # BUILD STATUS LINE
 # ============================================================================
 
-status="${hostname}@${timestamp} | ${cwd_display}${git_info} | ${model}"
+status="${hostname}@${timestamp} | ${cwd_display}${git_info} | ${model}${context_display}"
 
 # Add output style if not default
 if [ "$output_style" != "default" ] && [ "$output_style" != "null" ]; then

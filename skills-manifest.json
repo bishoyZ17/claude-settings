@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "version": "3.0.0",
   "description": "Complete skills manifest for ID8Labs Skills Marketplace - 292 skills",
-  "lastUpdated": "2026-01-08T00:58:31.216Z",
-  "totalSkills": 292,
+  "lastUpdated": "2026-01-19T19:18:14.839990Z",
+  "totalSkills": 293,
   "skills": {
     "ab-test-designer": {
       "name": "A/B Test Designer",
@@ -4357,7 +4357,7 @@
     },
     "agent-reality-tv-beat-writer": {
       "name": "Reality Tv Beat Writer",
-      "description": "Use this agent when you need to create documentary-style beat sheets, interview questions, or production materials for reality TV shows, particularly relationship-focused programs like 90 Day Fiancé. Examples include: writing episode beat sheets with proper scene structure and stakes escalation, dev",
+      "description": "Use this agent when you need to create documentary-style beat sheets, interview questions, or production materials for reality TV shows, particularly relationship-focused programs like 90 Day Fianc\u00e9. Examples include: writing episode beat sheets with proper scene structure and stakes escalation, dev",
       "source": "repo",
       "repository": "eddiebe147/claude-settings",
       "path": "skills/agent-reality-tv-beat-writer",
@@ -4573,6 +4573,28 @@
       "version": "1.0.0",
       "category": "nextjs-stack",
       "triggers": []
+    },
+    "higgsfield-operator": {
+      "name": "Higgsfield Operator",
+      "description": "Master operator guide for Higgsfield AI video generation platform. Covers all 70+ camera presets, 23+ VFX effects, Soul ID character consistency, multi-model integration, Python SDK, and production workflows.",
+      "source": "repo",
+      "repository": "eddiebe147/claude-settings",
+      "path": "skills/higgsfield-operator",
+      "installPath": "~/.claude/skills/higgsfield-operator",
+      "version": "1.0.0",
+      "category": "design",
+      "triggers": [
+        "higgsfield",
+        "higgsfield video",
+        "ai video generation",
+        "sora 2",
+        "soul id",
+        "camera presets",
+        "vfx effects",
+        "image to video",
+        "text to video",
+        "wan 2.5"
+      ]
     }
   }
 }

@@ -25,15 +25,13 @@ class Alerts:
         if self.console:
             print(f"[{kind.upper()}] {message}", flush=True)
         if self.log_path:
-            os.makedirs(os.path.dirname(self.log_path) or ".", exist_ok=True)
-            with open(self.log_path, "a") as fh:
-                fh.write(
-                    json.dumps(
-                        {"ts": stamp, "kind": kind, "message": message, **data},
-                        default=str,
-                    )
-                    + "\n"
-                )
+            try:
+                os.makedirs(os.path.dirname(self.log_path) or ".", exist_ok=True)
+                with open(self.log_path, "a") as fh:
+                    record = {"ts": stamp, "kind": kind, "message": message, **data}
+                    fh.write(json.dumps(record, default=str) + "\n")
+            except OSError:
+                pass  # a full disk must not stop the trading loop
         if self.webhook and kind in ("fill", "exit", "halt", "review"):
             try:
                 req = urllib.request.Request(

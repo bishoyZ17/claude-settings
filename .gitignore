@@ -36,3 +36,4 @@ ide/
 # per-session plugin logs
 .harnesskit/
 .viberevert/
+.cto-toolkit/

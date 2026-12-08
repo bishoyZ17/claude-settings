@@ -236,6 +236,24 @@ def cmd_resume(_a) -> None:
     print("Kill switch OFF.")
 
 
+def cmd_compare(a) -> None:
+    from .feeds import compare_bars
+    from .instruments import get_instrument
+
+    left = make_provider(a.provider, a.data, a.seed)
+    right = make_provider(a.against, a.against_data, a.seed)
+    for sym in _symbols(a.symbols):
+        tick = get_instrument(sym).tick_size
+        r = compare_bars(
+            left.bars(sym, interval_min=a.interval, days=a.days),
+            right.bars(sym, interval_min=a.interval, days=a.days),
+            tick,
+        )
+        print(f"{sym}: {a.provider} vs {a.against}")
+        for k, v in r.items():
+            print(f"   {k:<22} {v}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="daytrader", description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -244,9 +262,21 @@ def build_parser() -> argparse.ArgumentParser:
         sp.add_argument("--symbols", default=symbols)
         sp.add_argument("--params", help="JSON file overriding the defaults")
         sp.add_argument(
-            "--provider", default="synthetic", choices=["synthetic", "csv", "yahoo"]
+            "--provider",
+            default="synthetic",
+            choices=[
+                "synthetic",
+                "csv",
+                "tradingview",
+                "ninjatrader",
+                "webull",
+                "yahoo",
+            ],
         )
-        sp.add_argument("--data", help="folder of <SYMBOL>.csv for --provider csv")
+        sp.add_argument(
+            "--data",
+            help="folder of exports for --provider csv/tradingview/ninjatrader",
+        )
         sp.add_argument("--days", type=int, default=40)
         sp.add_argument("--seed", type=int, default=7)
         sp.add_argument(
@@ -257,6 +287,19 @@ def build_parser() -> argparse.ArgumentParser:
     common(sp)
     sp.add_argument("--fresh", action="store_true", help="delete --db first")
     sp.set_defaults(fn=cmd_backtest)
+
+    sp = sub.add_parser(
+        "compare", help="check one data source against another, bar by bar"
+    )
+    common(sp)
+    sp.add_argument(
+        "--against",
+        required=True,
+        choices=["synthetic", "csv", "tradingview", "ninjatrader", "webull", "yahoo"],
+    )
+    sp.add_argument("--against-data", help="export folder for --against")
+    sp.add_argument("--interval", type=int, default=5)
+    sp.set_defaults(fn=cmd_compare)
 
     sp = sub.add_parser("demo", help="synthetic end-to-end run")
     common(sp)

@@ -87,7 +87,9 @@ class Tracker:
             try:
                 os.makedirs(folder, exist_ok=True)
             except OSError as exc:
-                raise OSError(f"cannot create tracker folder {folder!r}: {exc}") from exc
+                raise OSError(
+                    f"cannot create tracker folder {folder!r}: {exc}"
+                ) from exc
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)

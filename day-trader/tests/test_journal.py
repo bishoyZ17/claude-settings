@@ -172,3 +172,11 @@ def test_parse_yahoo_chart():
     df = parse_yahoo_chart(json.loads(json.dumps(payload)))
     assert len(df) == 2 and df["volume"].iloc[1] == 0.0
     assert str(df.index.tz) == "America/New_York"
+
+
+def test_tracker_creates_missing_db_directory(tmp_path):
+    from daytrader.tracker import Tracker
+
+    db = tmp_path / "nested" / "state" / "bt.db"
+    Tracker(str(db))
+    assert db.exists()

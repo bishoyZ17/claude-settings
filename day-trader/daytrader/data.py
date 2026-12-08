@@ -27,6 +27,39 @@ from .sessions import NY
 COLUMNS = ["open", "high", "low", "close", "volume"]
 
 
+def clean_bars(df: pd.DataFrame, k: float = 15.0) -> pd.DataFrame:
+    """Repair isolated bad ticks that free feeds (Yahoo) sometimes print.
+
+    A bar whose open sits more than ``k`` typical bar ranges from the previous
+    close, while its close is back in line, gets that open replaced by the
+    previous close. A high or low more than ``k`` typical ranges beyond the
+    bar's body is cut back to the body: the true wick is unknown, and a phantom
+    one would fill limit orders and run stops that never traded. Real moves,
+    where the close follows the open, are left alone.
+    """
+    if len(df) < 3:
+        return df
+    df = df.copy()
+    rng = (df["high"] - df["low"]).abs()
+    typical = rng.rolling(50, min_periods=5).median().shift()
+    typical = typical.fillna(rng.median()).clip(lower=1e-9)
+    limit = k * typical
+    prev_close = df["close"].shift()
+    bad_open = ((df["open"] - prev_close).abs() > limit) & (
+        (df["close"] - prev_close).abs() <= limit
+    )
+    df.loc[bad_open, "open"] = prev_close[bad_open]
+    body_hi = df[["open", "close"]].max(axis=1)
+    body_lo = df[["open", "close"]].min(axis=1)
+    hi_bad = df["high"] > body_hi + limit
+    lo_bad = df["low"] < body_lo - limit
+    df.loc[hi_bad, "high"] = body_hi[hi_bad]
+    df.loc[lo_bad, "low"] = body_lo[lo_bad]
+    df["high"] = df[["high", "open", "close"]].max(axis=1)
+    df["low"] = df[["low", "open", "close"]].min(axis=1)
+    return df
+
+
 class DataProvider:
     def bars(
         self, symbol: str, interval_min: int = 5, days: int = 30
@@ -87,7 +120,7 @@ class YahooProvider(DataProvider):
             now = pd.Timestamp.now(tz=NY)
             if df.index[-1] + pd.Timedelta(minutes=interval_min) > now:
                 df = df.iloc[:-1]  # the bar is still forming
-        return df
+        return clean_bars(df)
 
     def daily(self, symbol: str, days: int = 120) -> pd.DataFrame:
         inst = get_instrument(symbol)
@@ -122,7 +155,7 @@ class CsvProvider(DataProvider):
         df = self._load(symbol)
         if days and len(df):
             df = df[df.index >= df.index[-1].normalize() - pd.Timedelta(days=days)]
-        return df
+        return clean_bars(df)
 
     def daily(self, symbol: str, days: int = 120) -> pd.DataFrame:
         df = self._load(symbol)

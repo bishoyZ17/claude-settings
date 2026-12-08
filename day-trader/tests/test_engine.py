@@ -62,3 +62,33 @@ def test_empty_data_backtest_is_a_no_op():
     res = run_backtest({}, load_params(), Tracker())
     assert res["metrics"]["trades"] == 0
     assert res["metrics"]["ending_equity"] == load_params()["account"]["starting_equity"]
+
+
+
+def test_clean_bars_repairs_isolated_bad_tick():
+    import pandas as pd
+
+    from daytrader.data import clean_bars
+
+    idx = pd.date_range("2026-10-30 14:00", periods=12, freq="5min", tz="America/New_York")
+    close = [100.0 + 0.5 * i for i in range(12)]
+    df = pd.DataFrame(
+        {
+            "open": [c - 0.25 for c in close],
+            "high": [c + 1.0 for c in close],
+            "low": [c - 1.0 for c in close],
+            "close": close,
+            "volume": 1000.0,
+        },
+        index=idx,
+    )
+    df.iloc[8, df.columns.get_loc("open")] = 150.0  # bad print, close back in line
+    df.iloc[8, df.columns.get_loc("high")] = 150.0
+    df.iloc[10, df.columns.get_loc("close")] = 130.0  # a real move: close follows
+    df.iloc[10, df.columns.get_loc("high")] = 131.0
+    out = clean_bars(df)
+    assert out.iloc[8]["open"] == df.iloc[7]["close"]
+    assert out.iloc[8]["high"] < 110
+    assert out.iloc[10]["close"] == 130.0 and out.iloc[10]["high"] == 131.0
+    assert (out["high"] >= out[["open", "close"]].max(axis=1)).all()
+    assert (out["low"] <= out[["open", "close"]].min(axis=1)).all()

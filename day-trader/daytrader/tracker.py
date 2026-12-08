@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import sqlite3
 from typing import Any
 
@@ -81,6 +82,8 @@ def _ts(value: Any) -> str | None:
 class Tracker:
     def __init__(self, path: str = ":memory:"):
         self.path = path
+        if path != ":memory:" and not path.startswith("file:"):
+            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)

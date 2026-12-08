@@ -75,8 +75,8 @@ python -m pytest -q                          # 29 tests, incl. a no-look-ahead t
 python scripts/noedge_check.py               # must say PASS: no fake edge
 
 # Real data (Yahoo, free, delayed: 5m bars go back ~60 days)
-python -m daytrader backtest --provider yahoo --symbols ES,NQ --days 60 --db state/bt.db --fresh
-python -m daytrader walkforward --provider yahoo --symbols ES,NQ --days 60   # fixed vs. autocorrect
+python -m daytrader backtest --provider yahoo --symbols MES,MNQ --days 60 --db state/bt.db --fresh
+python -m daytrader walkforward --provider yahoo --symbols MES,MNQ --days 60   # fixed vs. autocorrect
 
 # Your own data: folder of <SYMBOL>.csv with timestamp,open,high,low,close,volume
 python -m daytrader backtest --provider csv --data ./data --symbols ES,NQ
@@ -89,6 +89,31 @@ python -m daytrader log-trade --symbol ES --side long --entry 5000 --exit 4996 -
     --target 5010 --entry-time "2026-12-07 10:05" --exit-time "2026-12-07 10:20" --exit-reason stop
 python -m daytrader halt / resume            # kill switch
 ```
+
+## Data sources
+
+A 25k account trades the micros (MES/MNQ): one full ES/NQ contract risks more
+than the $125 per-trade cap, so nearly every setup is refused.
+
+| `--provider` | Source | What you need |
+|---|---|---|
+| `yahoo` | Free delayed Yahoo bars, 5m back ~60 days | nothing |
+| `tradingview` | TradingView chart export (chart menu > Export chart data, ISO or UNIX time) | `--data` folder of `<SYMBOL>.csv` |
+| `ninjatrader` | NinjaTrader 8: Tools > Historical Data > Export, Minute bars (UTC, end-of-bar stamps are converted) | `--data` folder with `MNQ 12-26.Last.txt` or `MNQ.txt` |
+| `webull` | Webull OpenAPI futures and stock bars, 5m back up to 180 days | `WEBULL_APP_KEY`, `WEBULL_APP_SECRET` (and `WEBULL_ACCESS_TOKEN` if 2FA is on) in the environment |
+| `csv` | Any `timestamp,open,high,low,close,volume` file | `--data` folder |
+
+Free feeds print bad ticks; every source passes through `clean_bars()`, and
+`compare` checks one source against another bar by bar before you trust a backtest:
+
+```bash
+python -m daytrader compare --provider yahoo --against tradingview --against-data ./tv --symbols MNQ --days 60
+python -m daytrader compare --provider webull --against ninjatrader --against-data ./nt --symbols MES,MNQ --days 60
+```
+
+Webull futures use the dated front contract (MNQZ6), rolled 8 days before the
+third Friday; set `WEBULL_CONTRACTS="MNQ=MNQH7"` to override, and for any
+non-index future.
 
 ## The honest path to "does it make money"
 

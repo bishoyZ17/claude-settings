@@ -140,7 +140,12 @@ class CsvProvider(DataProvider):
             for c in df.columns
             if c.lower() in ("timestamp", "time", "datetime", "date")
         )
-        idx = pd.to_datetime(df[tcol], utc=True)
+        raw = df[tcol]
+        if pd.api.types.is_numeric_dtype(raw):  # TradingView: unix seconds
+            unit = "ms" if raw.abs().max() > 1e11 else "s"
+            idx = pd.to_datetime(raw, unit=unit, utc=True)
+        else:
+            idx = pd.to_datetime(raw, utc=True)
         df = (
             df.rename(columns=str.lower)
             .set_index(idx)
@@ -265,10 +270,20 @@ def make_provider(
 ) -> DataProvider:
     if name == "yahoo":
         return YahooProvider()
-    if name == "csv":
+    if name in ("csv", "tradingview"):
         if not data_dir:
-            raise ValueError("--data DIR is required for the csv provider")
+            raise ValueError(f"--data DIR is required for the {name} provider")
         return CsvProvider(data_dir)
+    if name == "ninjatrader":
+        if not data_dir:
+            raise ValueError("--data DIR (NinjaTrader export folder) is required")
+        from .feeds import NinjaTraderProvider
+
+        return NinjaTraderProvider(data_dir)
+    if name == "webull":
+        from .feeds import WebullProvider
+
+        return WebullProvider()
     if name == "synthetic":
         return SyntheticProvider(seed=seed)
     raise ValueError(f"unknown provider {name!r}")

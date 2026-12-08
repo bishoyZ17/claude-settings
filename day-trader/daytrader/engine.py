@@ -83,9 +83,12 @@ class Engine:
             self.halted_reason = reason
             self.alerts.send("halt", f"Trading halted: {reason}")
             if self.halt_file:
-                os.makedirs(os.path.dirname(self.halt_file) or ".", exist_ok=True)
-                with open(self.halt_file, "w") as fh:
-                    fh.write(reason + "\n")
+                try:
+                    os.makedirs(os.path.dirname(self.halt_file) or ".", exist_ok=True)
+                    with open(self.halt_file, "w") as fh:
+                        fh.write(reason + "\n")
+                except OSError as exc:  # the in-memory halt still holds
+                    self.alerts.send("halt", f"could not write kill-switch file: {exc}")
 
     def _halted(self) -> str | None:
         if self.halted_reason:

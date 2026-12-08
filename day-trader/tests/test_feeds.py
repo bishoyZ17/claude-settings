@@ -15,7 +15,8 @@ ENV = {"WEBULL_APP_KEY": "k", "WEBULL_APP_SECRET": "s"}
 
 
 def test_webull_signature_matches_documented_example():
-    # Worked example from developer.webull.com/apis/docs/authentication/signature
+    # Worked example from developer.webull.com/apis/docs/authentication/signature.
+    # The key and secret are Webull's published sample values, not credentials.
     headers = {
         "x-app-key": "776da210ab4a452795d74e726ebd74b6",
         "x-timestamp": "2022-01-04T03:55:31Z",
@@ -143,3 +144,33 @@ def test_compare_flags_a_bad_tick():
     bad.iloc[1, 0] = 300.0
     r = compare_bars(good, bad, tick=0.25)
     assert r["overlap"] == 3 and r["bars_off_by_20_ticks"] == 1
+
+
+def test_webull_http_error_names_the_endpoint(monkeypatch):
+    import io
+    import urllib.error
+
+    import pytest
+
+    def refuse(req, timeout):
+        raise urllib.error.HTTPError(
+            req.full_url,
+            403,
+            "Forbidden",
+            {},
+            io.BytesIO(b'{"error_code":"UNAUTHORIZED"}'),
+        )
+
+    monkeypatch.setattr("daytrader.feeds.urllib.request.urlopen", refuse)
+    with pytest.raises(RuntimeError, match="HTTP 403.*UNAUTHORIZED"):
+        WebullProvider(env=ENV)._request(
+            "GET", "/market-data/futures/bars/list", {}, None
+        )
+
+
+def test_ninjatrader_bad_file_names_the_file(tmp_path):
+    import pytest
+
+    (tmp_path / "MNQ.txt").write_text("not;a;valid;export\n")
+    with pytest.raises(ValueError, match="MNQ.txt"):
+        NinjaTraderProvider(str(tmp_path)).bars("MNQ")

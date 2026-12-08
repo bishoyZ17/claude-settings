@@ -30,6 +30,7 @@ import hmac
 import json
 import os
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
@@ -150,8 +151,20 @@ class WebullProvider:
         req = urllib.request.Request(
             url, data=body_str.encode() or None, headers=headers, method=method
         )
-        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-            return json.loads(resp.read().decode())
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                return json.loads(resp.read().decode())
+        except urllib.error.HTTPError as exc:  # Webull explains the refusal in the body
+            detail = exc.read().decode(errors="replace")[:300]
+            raise RuntimeError(
+                f"Webull {path} returned HTTP {exc.code}: {detail}"
+            ) from exc
+        except urllib.error.URLError as exc:
+            raise RuntimeError(
+                f"cannot reach Webull at {self.host}: {exc.reason}"
+            ) from exc
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(f"Webull {path} returned a non-JSON reply") from exc
 
     def contract(self, symbol: str, today: date | None = None) -> str:
         inst = get_instrument(symbol)
@@ -253,8 +266,12 @@ class NinjaTraderProvider:
     def bars(self, symbol: str, interval_min: int = 5, days: int = 30) -> pd.DataFrame:
         from .data import clean_bars
 
-        with open(self._path(symbol)) as fh:
-            df = parse_ninjatrader(fh.read())
+        path = self._path(symbol)
+        try:
+            with open(path) as fh:
+                df = parse_ninjatrader(fh.read())
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"cannot read NinjaTrader export {path}: {exc}") from exc
         step = df.index.to_series().diff().dropna().min() if len(df) > 1 else None
         if step is not None and step < pd.Timedelta(minutes=interval_min):
             df = (

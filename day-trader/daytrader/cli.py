@@ -270,6 +270,8 @@ def build_parser() -> argparse.ArgumentParser:
                 "tradingview",
                 "ninjatrader",
                 "webull",
+                "databento",
+                "massive",
                 "yahoo",
             ],
         )
@@ -295,7 +297,16 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument(
         "--against",
         required=True,
-        choices=["synthetic", "csv", "tradingview", "ninjatrader", "webull", "yahoo"],
+        choices=[
+            "synthetic",
+            "csv",
+            "tradingview",
+            "ninjatrader",
+            "webull",
+            "databento",
+            "massive",
+            "yahoo",
+        ],
     )
     sp.add_argument("--against-data", help="export folder for --against")
     sp.add_argument("--interval", type=int, default=5)

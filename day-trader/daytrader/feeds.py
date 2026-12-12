@@ -305,6 +305,240 @@ class NinjaTraderProvider:
         return out.dropna(subset=["open"]).tail(days)
 
 
+# ------------------------------------------------------------------ Databento
+
+
+DATABENTO_HOST = "https://hist.databento.com/v0"
+
+
+def parse_databento_csv(text: str) -> pd.DataFrame:
+    """Databento ohlcv CSV -> NY frame. Handles pretty and raw prices/times."""
+    import io
+
+    if not text.strip():  # no trading in the window
+        return pd.DataFrame(columns=COLUMNS)
+    df = pd.read_csv(io.StringIO(text))
+    if df.empty:
+        return pd.DataFrame(columns=COLUMNS)
+    ts = df.pop("ts_event")
+    if pd.api.types.is_numeric_dtype(ts):
+        idx = pd.to_datetime(ts, unit="ns", utc=True)
+    else:
+        idx = pd.to_datetime(ts, utc=True)
+    df.index = idx.dt.tz_convert(NY)
+    df = df[COLUMNS].astype(float)
+    if df["close"].abs().median() > 1e8:  # raw fixed-point prices, 1e-9 units
+        df[["open", "high", "low", "close"]] /= 1e9
+    return df[~df.index.duplicated()].sort_index()
+
+
+class DatabentoProvider:
+    """CME futures from Databento (GLBX.MDP3), 1-minute bars back to 2010.
+
+    Needs DATABENTO_API_KEY. Every download is priced first with Databento's
+    metadata.get_cost, and refused above DATABENTO_MAX_COST_USD (default 5).
+    Continuous contracts: ES.v.0 (rolls on volume). DATABENTO_ROLL=c uses the
+    calendar roll instead.
+    """
+
+    DATASET = "GLBX.MDP3"
+
+    def __init__(self, env: dict[str, str] | None = None, timeout: int = 120):
+        env = os.environ if env is None else env
+        self.key = env.get("DATABENTO_API_KEY", "")
+        if not self.key:
+            raise ValueError(
+                "Databento needs DATABENTO_API_KEY in the environment "
+                "(create one at databento.com, under API keys)"
+            )
+        self.max_cost = float(env.get("DATABENTO_MAX_COST_USD", "5"))
+        self.roll = env.get("DATABENTO_ROLL", "v")
+        self.timeout = timeout
+        self.end: pd.Timestamp | None = None  # set for a fixed historical window
+
+    def _post(self, endpoint: str, form: dict) -> bytes:
+        body = urllib.parse.urlencode(form).encode()
+        token = base64.b64encode(f"{self.key}:".encode()).decode()
+        req = urllib.request.Request(
+            f"{DATABENTO_HOST}/{endpoint}",
+            data=body,
+            headers={
+                "Authorization": f"Basic {token}",
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode(errors="replace")[:300]
+            raise RuntimeError(
+                f"Databento {endpoint} returned HTTP {exc.code}: {detail}"
+            ) from exc
+        except urllib.error.URLError as exc:
+            raise RuntimeError(f"cannot reach Databento: {exc.reason}") from exc
+
+    def _query(self, symbol: str, schema: str, days: int) -> dict:
+        inst = get_instrument(symbol)
+        if inst.asset_class != "future":
+            raise ValueError(f"Databento GLBX.MDP3 has CME futures only, not {symbol}")
+        end = (self.end or pd.Timestamp.now(tz="UTC")).tz_convert("UTC").floor("min")
+        # The newest minutes are not yet in the historical store; stay a day back.
+        if self.end is None:
+            end -= pd.Timedelta(days=1)
+        start = end - pd.Timedelta(days=days)
+        return {
+            "dataset": self.DATASET,
+            "symbols": f"{inst.symbol}.{self.roll}.0",
+            "stype_in": "continuous",
+            "schema": schema,
+            "start": start.isoformat(),
+            "end": end.isoformat(),
+        }
+
+    def cost(self, symbol: str, days: int, schema: str = "ohlcv-1m") -> float:
+        q = self._query(symbol, schema, days)
+        q["stype_out"] = "instrument_id"
+        try:
+            return float(json.loads(self._post("metadata.get_cost", q)))
+        except (ValueError, TypeError) as exc:
+            raise RuntimeError(
+                "Databento get_cost returned an unexpected reply"
+            ) from exc
+
+    def _fetch(self, symbol: str, schema: str, days: int) -> pd.DataFrame:
+        price = self.cost(symbol, days, schema)
+        if price > self.max_cost:
+            raise RuntimeError(
+                f"Databento quotes ${price:.2f} for {days} days of {symbol} {schema}, "
+                f"above DATABENTO_MAX_COST_USD={self.max_cost:g}; raise it to proceed"
+            )
+        q = self._query(symbol, schema, days)
+        q.update(
+            {
+                "stype_out": "instrument_id",
+                "encoding": "csv",
+                "compression": "none",
+                "pretty_px": "true",
+                "pretty_ts": "true",
+                "map_symbols": "true",
+            }
+        )
+        return parse_databento_csv(self._post("timeseries.get_range", q).decode())
+
+    def bars(self, symbol: str, interval_min: int = 5, days: int = 30) -> pd.DataFrame:
+        from .data import clean_bars
+
+        df = self._fetch(symbol, "ohlcv-1m", days)
+        if interval_min > 1 and len(df):
+            df = (
+                df.resample(f"{interval_min}min", label="left", closed="left")
+                .agg(
+                    {
+                        "open": "first",
+                        "high": "max",
+                        "low": "min",
+                        "close": "last",
+                        "volume": "sum",
+                    }
+                )
+                .dropna(subset=["open"])
+            )
+        return clean_bars(df)
+
+    def daily(self, symbol: str, days: int = 120) -> pd.DataFrame:
+        return self._fetch(symbol, "ohlcv-1d", days)
+
+
+# -------------------------------------------------------- Massive (ex Polygon)
+
+
+def parse_massive_aggs(payload: dict) -> pd.DataFrame:
+    rows = payload.get("results") or []
+    if not rows:
+        return pd.DataFrame(columns=COLUMNS)
+    df = pd.DataFrame(rows).rename(
+        columns={"o": "open", "h": "high", "l": "low", "c": "close", "v": "volume"}
+    )
+    df.index = pd.to_datetime(df.pop("t"), unit="ms", utc=True).dt.tz_convert(NY)
+    return df[COLUMNS].astype(float).sort_index()
+
+
+class MassiveProvider:
+    """US stocks from Massive (formerly Polygon.io) aggregates.
+
+    Needs MASSIVE_API_KEY (POLYGON_API_KEY also works). MASSIVE_HOST defaults to
+    api.massive.com. The free tier allows 5 requests a minute; a 429 reply is
+    waited out and retried.
+    """
+
+    def __init__(self, env: dict[str, str] | None = None, timeout: int = 30):
+        env = os.environ if env is None else env
+        self.key = env.get("MASSIVE_API_KEY") or env.get("POLYGON_API_KEY", "")
+        if not self.key:
+            raise ValueError(
+                "Massive needs MASSIVE_API_KEY in the environment (massive.com dashboard)"
+            )
+        self.host = env.get("MASSIVE_HOST", "api.massive.com")
+        self.timeout = timeout
+        self.end: pd.Timestamp | None = None
+
+    def _get(self, url: str) -> dict:
+        sep = "&" if "?" in url else "?"
+        full = f"{url}{sep}apiKey={urllib.parse.quote(self.key)}"
+        for attempt in range(5):
+            try:
+                with urllib.request.urlopen(full, timeout=self.timeout) as resp:
+                    return json.loads(resp.read().decode())
+            except urllib.error.HTTPError as exc:
+                if exc.code == 429 and attempt < 4:
+                    time.sleep(13)  # free tier: 5 requests per minute
+                    continue
+                detail = exc.read().decode(errors="replace")[:300]
+                raise RuntimeError(
+                    f"Massive returned HTTP {exc.code}: {detail}"
+                ) from exc
+            except urllib.error.URLError as exc:
+                raise RuntimeError(
+                    f"cannot reach Massive at {self.host}: {exc.reason}"
+                ) from exc
+            except json.JSONDecodeError as exc:
+                raise RuntimeError("Massive returned a non-JSON reply") from exc
+        raise RuntimeError("Massive kept rate-limiting the request")
+
+    def _aggs(self, symbol: str, mult: int, span: str, days: int) -> pd.DataFrame:
+        inst = get_instrument(symbol)
+        if inst.asset_class == "future":
+            raise ValueError(
+                "use --provider databento for futures; Massive here is stocks"
+            )
+        end = (self.end or pd.Timestamp.now(tz=NY)).tz_convert(NY)
+        start = end - pd.Timedelta(days=days)
+        url = (
+            f"https://{self.host}/v2/aggs/ticker/{urllib.parse.quote(inst.symbol)}"
+            f"/range/{mult}/{span}/{start:%Y-%m-%d}/{end:%Y-%m-%d}"
+            "?adjusted=true&sort=asc&limit=50000"
+        )
+        frames = []
+        for _ in range(100):  # hard stop on paging
+            payload = self._get(url)
+            frames.append(parse_massive_aggs(payload))
+            url = payload.get("next_url")
+            if not url:
+                break
+        df = pd.concat(frames) if frames else pd.DataFrame(columns=COLUMNS)
+        return df[~df.index.duplicated()].sort_index()
+
+    def bars(self, symbol: str, interval_min: int = 5, days: int = 30) -> pd.DataFrame:
+        from .data import clean_bars
+
+        return clean_bars(self._aggs(symbol, interval_min, "minute", days))
+
+    def daily(self, symbol: str, days: int = 120) -> pd.DataFrame:
+        return self._aggs(symbol, 1, "day", int(days * 1.5))
+
+
 # ----------------------------------------------------------------- comparison
 
 

@@ -284,6 +284,14 @@ def make_provider(
         from .feeds import WebullProvider
 
         return WebullProvider()
+    if name == "databento":
+        from .feeds import DatabentoProvider
+
+        return DatabentoProvider()
+    if name == "massive":
+        from .feeds import MassiveProvider
+
+        return MassiveProvider()
     if name == "synthetic":
         return SyntheticProvider(seed=seed)
     raise ValueError(f"unknown provider {name!r}")

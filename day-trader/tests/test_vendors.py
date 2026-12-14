@@ -133,7 +133,9 @@ def test_massive_retries_after_rate_limit(monkeypatch):
         def __exit__(self, *exc):
             return False
 
-    def fake_urlopen(url, timeout):
+    def fake_urlopen(req, timeout):
+        assert req.get_header("Authorization") == "Bearer pk"
+        assert "pk" not in req.full_url  # the key never goes in the URL
         reply = replies.pop(0)
         if isinstance(reply, Exception):
             raise reply

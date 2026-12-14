@@ -485,11 +485,11 @@ class MassiveProvider:
         self.end: pd.Timestamp | None = None
 
     def _get(self, url: str) -> dict:
-        sep = "&" if "?" in url else "?"
-        full = f"{url}{sep}apiKey={urllib.parse.quote(self.key)}"
+        # The key goes in a header, never the URL, so it stays out of logs.
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {self.key}"})
         for attempt in range(5):
             try:
-                with urllib.request.urlopen(full, timeout=self.timeout) as resp:
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                     return json.loads(resp.read().decode())
             except urllib.error.HTTPError as exc:
                 if exc.code == 429 and attempt < 4:
